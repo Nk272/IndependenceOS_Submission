@@ -1,0 +1,139 @@
+% ABOUTME: Typesets the four-page pediatric asthma research note for Independence OS.
+% ABOUTME: Connects the synthetic encounter and proposed workflow to numbered public sources.
+\RequirePackage{fix-cm}
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{charter,tgheros}
+\usepackage[top=34pt,bottom=32pt,left=48pt,right=48pt]{geometry}
+\usepackage{xcolor,ragged2e,microtype}
+\usepackage[unicode,colorlinks=true,urlcolor=Teal,linkcolor=Teal]{hyperref}
+\definecolor{Ink}{HTML}{132F42}
+\definecolor{Body}{HTML}{213747}
+\definecolor{Teal}{HTML}{00685F}
+\definecolor{Muted}{HTML}{496372}
+\definecolor{Line}{HTML}{B6CDCA}
+\definecolor{Wash}{HTML}{E9F3F0}
+\hypersetup{pdftitle={Pediatric asthma follow-up | From the emergency department to payment},pdfauthor={Nikunj Goyal},pdfsubject={Independence OS research note, California Medi-Cal, measurement year 2026}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\hyphenpenalty=9000
+\pdfgentounicode=1
+\newcommand{\LabelText}[1]{{\sffamily\bfseries\fontsize{8.3}{10}\selectfont\textls[85]{#1}}}
+\newcommand{\RuleLine}{\par\nointerlineskip{\color{Line}\hrule height .55pt}\nointerlineskip}
+\newcommand{\StartPage}[3]{\pdfbookmark[1]{#2}{page#1}\vbox to \textheight\bgroup\hsize=\textwidth\sffamily\fontsize{10.4}{14.1}\selectfont\color{Body}\raggedright
+{\color{Ink}\LabelText{INDEPENDENCE OS}\quad{\color{Teal}\LabelText{RESEARCH NOTE}}\hfill\color{Muted}\LabelText{#3}\par}
+\vskip 9pt\RuleLine\vskip 16pt
+{\rmfamily\bfseries\color{Ink}\fontsize{27}{30}\selectfont #2\par}\vskip 8pt}
+\newcommand{\Deck}[1]{{\rmfamily\fontsize{13.3}{16.8}\selectfont\color{Teal}#1\par}\vskip 10pt}
+\newcommand{\Heading}[1]{\par\vskip 11pt plus 1fill{\rmfamily\bfseries\fontsize{15.4}{17.6}\selectfont\color{Ink}#1\par}\vskip 5pt}
+\newcommand{\CiteNote}[1]{\nobreak\hspace{1.2pt}\raisebox{.52ex}{\sffamily\bfseries\fontsize{7.1}{7.1}\selectfont\color{Teal}#1}}
+\newcommand{\Para}[2]{\par\textbf{\color{Ink}#1}\enspace #2\par}
+\newcommand{\Row}[2]{\par\vskip 5.1pt\RuleLine\vskip 5.1pt
+\noindent\begin{minipage}[t]{.226\linewidth}\RaggedRight\fontsize{10}{13.5}\selectfont\bfseries\color{Teal}#1\end{minipage}\hfill\begin{minipage}[t]{.754\linewidth}\raggedright\fontsize{10.2}{13.5}\selectfont #2\end{minipage}\par}
+\newcommand{\Inset}[1]{\par\vskip 12pt plus .9fill\begingroup\setlength{\fboxsep}{10pt}\colorbox{Wash}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\RaggedRight\fontsize{10.3}{13.9}\selectfont\color{Ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\Sources}{\par\vskip 13pt plus 1.3fill\RuleLine\vskip 6pt
+{\color{Muted}\LabelText{SOURCES}\par}\vskip 3.3pt
+\fontsize{8.45}{11.1}\selectfont}
+\newcommand{\EndPage}[1]{\par\vskip 10pt\RuleLine\vskip 7pt
+{\color{Muted}\fontsize{8.7}{10}\selectfont\textbf{Nikunj Goyal}\quad Scribe team\hfill Confidential\quad / \quad 20 Dec 2026\quad / \quad\textbf{\color{Ink}#1 of 4}\par}
+\egroup\newpage}
+\newcommand{\Source}[3]{\par\noindent\makebox[18pt][l]{\color{Teal}\bfseries\hypertarget{ref#1}{#1}}\href{#2}{#3}\par}
+\newcommand{\DateItem}[3]{\begin{minipage}[t]{.237\linewidth}\RaggedRight{\color{Teal}\LabelText{#1}\par}\vskip 2pt{\rmfamily\bfseries\color{Ink}\fontsize{15}{17}\selectfont #2\par}\vskip 2pt{\fontsize{9.3}{11.6}\selectfont #3\par}\end{minipage}}
+\begin{document}
+\StartPage{1}{Pediatric asthma follow-up}{01\quad GUARDIAN}
+\Deck{An asthma emergency raises three questions. When should the child return? Does the visit count toward quality reporting? What will the insurer pay?}
+\Para{Case assumptions.}{A fictional nine-year-old with asthma goes home from the emergency department (ED) on August 1, 2026. Assume California Medi-Cal coverage through Molina, an established patient seen in person and a participating pediatrician paid per visit under a direct Molina contract.}
+\Heading{When should the child return?}
+For a child this age, the Global Initiative for Asthma (GINA) recommends follow-up within two to five days after discharge.\CiteNote{\hyperlink{ref3}{3}} Guardian should ask staff to contact the family immediately and flag any earlier return instructions. A visit on August 20 would miss this clinical target but could still count for quality reporting.\CiteNote{\hyperlink{ref1}{1}}
+\Inset{\DateItem{DAY 0}{Aug 1}{Discharge home}\hfill\DateItem{DAYS 2 TO 5}{Aug 3 to 6}{Clinical target}\hfill\DateItem{DAY 4}{Aug 5}{Office visit}\hfill\DateItem{DAY 30}{Aug 31}{Last eligible day}}
+\Heading{Which episodes count?}
+For HEDIS measurement year 2026, NCQA introduced \textbf{Follow-Up After Acute and Urgent Care Visits for Asthma (AAF-E)} and retired Asthma Medication Ratio. California requires Electronic Clinical Data Systems (ECDS) reporting in 2027 for 2026 care. AAF-E is report-only, with no minimum performance level. The rate is the share of eligible episodes followed by qualifying outpatient asthma care within 30 days.\CiteNote{\hyperlink{ref1}{1},\hyperlink{ref2}{2}}
+\Row{Find the episode}{Use the service date for ED or urgent care visits and the discharge date for acute inpatient or observation stays. Require age 5 to 64 on that date and asthma documented for that event. A past asthma diagnosis alone cannot link an unrelated ED visit to asthma.\CiteNote{\hyperlink{ref1}{1},\hyperlink{ref4}{4}}}
+\Row{Check eligibility}{Include events from January 1 through December 1. Check continuous enrollment on days 0 to 30 and count one episode per 31-day period. Check exclusions for hospice, death and cystic fibrosis. Reassess linked admissions and transfers before counting an ED visit separately.\CiteNote{\hyperlink{ref4}{4}}}
+\Row{Find follow-up}{Match a completed, qualifying outpatient visit with asthma documented on days 1 to 30. Exclude same-day and urgent care follow-ups. A booking, reminder or refill alone leaves the gap open.\CiteNote{\hyperlink{ref1}{1},\hyperlink{ref4}{4},\hyperlink{ref5}{5}}}
+\Heading{How Guardian should handle uncertainty}
+Recheck provisional eligibility when enrollment or transfer records arrive. Keep outreach active even if the child falls outside the reporting population. The detailed episode rules above come from public plan guidance. Official reporting requires verification against NCQA's licensed specifications and value sets.\CiteNote{\hyperlink{ref4}{4},\hyperlink{ref6}{6}}
+\Sources
+\Source{1}{https://www.ncqa.org/blog/hedis-my-2026-whats-new-whats-changed-whats-retired/}{NCQA / HEDIS MY 2026 changes, new AAF-E measure and AMR retirement}
+\Source{2}{https://www.dhcs.ca.gov/lo/wp-content/uploads/2026/06/MCAS-MY26-Measure-List-with-QRS.pdf\#page=3}{California DHCS / Medi-Cal Managed Care Accountability Set, MY 2026, pp. 3 and 7}
+\Source{3}{https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf\#page=191}{GINA / Global Strategy for Asthma Management and Prevention, 2026, box 9-7, p. 191}
+\Source{4}{https://www.hopkinsmedicine.org/johns-hopkins-health-plans/providers-physicians/health-care-performance-measures/hedis/follow-up-after-acute-and-urgent-care-visits-for-asthma}{Johns Hopkins Health Plans / AAF-E, MY 2026, episode definitions and exclusions (implementation guidance)}
+\Source{5}{https://www.molinahealthcare.com/-/media/Project/PWS/Healthcare/PDF/PDF/Providers/CA/Resources/HEDIS-Measure-Guide-2026.pdf\#page=89}{Molina Healthcare of California / Priority Medicaid Quality Measures, MY 2026, pp. 89-91}
+\Source{6}{https://store.ncqa.org/hedis-my-2026-volume-2-epub.html}{NCQA / HEDIS MY 2026, Volume 2, technical specifications and Value Set Directory}
+\EndPage{1}
+\StartPage{2}{What the clinician needs to know}{02\quad SCRIBE}
+\Deck{On August 5, the pediatrician needs to know how the child is recovering, what makes treatment difficult and which questions the chart leaves unanswered.}
+\Heading{Before the visit}
+Compare the ED summary with the chart. Show the diagnosis, treatment, discharge instructions, medications, allergies and prior attacks with dates and sources. Flag missing or conflicting information.\CiteNote{\hyperlink{ref3}{3},\hyperlink{ref9}{9}}
+\Row{Recovery and risk}{Ask about recovery, prior intensive care, steroid courses and repeat ED visits. Alert the clinician immediately to severe distress or confusion occurring now. Label past symptoms with their dates.\CiteNote{\hyperlink{ref3}{3},\hyperlink{ref7}{7}}}
+\Row{Four-week control}{Ask about daytime symptoms more than twice a week, night waking, activity limits and reliever use. For a short-acting beta agonist, ask about use more than twice weekly, excluding preventive use before exercise. This threshold does not apply to an inhaled corticosteroid-formoterol reliever.\CiteNote{\hyperlink{ref7}{7}}}
+\Row{Treatment at home}{Compare prescribed and actual use, doses, supply and missed doses. Ask the child to demonstrate inhaler and spacer technique. Review triggers, the written action plan, return precautions and the next appointment.\CiteNote{\hyperlink{ref3}{3},\hyperlink{ref8}{8}}}
+\Inset{\textbf{A California referral opportunity.} Dampness or pests warrant asking about a home trigger assessment. Since January 2026, Medi-Cal plans cover assessments through Asthma Preventive Services. The clinician should confirm eligibility before referral.\CiteNote{\hyperlink{ref10}{10}}}
+\Heading{From conversation to a traceable SOAP note}
+Each sentence needs its own source. In this synthetic example, four days of history since discharge cannot establish four weeks of symptom control. Scribe should ask about the earlier weeks.
+\Row{S \enspace Subjective}{\textbf{Parent, segment 4.} “We ran out and missed three doses.” Attribute this to the caregiver. The statement alone does not identify the drug.}
+\Row{O \enspace Objective}{\textbf{August 5 vital sign, V1.} Oxygen saturation measured at 98\%. This observation alone cannot support a normal lung examination.}
+\Row{A \enspace Assessment}{\textbf{Clinician, segment 9.} “The flare has resolved. Mild persistent asthma, uncomplicated today.” Keep the ED exacerbation in the history.}
+\Row{P \enspace Plan}{\textbf{Clinician, segment 10.} “We'll review spacer technique.” Record planned education. Completion still needs evidence.}
+\Heading{Before signing}
+Verify the patient, speaker, timing, negation and meaning. Flag unsupported statements and ask the clinician to resolve conflicts. Store the revision and signer. Molina requires dated, signed entries.\CiteNote{\hyperlink{ref9}{9}}
+\Sources
+\Source{7}{https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf\#page=12}{GINA / Summary Guide for Asthma Management and Prevention, 2026, table 2 and pp. 35-37}
+\Source{8}{https://www.nhlbi.nih.gov/sites/default/files/publications/Asthma\%20Clinicians\%20At-a-Glance\%20508_02-03-21.pdf\#page=2}{NHLBI / 2020 Focused Updates to the Asthma Management Guidelines, ages 5-11}
+\Source{9}{https://www.molinahealthcare.com/-/media/Molina/PublicWebsite/PDF/Providers/ca/Medicaid/2026-CA-MEDI-CAL-PROVIDER-MANUAL.ashx\#page=83}{Molina Healthcare of California / 2026 Medi-Cal Provider Manual, medical records, pp. 82-84}
+\Source{10}{https://www.dhcs.ca.gov/km/wp-content/uploads/2025/10/DHCS-Community-Supports-Policy-Guide.pdf\#page=45}{California DHCS / Community Supports Policy Guide, vol. 1, asthma remediation and trigger assessment, p. 45}
+\EndPage{2}
+\StartPage{3}{Which codes can the visit support?}{03\quad SCRIBE TO RCM}
+\Deck{The August 5 claim should describe the condition the pediatrician treated that day. Copying the emergency diagnosis would incorrectly describe an ongoing attack.}
+\Heading{Choose the diagnosis from today's assessment}
+For outpatient care, list the condition chiefly responsible for the visit first. Ask the clinician to resolve conflicts. Never bill a suspected diagnosis as confirmed. The child still needs active asthma care, so the follow-up code for completed treatment (Z09) does not fit.\CiteNote{\hyperlink{ref11}{11}}
+\Row{August 1 \enspace ED}{Assume the ED clinician documented mild persistent asthma with acute exacerbation. That supports \textbf{J45.31} for the emergency encounter.\CiteNote{\hyperlink{ref12}{12}}}
+\Row{August 5 \enspace Office}{Segment 9 confirms uncomplicated mild persistent asthma today. That supports \textbf{J45.30} for today's visit. If severity is missing, ask for clarification or use supported unspecified coding. Rescue use alone cannot establish severity.\CiteNote{\hyperlink{ref11}{11},\hyperlink{ref12}{12}}}
+\Heading{Select an office evaluation and management level}
+To classify the child as established, verify a prior professional service within three years from this clinician or a colleague in the same group with the same specialty and subspecialty. The ED visit alone cannot establish that relationship. If the practice history is missing, ask for confirmation.\CiteNote{\hyperlink{ref13}{13}}
+\Row{Time method}{Assume the pediatrician attests to \textbf{24 qualifying minutes} on August 5. For this established patient that supports CPT \textbf{99213}. The minimum is 20 minutes, compared with 30 for 99214. Exclude staff time and separately reported work. A recording's length cannot establish total clinician time.\CiteNote{\hyperlink{ref13}{13},\hyperlink{ref14}{14}}}
+\Row{Medical decision making}{Alternatively, assess problems addressed, data reviewed and management risk. Two of the three must meet or exceed the chosen level. A parent's account can contribute when independent history is necessary. Record why it was needed.\CiteNote{\hyperlink{ref13}{13}}}
+\Inset{\textbf{Proposed service line}\hfill \textbf{99213}\quad / \quad \textbf{J45.30}\quad / \quad \textbf{POS 11}\quad / \quad \textbf{1 unit}\par\vskip 4pt
+The office setting supports place of service 11.\CiteNote{\hyperlink{ref15}{15}} Link the line to the diagnosis, the assessment and the time attestation. The planned spacer review adds no separate service line.}
+\Heading{Before the claim leaves Scribe}
+Use codes valid on the service date. August 2026 falls under the April FY 2026 ICD-10-CM release.\CiteNote{\hyperlink{ref16}{16}} Block unsupported diagnoses, medicines or procedures. A quality measure code list alone cannot establish that a service is billable. Bind clinician approval to the exact note and codes. A subsequent change requires a fresh review before release to revenue cycle management (RCM).
+\Sources
+\Source{11}{https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2026-update/ICD-10-CM\%20April\%201\%202026\%20Guidelines\%20Final.pdf}{CDC/NCHS and CMS / ICD-10-CM Official Guidelines, April 2026, sections I.A.19, I.C.10, I.C.21 and IV}
+\Source{12}{https://www.cms.gov/icd10m/FY2026-fr-v43.1-fullcode-cms/fullcode_cms/P0112.html}{CMS / FY 2026 ICD-10-CM definitions, J45.30 and J45.31}
+\Source{13}{https://www.ama-assn.org/system/files/2023-e-m-descriptors-guidelines.pdf}{AMA / CPT evaluation and management guidelines, patient status, total time and table 1}
+\Source{14}{https://www.ama-assn.org/system/files/cpt-assistant-oct2024-prior-auth.pdf\#page=6}{AMA / CPT Assistant, October 2024 special edition, office visit time thresholds, table 1, p. 6}
+\Source{15}{https://www.cms.gov/medicare/coding-billing/place-of-service-codes/code-sets}{CMS / Place of Service Code Set, code 11}
+\Source{16}{https://www.cms.gov/medicare/coding-billing/icd-10-codes}{CMS / ICD-10-CM code releases by encounter date}
+\EndPage{3}
+\StartPage{4}{What happens after approval?}{04\quad RCM TO GUARDIAN}
+\Deck{A rejected claim can still describe a completed visit. RCM handles payment while Guardian checks the signed record against the follow-up measure.}
+\Heading{Check the payer and the packet}
+\Row{Eligibility and route}{Verify coverage before the August 5 visit, including other insurance. Medi-Cal generally pays last. Check whether Molina Direct or a delegated medical group handles payment before routing the claim.\CiteNote{\hyperlink{ref17}{17},\hyperlink{ref18}{18},\hyperlink{ref19}{19}}}
+\Row{Authorization and identifiers}{Molina exempts ordinary participating-provider office visits from prior authorization. Check additional services separately. Hold the claim if the rendering clinician's national provider identifier (NPI) is missing.\CiteNote{\hyperlink{ref20}{20},\hyperlink{ref21}{21}}}
+\Row{Professional claim}{Build a simulated 837P packet with patient, subscriber, payer, billing and rendering providers, service date, location, ordered diagnoses, procedure, diagnosis pointer, units and charge. Check totals and duplicates. Keep the transcript and approval record in the clinic's audit trail.\CiteNote{\hyperlink{ref22}{22},\hyperlink{ref23}{23}}}
+\Heading{Follow the claim through payment}
+Submit the approved claim electronically. A 999 acknowledgment addresses transaction format. Check the 277CA for claim acceptance or rejection. If the response is missing, query status (276/277) before resending. Match the 835 remittance to the submission and service line, record adjustments and reconcile any payment with the deposit.\CiteNote{\hyperlink{ref23}{23},\hyperlink{ref24}{24}}
+\par\vskip 6pt
+California gives this plan 30 calendar days from receipt in 2026 to pay a complete claim or issue written notice of contest or denial. Review denials for correction or dispute. Never bill the family for contractual reductions on this covered service.\CiteNote{\hyperlink{ref17}{17},\hyperlink{ref25}{25},\hyperlink{ref26}{26}}
+\Inset{\textbf{Example of a rejected claim.} RCM sends Guardian the encounter ID and rejection reason, fixes a provider mismatch and tracks resubmission. Guardian retains the signed day-4 visit, subject to enrollment and exclusions. NCQA accepts electronic clinical records as well as claims data for this measure.\CiteNote{\hyperlink{ref2}{2},\hyperlink{ref27}{27}}}
+\Heading{Open questions before live use}
+\Para{Measure.}{Which licensed 2026 value sets, diagnosis positions and transfer rules apply? Keep ambiguous episodes under review until the plan confirms them.\CiteNote{\hyperlink{ref6}{6}}}
+\par\vskip 4pt
+\Para{Contract.}{Who bears payment responsibility, which filing and correction deadlines apply, and what rate is contracted? Use synthetic amounts and simulated responses until verified.}
+\Sources
+\Source{17}{https://www.molinahealthcare.com/-/media/Molina/PublicWebsite/PDF/Providers/ca/Medicaid/2026-CA-MEDI-CAL-PROVIDER-MANUAL.ashx\#page=74}{Molina / 2026 Medi-Cal Provider Manual, balance billing and eligibility, pp. 73-75}
+\Source{18}{https://www.dhcs.ca.gov/services/other-health-coverage/}{California DHCS / Other Health Coverage and payer order}
+\Source{19}{https://www.molinahealthcare.com/-/media/Molina/PublicWebsite/PDF/Providers/ca/Medicaid/Provider-Bulletin-01-12-2024-Member-ID-Card-Molina-Direct-Indicator-IE-LA-SAC-SD.ashx}{Molina California / Member ID Card and Molina Direct Indicator, January 2024}
+\Source{20}{https://www.molinahealthcare.com/providers/ca/prior-auth}{Molina California / Prior authorization rules for participating providers}
+\Source{21}{https://www.molinahealthcare.com/-/media/Molina/PublicWebsite/PDF/Providers/ca/Medicaid/Provider-Bulletin-03-29-2024-Claims-Rejections-IM-IE-LA-OC-SAC-SD.ashx}{Molina California / Claims Rejections, March 2024, rendering provider NPI}
+\Source{22}{https://www.nucc.org/index.php?Itemid=114\&id=197\&option=com_content\&view=article}{NUCC / 1500 Claim Form Reference Instruction Manual, version 13.0}
+\Source{23}{https://www.cms.gov/priorities/key-initiatives/burden-reduction/administrative-simplification/hipaa/adopted-standards-operating-rules}{CMS / Adopted Standards and Operating Rules for electronic transactions}
+\Source{24}{https://x12.org/resources/requests-for-interpretation/rfi-2099-999-confirming-claim-receipt}{X12 / RFI 2099, 999 acknowledgment and 277CA claim receipt}
+\Source{25}{https://dmhc.ca.gov/Portals/0/Docs/OPL/APL25-007-AssemblyBill3275Guidance\%28Claim\%20Reimbursement\%29\%284_1_2025\%29.pdf}{California DMHC / All Plan Letter 25-007, claim reimbursement from January 2026}
+\Source{26}{https://www.molinahealthcare.com/-/media/Molina/PublicWebsite/PDF/Providers/ca/Medicaid/Provider-Bulletin-04-15-2026-Provider-Disputes-IM-IE-LA-OC-SAC-SD.ashx}{Molina California / Provider Disputes, April 2026}
+\Source{27}{https://www.ncqa.org/resources/hedis-electronic-clinical-data-systems-ecds-reporting/}{NCQA / HEDIS Electronic Clinical Data Systems reporting and eligible data sources}
+\EndPage{4}
+\end{document}
+

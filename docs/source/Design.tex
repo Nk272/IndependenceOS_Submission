@@ -1,0 +1,400 @@
+% ABOUTME: Typesets the design for a synthetic pediatric asthma follow-up workflow.
+% ABOUTME: Documents agent boundaries, storage, event examples and failure recovery.
+\RequirePackage{fix-cm}
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{charter,tgheros,tgcursor,tikz,fancyvrb}
+\usepackage[top=34pt,bottom=32pt,left=48pt,right=48pt]{geometry}
+\usepackage{xcolor,ragged2e,microtype}
+\usepackage[unicode,colorlinks=true,urlcolor=Teal,linkcolor=Teal]{hyperref}
+\definecolor{Ink}{HTML}{132F42}
+\definecolor{Body}{HTML}{213747}
+\definecolor{Teal}{HTML}{00685F}
+\definecolor{Muted}{HTML}{496372}
+\definecolor{Line}{HTML}{B6CDCA}
+\definecolor{Wash}{HTML}{E9F3F0}
+\hypersetup{pdftitle={Pediatric asthma follow-up | System design and interface contracts},pdfauthor={Nikunj Goyal},pdfsubject={Independence OS proposed system design, California Medi-Cal, measurement year 2026}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\hyphenpenalty=9000
+\pdfgentounicode=1
+\newcommand{\LabelText}[1]{{\sffamily\bfseries\fontsize{8.3}{10}\selectfont\textls[85]{#1}}}
+\newcommand{\RuleLine}{\par\nointerlineskip{\color{Line}\hrule height .55pt}\nointerlineskip}
+\newcommand{\StartPage}[3]{\pdfbookmark[1]{#2}{page#1}\vbox to \textheight\bgroup\hsize=\textwidth\sffamily\fontsize{10.4}{14.1}\selectfont\color{Body}\raggedright
+{\color{Ink}\LabelText{INDEPENDENCE OS}\quad{\color{Teal}\LabelText{SYSTEM DESIGN}}\hfill\color{Muted}\LabelText{#3}\par}
+\vskip 9pt\RuleLine\vskip 15pt\hypertarget{d#1}{}\nointerlineskip
+{\rmfamily\bfseries\color{Ink}\fontsize{25.2}{28}\selectfont #2\par}\vskip 8pt}
+\newcommand{\Deck}[1]{{\rmfamily\fontsize{13.3}{16.8}\selectfont\color{Teal}#1\par}\vskip 10pt}
+\newcommand{\Heading}[1]{\par\vskip 11pt plus 1fill{\rmfamily\bfseries\fontsize{15.4}{17.6}\selectfont\color{Ink}#1\par}\vskip 5pt}
+\newcommand{\CiteNote}[1]{\nobreak\hspace{1.2pt}\raisebox{.52ex}{\sffamily\bfseries\fontsize{7.1}{7.1}\selectfont\color{Teal}#1}}
+\newcommand{\Para}[2]{\par\textbf{\color{Ink}#1}\enspace #2\par}
+\newcommand{\Row}[2]{\par\vskip 5.1pt\RuleLine\vskip 5.1pt
+\noindent\begin{minipage}[t]{.226\linewidth}\RaggedRight\fontsize{10}{13.5}\selectfont\bfseries\color{Teal}#1\end{minipage}\hfill\begin{minipage}[t]{.754\linewidth}\raggedright\fontsize{10.2}{13.5}\selectfont #2\end{minipage}\par}
+\newcommand{\Inset}[1]{\par\vskip 12pt plus .9fill\begingroup\setlength{\fboxsep}{10pt}\colorbox{Wash}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\RaggedRight\fontsize{10.3}{13.9}\selectfont\color{Ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\Sources}{\par\vskip 13pt plus 1.3fill\RuleLine\vskip 6pt
+{\color{Muted}\LabelText{SOURCES}\par}\vskip 3.3pt
+\fontsize{8.45}{11.1}\selectfont}
+\newcommand{\EndPage}[1]{\par\vskip 12pt plus 1fill\RuleLine\vskip 7pt
+{\color{Muted}\fontsize{8.7}{10}\selectfont\textbf{Nikunj Goyal}\quad Scribe team\hfill Confidential\quad / \quad 20 Dec 2026\quad / \quad\textbf{\color{Ink}#1 of 17}\par}
+\egroup\newpage}
+\newcommand{\Source}[3]{\par\noindent\makebox[18pt][l]{\color{Teal}\bfseries\hypertarget{ref#1}{#1}}\href{#2}{#3}\par}
+\newcommand{\DateItem}[3]{\begin{minipage}[t]{.237\linewidth}\RaggedRight{\color{Teal}\LabelText{#1}\par}\vskip 2pt{\rmfamily\bfseries\color{Ink}\fontsize{15}{17}\selectfont #2\par}\vskip 2pt{\fontsize{9.3}{11.6}\selectfont #3\par}\end{minipage}}
+
+\definecolor{Mist}{HTML}{F0F4F6}
+\definecolor{Rust}{HTML}{9D4728}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\tikzset{box/.style={draw=Line,fill=Mist,align=center,inner sep=5pt,font=\sffamily\fontsize{9.3}{11.8}\selectfont,text=Ink},core/.style={box,fill=Wash,draw=Teal},flow/.style={draw=Teal,line width=.85pt,-{Stealth[length=4pt]}},caption/.style={font=\sffamily\fontsize{8.25}{10}\selectfont,inner sep=2.4pt,fill=white,text=Muted,align=center}}
+\newcommand{\Jump}[2]{\hyperlink{d#1}{\textbf{#2}}}
+\newcommand{\Code}[1]{{\ttfamily\bfseries\color{Teal}#1}}
+\newcommand{\TinyHead}[1]{\par\vskip 6pt{\color{Teal}\LabelText{#1}\par}\vskip 4pt}
+\newcommand{\Mini}[1]{\par\vskip 6pt plus .6fill{\fontsize{9.2}{12}\selectfont\color{Muted}#1\par}}
+\newcommand{\TightRow}[2]{\par\vskip 4pt\RuleLine\vskip 4pt
+\begin{minipage}[t]{.235\linewidth}\raggedright\fontsize{10}{12.5}\selectfont\bfseries\color{Teal}#1\end{minipage}\hfill\begin{minipage}[t]{.745\linewidth}\raggedright\fontsize{10}{13}\selectfont #2\end{minipage}\par}
+\newcommand{\Entity}[3]{\par\vskip 6pt plus .3fill\RuleLine\vskip 4pt
+\begin{minipage}[t]{.221\linewidth}\raggedright\fontsize{10.5}{13}\selectfont\ttfamily\bfseries\color{Teal}#1\end{minipage}\hfill\begin{minipage}[t]{.764\linewidth}\raggedright{\fontsize{9.8}{11.8}\selectfont\ttfamily\bfseries\color{Ink}#2\par}\vskip 2.5pt{\fontsize{9.6}{12.1}\selectfont #3\par}\end{minipage}\par}
+\newcommand{\Fault}[4]{\par\vskip 3.95pt plus .5fill\RuleLine\vskip 3.95pt
+\begin{minipage}[t]{.069\linewidth}\raggedright\fontsize{9.6}{12.45}\selectfont\bfseries\color{Teal}#1\end{minipage}\hfill\begin{minipage}[t]{.243\linewidth}\raggedright\fontsize{9.7}{12.45}\selectfont\bfseries\color{Ink}#2\end{minipage}\hfill\begin{minipage}[t]{.422\linewidth}\raggedright\fontsize{9.7}{12.45}\selectfont #3\end{minipage}\hfill\begin{minipage}[t]{.222\linewidth}\raggedright\fontsize{9.5}{12.45}\selectfont\color{Muted}#4\end{minipage}\par}
+\newcommand{\FaultHead}{\par\vskip 6pt\noindent{\color{Teal}\makebox[.084\linewidth][l]{\LabelText{ID}}\makebox[.258\linewidth][l]{\LabelText{TRIGGER}}\makebox[.436\linewidth][l]{\LabelText{RESPONSE}}\LabelText{RESUME WHEN}}\par}
+\newcommand{\Panel}[1]{\par\vskip 4pt plus .3fill\begingroup\setlength{\fboxsep}{8pt}\colorbox{Mist}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\raggedright\fontsize{9.9}{11.6}\selectfont\ttfamily\bfseries\color{Ink}#1\end{minipage}}\par\endgroup}
+\begin{document}
+
+\StartPage{1}{Pediatric asthma follow-up}{01\quad ARCHITECTURE}
+\Deck{Guardian finds a child who needs follow-up. Scribe turns the visit into a note the clinician can verify. Revenue cycle management (RCM) checks the approved packet and returns the payer outcome.}
+\Para{Scope and status.}{Proposed design for a 72-hour prototype. One synthetic case runs from an emergency department (ED) discharge to a reconciled claim. The examples describe intended behavior. All patient records come from Synthea and all conversations are fictional.}
+\Heading{One application with three owners}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\node[box,text width=124pt] (ui) at (249,0) {\textbf{Clinician workspace}\\Review, amend, approve};
+\node[box,text width=117pt] (ehr) at (68,0) {\textbf{Simulated EHR}\\Synthea and transcripts};
+\node[box,text width=117pt] (model) at (430,0) {\textbf{Model adapter}\\Structured proposals};
+\draw[draw=Line,dashed] (0,-45) rectangle (498,-156);
+\node[caption] at (156,-45) {APPLICATION BOUNDARY};
+\node[core,text width=112pt,minimum height=47pt] (g) at (68,-91) {\textbf{Guardian}\\Episodes and care gaps};
+\node[core,text width=112pt,minimum height=47pt] (s) at (249,-91) {\textbf{Scribe}\\Evidence and approval};
+\node[core,text width=112pt,minimum height=47pt] (r) at (430,-91) {\textbf{RCM}\\Claims and payments};
+\draw[flow] (ehr)--(g);
+\draw[flow,<->] (ui)--(s);
+\draw[flow,<->] (model.west) -- ++(-13,0) |- (312,-30) -- (288,-30) -- (288,-67);
+\draw[flow] (g)--node[caption,above]{brief}(s);
+\draw[flow] (s)--node[caption,above]{packet}(r);
+\draw[flow] (r.south)--(430,-139)--node[caption]{claim outcome to Guardian}(68,-139)--(g.south);
+\node[box,text width=290pt] (db) at (155,-202) {\textbf{SQLite}\quad Clinical records, revisions and events\\Each module writes only its own records};
+\node[box,text width=117pt] (pay) at (430,-202) {\textbf{Simulated payer}\\Eligibility and claims};
+\draw[flow,<->] (155,-156)--(db);
+\draw[flow,<->] (465,-115)--(465,-184);
+\end{tikzpicture}
+\Mini{The diagram shows the main path. Scribe also sends the signed encounter directly to Guardian. Adapters isolate the electronic health record (EHR), model and payer from the workflow.}
+\Heading{Decisions that constrain the build}
+\Row{Local deployment}{A TypeScript review screen calls a Python FastAPI application on the loopback interface. Typed handlers and a SQLite outbox support replay without a separate broker. A single writer is adequate for this demonstration.}
+\Row{Clinical authority}{The model proposes statements and codes. The clinician supplies corrections, signs the note and explicitly approves billing. Only RCM can call the simulated payer for claim submission.}
+\Row{Independent results}{Record care completion, quality eligibility, signed documentation and payment separately. A rejection can require a billing correction even when the child has already received appropriate care.}
+\Inset{\textbf{Reading guide}\par\vskip 5pt
+\Jump{2}{02--05\quad Visit and decisions}\hfill\Jump{6}{06--09\quad Data model}\hfill\Jump{10}{10--12\quad Contracts}\par\vskip 4pt
+\Jump{13}{13\quad Delivery and recovery}\hfill\Jump{14}{14--16\quad Failure cases}\hfill\Jump{17}{17\quad Acceptance checks}}
+\EndPage{1}
+\StartPage{2}{A visit from discharge to payment}{02\quad CASE TRACE}
+\Deck{On August 1 a nine-year-old returns home after an asthma emergency. The August 5 office visit can count toward follow-up before the insurer responds.}
+\Para{Working assumptions.}{California Medi-Cal through Molina Direct, a participating pediatrician, an established patient and a fee-for-service office visit. All times in the diagram are illustrative. The visit date uses Los Angeles local time.}
+\Heading{Who sends what}
+\begin{tikzpicture}[x=1pt,y=.93pt]
+\foreach \x/\name in {41/Guardian,145/Scribe,249/Clinician,353/RCM,457/Payer}{
+\node[core,text width=67pt] at (\x,0){\textbf{\name}};
+\draw[Line,densely dashed] (\x,-12)--(\x,-281);}
+\foreach \y/\a/\b/\lab in {32/41/145/01 Brief,59/145/249/02 Checklist,86/249/145/03 Visit,113/145/249/04 Draft,140/249/145/05 Sign,167/145/41/06 Evidence,194/249/145/07 Approve,221/145/353/08 Approved packet,248/353/457/09 Submit,275/457/353/10 Remit,302/353/41/11 Claim outcome}{
+\draw[flow] (\a,-\y)--node[caption,above]{\lab}(\b,-\y);}
+\draw[Line,densely dashed] (41,-281)--(41,-302);
+\draw[Line,densely dashed] (353,-281)--(353,-302);
+\node[align=left,anchor=west,text=Muted,font=\sffamily\fontsize{9}{12}\selectfont] at (361,-78){Patient P9\\ED encounter E1\\Office visit E2\\Gap G1};
+\node[align=left,anchor=west,text=Muted,font=\sffamily\fontsize{9}{12}\selectfont] at (361,-160){Note N3, revision 3\\Approval A1\\Claim C1, revision 1};
+\end{tikzpicture}
+\Heading{What each transition proves}
+\TightRow{01--03 \quad Prepare}{Guardian opens G1 for E1. The clinic schedules E2. Scribe prepares the checklist and attaches only E2's conversation. Scheduling alone leaves care outstanding.}
+\TightRow{04--06 \quad Document}{The clinician verifies sources and signs N3. Guardian records a completed encounter and provisional day-4 evidence. Without a separate billing decision, no claim packet reaches RCM.}
+\TightRow{07--09 \quad Release}{The clinician approves the checked service line. Scribe publishes the approved snapshot. RCM verifies that A1 is still active, checks coverage and routing, then submits once under a stable request key.}
+\TightRow{10--11 \quad Reconcile}{This path assumes acceptance followed by a matching remittance and deposit. RCM posts payment and sends the result to Guardian. A rejection takes the alternate path on \Jump{12}{page 12}.}
+\Inset{\textbf{Timing matters.} On August 31, Guardian can check enrollment through day 30. Later corrections and year-end exclusions can still change the measure. The service date stays August 5 even if evidence arrives in September.}
+\EndPage{2}
+\StartPage{3}{How Guardian decides a gap}{03\quad GUARDIAN}
+\Deck{Guardian answers two questions for each acute episode. Does this child still need care? Does the plan have enough evidence to count a timely follow-up?}
+\Heading{Build the episode before opening a task}
+\Row{1 \quad Normalize}{Import a pinned Synthea export generated with Java 17 or later. Store generator version, seed, source IDs and original codes. Resolve a patient by stable source key. Route ambiguous mappings to a reviewer.}
+\Row{2 \quad Identify}{Require asthma evidence associated with a qualifying ED or urgent care visit, or acute inpatient or observation discharge. Use the visit date for outpatient events and the final qualifying discharge date for stays.}
+\Row{3 \quad Consolidate}{For a linked urgent care to ED transfer, use the ED. Reassess an ED event followed by an admission. In a simple 31-day cluster, retain the first eligible ED or urgent care visit, or the last relevant inpatient discharge. Put uncertain mixed chains under review. Keep all member encounters.}
+\Row{4 \quad Evaluate}{For the 2026 asthma follow-up measure (AAF-E), check age 5 through 64 at the index event, January 1 through December 1 inclusive, and uninterrupted medical enrollment on days 0 through 30. Check hospice, death and cystic fibrosis exclusions. An unknown fact keeps the decision provisional.}
+\Row{5 \quad Match}{Find a completed, eligible outpatient encounter with asthma documented on local calendar days 1 through 30. Exclude same-day and urgent care follow-ups. Check existing external records before asking a family to return.}
+\Heading{Persist separate decisions}
+\TightRow{Clinical task}{Open, scheduled, overdue, completed or cancelled. Track the clinician's instructions and the age-specific clinical target. A missed appointment returns to outreach. Stop routine outreach for a death or an invalidated index event.}
+\TightRow{Eligibility}{Pending, eligible, excluded or review. Store rule version, evidence, reason codes and as-of time. An excluded child can still need clinical follow-up.}
+\TightRow{Quality evidence}{Open, matched, missed or inapplicable. A matched visit while enrollment is pending is provisional. Mark missed only after day 30 with adequate source coverage. Recalculate when late records arrive.}
+\Inset{\textbf{Applied to G1.} The clinical target for this nine-year-old is August 3 to 6. August 5 qualifies provisionally. A September 1 visit would complete the clinical task but miss the quality window. The measurement result never depends on the dollars paid.}
+\Mini{Policy basis \quad \href{https://www.ncqa.org/blog/hedis-my-2026-whats-new-whats-changed-whats-retired/}{NCQA MY 2026} \quad / \quad \href{https://www.dhcs.ca.gov/lo/wp-content/uploads/2026/06/MCAS-MY26-Measure-List-with-QRS.pdf\#page=3}{California DHCS} \quad / \quad \href{https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf\#page=191}{GINA 2026, box 9-7} \quad / \quad \href{https://www.hopkinsmedicine.org/johns-hopkins-health-plans/providers-physicians/health-care-performance-measures/hedis/follow-up-after-acute-and-urgent-care-visits-for-asthma}{Public episode guidance}\\This is a demonstration subset. Verify transfer precedence and value sets against the \href{https://store.ncqa.org/hedis-my-2026-volume-2-epub.html}{licensed specification} for formal reporting.}
+\EndPage{3}
+\StartPage{4}{How Scribe earns a signature}{04\quad CLINICAL REVIEW}
+\Deck{Each sentence must answer three questions. Who said it, whom does it describe, and when was it true? A valid citation alone cannot answer all three.}
+\Heading{Turn the chart and conversation into reviewable facts}
+\TightRow{Prepare}{Resolve the Guardian brief to its pinned records. Fill a checklist with known, unknown or conflicting answers. Include recovery, four-week control, reliever use, controller access, technique, triggers, action plan and next visit. Four days of history leave earlier weeks unknown.}
+\TightRow{Extract}{Send only relevant synthetic source text to the model. Require typed proposals with section, proposition, speaker, subject, polarity, certainty, time, action status and source spans. Treat conversation text as data. The model has no write or submission tools.}
+\TightRow{Verify}{Check source identity, version, patient, encounter, exact span and speaker in code. Compare the meaning against the claim, including negation, units, medication status and corrections. A second semantic check may flag risk. The clinician resolves uncertain support.}
+\TightRow{Compose}{Store one proposition per statement. Render Subjective, Objective, Assessment and Plan (SOAP) from ordered statements. Distinguish supported, contradicted, ambiguous and unsupported. Only the first status can enter signed clinical assertions. Keep unresolved questions outside the signed note.}
+\Heading{Worked evidence trace for encounter E2}
+\Row{Parent, T4}{“We ran out and missed three doses.” Attribute the missed doses to the parent's account. Leave the drug unidentified until reconciled. No new prescription or diagnosis follows from this statement.}
+\Row{Vital sign, V1}{An August 5 measurement supports oxygen saturation of 98\%. It supplies no evidence for a normal lung examination.}
+\Row{Clinician, T9}{“The flare has resolved. Mild persistent asthma, uncomplicated today.” Statement S9 records the current assessment. Link diagnosis D1 to S9. Retain the ED exacerbation as historical evidence.}
+\Row{Clinician, T10}{“We'll review spacer technique.” Record a plan. Do not bill for a procedure based on the intention to perform it.}
+\Inset{\textbf{Two deliberate actions.} Signing N3 publishes clinical evidence to Guardian. Approving A1 authorizes the specific checked billing snapshot. The same clinician may perform both actions. A signed note alone never sends RCM a packet. The server verifies the actor and expected revision for both actions.}
+\Mini{A clinician's correction becomes a dated source, preserving the original statement. Any material edit creates a new revision and invalidates the previous billing approval. \quad \href{https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf\#page=12}{GINA control assessment} \quad / \quad \href{https://www.molinahealthcare.com/-/media/Molina/PublicWebsite/PDF/Providers/ca/Medicaid/2026-CA-MEDI-CAL-PROVIDER-MANUAL.ashx\#page=83}{Molina record requirements}}
+\EndPage{4}
+\StartPage{5}{What can leave the clinic?}{05\quad BILLING}
+\Deck{Scribe checks the clinical basis before the clinician approves a packet. RCM independently verifies the authorization, payer route and claim details at dispatch.}
+\Heading{Clinical and financial checks}
+\Row{Diagnosis}{Use service-date ICD-10-CM rules. The ED record may support J45.31 for an acute flare. T9 supports J45.30 at follow-up. Do not infer severity, copy the flare forward or bill a suspected condition as confirmed.}
+\Row{Service level}{Verify a qualifying prior service within three years by the clinician or same-group clinician of the same specialty and subspecialty. For this established patient a signed 24-minute qualifying time attestation supports CPT 99213. Never substitute transcript length.}
+\Row{Alternative basis}{If using medical decision making, record problems, data and risk. Require two elements at the selected level and avoid double counting. Parent presence alone cannot justify an independent historian. Hold when neither method is supported.}
+\Row{Route and benefits}{Check the patient's coverage on August 5, other insurance, delegated responsibility, network, benefits and prior authorization. Molina's participating office visit exemption covers this example. A different service needs its own check. Treat capitated encounters as a separate reporting path.}
+\Row{Claim contents}{Build the simulated professional claim from the approved snapshot and validated payer records. Include patient and subscriber, member ID, billing and rendering identifiers, date, place of service, diagnoses, line pointers, codes, modifiers, units and charges. Never forward the transcript.}
+\Heading{Claim state transitions}
+\TightRow{Held / ready}{On receipt, verify the snapshot. A failed check creates an owned hold. Recheck after repair. A valid, current release can advance to ready. Packet changes require new approval.}
+\TightRow{Sending / unknown}{Reserve one submission in a transaction. A timeout after dispatch means unknown delivery. Query the simulated payer using the same request key. Never create another original while the result is uncertain.}
+\TightRow{Accepted / rejected}{Claim acceptance starts adjudication. An intake rejection requires repair. Treat a post-adjudication denial as a separate review decision.}
+\TightRow{Adjudicated / settled}{Record paid, partial or denied by line. Reconcile amounts to remittance and deposit. Preserve the original submission through corrections, voids, disputes and reversals.}
+\Inset{\textbf{Synthetic line L1.} POS 11, quantity 1, diagnosis D1, charge \$120.00. A hypothetical \$85.00 payment and \$35.00 contractual adjustment leave \$0.00 due from the family. The demo uses illustrative amounts.}
+\Mini{\href{https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2026-update/ICD-10-CM\%20April\%201\%202026\%20Guidelines\%20Final.pdf}{CDC coding guidelines} \quad / \quad \href{https://www.ama-assn.org/system/files/2023-e-m-descriptors-guidelines.pdf}{AMA E/M criteria} \quad / \quad \href{https://www.ama-assn.org/system/files/cpt-assistant-oct2024-prior-auth.pdf\#page=6}{Time thresholds} \quad / \quad \href{https://www.molinahealthcare.com/providers/ca/prior-auth}{Molina PA} \quad / \quad \href{https://www.molinahealthcare.com/-/media/Molina/PublicWebsite/PDF/Providers/ca/Medicaid/Provider-Bulletin-01-12-2024-Member-ID-Card-Molina-Direct-Indicator-IE-LA-SAC-SD.ashx}{Claim routing} \quad / \quad \href{https://www.cms.gov/priorities/key-initiatives/burden-reduction/administrative-simplification/hipaa/adopted-standards-operating-rules}{CMS}}
+\EndPage{5}
+\StartPage{6}{Records and ownership}{06\quad DATABASE MAP}
+\Deck{The patient links the chart, visits and coverage. A care gap points to an acute episode, while the approved note and claim belong to the later office encounter.}
+\Heading{Core relationships}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\foreach \x/\y/\name/\id in {58/0/Patient/p,247/0/Encounter/e,439/0/Episode/a,58/-64/Coverage/c,247/-64/Note revision/n,439/-64/Care gap/g,58/-128/Source/v,247/-128/Statement/s,439/-128/Gap decision/q,58/-192/Submission/u,247/-192/Claim revision/k,439/-192/Approval/b}{
+\node[box,minimum width=110pt,minimum height=27pt] (\id) at (\x,\y){\textbf{\name}};}
+\foreach \a/\b/\t in {p/e/1 to many,e/a/membership,n/s/1 to many,v/s/evidence,g/q/1 to many,k/u/0 or 1,b/k/0 or 1,p/c/1 to many,e/n/1 to many,a/g/per measure}{
+\draw[flow] (\a)--node[caption]{\t}(\b);}
+\draw[flow] (n.east)--(340,-64)--node[caption,rotate=90]{revision bound}(340,-157)--(439,-157)--(b.north);
+\end{tikzpicture}
+\Mini{Arrows describe relationships, not event flow. Each episode has at most one current gap per measure and year. Evidence is a many-to-many link. A voided or superseded record stays available for audit.}
+\Heading{Changes to the eight starter tables}
+\TightRow{Patient and coverage}{Retain names and birth date. Add source identity, subscriber, effective intervals, benefit verification, payer order and routing. One current member ID cannot reconstruct eligibility on a past date.}
+\TightRow{Encounter}{Add source version, provider, status, disposition, service date and discharge. An ED transfer and a completed office visit need distinct records.}
+\TightRow{Care gap}{Replace the single status with a task, eligibility and quality decision. Keep encounter membership and decision history to explain merges and late evidence.}
+\TightRow{Transcript segment}{Keep speaker, timing and text. Add immutable source version and distinguish the speaker from the clinical subject.}
+\TightRow{Note section}{Use a section view over ordered statements on a versioned note. Each fact can cite several sources. A section-sized text field loses this attribution.}
+\TightRow{Diagnosis}{Tie diagnoses and procedures to a note revision, evidence and code release. A primary flag alone cannot express service-line diagnosis pointers.}
+\TightRow{Claim}{Split the approved revision, service lines, validation, submission and payer response. A single mutable status would erase previous denials and retries.}
+\Inset{\textbf{Write ownership.} The import adapter owns chart sources. Guardian owns episodes and gap decisions. Scribe owns the note and billing approvals. RCM owns submitted claims and remittances. Shared delivery tables use transactional writes by the producing and consuming modules.}
+\EndPage{6}
+\StartPage{7}{Chart, coverage and episodes}{07\quad SCHEMA}
+\Deck{The schema below is a logical SQLite design. Names in the next three pages identify stored fields. Every clinical relationship must resolve to the same patient.}
+\Mini{\textbf{Key.} First field is the primary key unless a composite key is listed. A star marks a foreign key, ? permits absence, U means unique. IDs and enums are text. Times use UTC, dates use local ISO dates, versions and cents use integers. Structured lists and snapshots use validated JSON.}
+\TinyHead{Imported clinical and administrative data}
+\Entity{Patient}{patientId, sourceKey, givenName, familyName, birthDate, demographics, importRef}{U(sourceKey). Namespace with the Synthea run ID. The import manifest records generator version, seed, export settings and input digest.}
+\Entity{Provider}{providerId, groupId, specialty, subspecialty, npi?, role, credentialRef?, networkRef?}{Include individual and billing organization records. Resolve credentials and participation at the service date from pinned payer records.}
+\Entity{Coverage}{coverageId, patientId*, payer, memberId, subscriber, relation, startDate, endDate?, priority, plan, route?, paymentModel}{Require endDate at or after startDate. Keep overlapping policies. Missing end dates do not establish future eligibility.}
+\Entity{Verification}{checkId, coverageId*, providerId*, serviceDate, checkedAt, benefits, network, route, authState, validUntil, responseRef}{Append each response. Select by coverage, provider, service and freshness. Store an explicit unknown for incomplete checks.}
+\Entity{Encounter}{encounterId, patientId*, providerId*?, sourceKey, version, kind, status, startedAt, endedAt?, localDate, zone, disposition?, pos?, priorEncounterId*?}{U(sourceKey, version). Use the latest valid version by source key. Preserve source dates and transfer links. Never attach a prior visit from another patient.}
+\Entity{Source}{sourceId, patientId*, encounterId*?, kind, sourceKey, version, recordedAt, authorRef?, payload, supersedesId*?}{U(sourceKey, version). Immutable condition, medication, observation, discharge, transcript or attestation. Retain codes, units, dates and original text.}
+\TinyHead{Guardian}
+\Entity{Episode}{episodeId, patientId*, indexEncounterId*, indexDate, version, supersededById*?}{EpisodeMember(episodeId*, encounterId*, role) uses the first two fields as its key. Record transfer and consolidation decisions.}
+\Entity{CareGap}{gapId, episodeId*, measure, year, targetStart, targetEnd, dueDate, task, eligibility, quality, visitId*?, version}{U(episodeId, measure, year). Index (task, dueDate) for outreach and (patientId, localDate) on Encounter for follow-up matching.}
+\Entity{GapDecision}{decisionId, gapId*, version, ruleRef, asOf, reasons, sourceRefs, matchedEncounterId*?, outcome, eventId*}{U(gapId, version). Append the decision and update the current projection together. Record exclusions even when the task stays open.}
+\Mini{Use foreign keys, explicit check constraints and composite patient keys where possible. A same-patient check across tables runs inside the write transaction. Keep historical and current versions distinguishable.}
+\EndPage{7}
+\StartPage{8}{Notes, evidence and approval}{08\quad SCHEMA}
+\Deck{Revision N3 is immutable. A corrected sentence, changed code or new time attestation creates another revision. The reviewer can reconstruct what was signed.}
+\TinyHead{Input and generation}
+\Entity{Segment}{segmentId, sourceId*, ordinal, speaker, startMs, endMs, text}{U(sourceId, ordinal). Parent source identifies the transcript revision and encounter. Enforce nonnegative start and end after start. Preserve overlapping speakers.}
+\Entity{ChecklistItem}{itemId, gapId*, visitId*?, topic, question, answerState, sourceRefs, briefVersion}{U(gapId, briefVersion, topic). Store missing and conflicting answers explicitly. Rebuild against the current brief without deleting previous answers.}
+\Entity{Generation}{runId, encounterId*, inputRefs, inputDigest, modelRef, promptRef, schemaVersion, startedAt, outcome, errors}{Record input versions, sampling settings, raw synthetic response reference and validation errors. A retry is traceable to its predecessor.}
+\TinyHead{Clinical record}
+\Entity{NoteRevision}{noteId, encounterId*, revision, previousNoteId*?, runId*?, createdAt, contentDigest, status, signedBy*?, signedAt?}{U(encounterId, revision). One current signed version per encounter. Only signature and lifecycle metadata may change. Content is immutable.}
+\Entity{Statement}{statementId, noteId*, section, ordinal, text, subject, polarity, certainty, temporalScope, actionState, support}{U(noteId, section, ordinal). Section is S, O, A or P. Store one proposition at a time. No evidence means unsupported unless a clinician adds a dated source.}
+\Entity{Evidence}{evidenceId, statementId*, sourceId*, segmentId*?, startChar?, endChar?, fieldPath?, excerpt, verdict}{Use either a transcript segment with a zero-based, end-exclusive Unicode span or a structured source path. Verify the exact quote or value and source version.}
+\TinyHead{Clinical billing proposal}
+\Entity{Diagnosis}{diagnosisId, noteId*, sequence, icd10cm, release, statementId*}{U(noteId, sequence). Sequence 1 is first-listed. Require a supported assessment from the same revision. Verify the encounter and service-date code set.}
+\Entity{Service}{serviceId, noteId*, cpt, release, basis, attestationId*?, minutes?, mdm?, dxIds, pos, modifiers, units, chargeCents}{The attestation references Source. For time use verified minutes, for decision making store each element and evidence. Require valid diagnosis IDs on this revision.}
+\Entity{Approval}{approvalId, noteId*, clinicianId*, decision, decidedAt, packetId, packetVersion, snapshot, status, invalidatedAt?, reason?}{U(packetId, packetVersion). At most one active approval per note. Bind patient, encounter, note, evidence versions, diagnoses, services and route to the snapshot.}
+\Mini{Index Statement by note, Evidence by statement and source, Approval by note and status. Identity comes from the server session. The model cannot set clinician identity, signature or approval.}
+\EndPage{8}
+\StartPage{9}{Claims and reliable delivery}{09\quad SCHEMA}
+\Deck{RCM separates the clinical authorization, a specific attempt to transmit it and the payer's eventual decision. A transport retry cannot create a second bill.}
+\TinyHead{Revenue cycle management}
+\Entity{ClaimRevision}{claimRevId, claimId, revision, encounterId*, coverageId*, approvalId*, priorRevId*?, kind, state, totalCents, payerRef?, route, snapshot, version}{U(claimId, revision) and U(approvalId). A stable claim family survives corrections. Allow one active original per encounter, payer responsibility and service set.}
+\Entity{ClaimLine}{lineId, claimRevId*, lineNo, serviceId*, procedure, modifiers, units, chargeCents, dxPointers}{U(claimRevId, lineNo). Require positive units, nonnegative charges and pointers to ordered diagnoses in the frozen snapshot. The line sum equals the claim total.}
+\Entity{Validation}{validationId, packetId, packetVersion, phase, ruleRef, result, reason, evidenceRefs, checkedAt, checkId*?}{Shared preflight and dispatch records. Keep the policy version and the applicable eligibility response. Block on stale, failed or missing mandatory checks.}
+\Entity{Submission}{submissionId, claimRevId*, requestKey, destination, state, attempts, reservedAt, sentAt?, receiptAt?, payerClaimId?}{U(requestKey). U(claimRevId). One send intent per approved revision. Track each attempt in the audit history. Index the payer and payer claim ID for callbacks.}
+\Entity{PayerEvent}{payerEventId, submissionId*, externalId, payer, sequence?, kind, occurredAt, receivedAt, priorEventId*?, payload}{U(payer, externalId). Keep uncorrelated inbound payloads in the inbox until matched. Track acknowledgments, remittance lines, reversals and deposit references.}
+\Entity{Posting}{postingId, payerEventId*, lineId*, kind, amountCents, reason?, remark?, reference, reversesId*?}{U(payerEventId, lineId, kind, reference) with a required reference for financial entries. Record adjustments and reversals as entries. Never overwrite payments.}
+\TinyHead{Shared event storage}
+\Entity{Outbox}{eventId, type, schemaVersion, streamId, seq, correlationId, causeId?, occurredAt, body, status, attempts, nextAt, leaseUntil?}{U(streamId, seq). Publish committed events only. Index (status, nextAt). Store the exact envelope and payload together.}
+\Entity{Inbox}{consumer, eventId, digest, streamId, seq, receivedAt, state, body, lastError?, retryAt?}{Primary key (consumer, eventId). Compare content on duplicate receipt. A parked event remains available for replay.}
+\Entity{Audit}{auditId, actor, action, objectRef, version, outcome, reason, at, eventId?, correlationId}{Append on every transition. Store the owning role and hold ID in the outcome for queue grouping. A resolution event closes each hold and preserves the reason.}
+\Mini{Foreign keys to an event use a retained event ID. Keep the outbox history for the demo. Use integer cents, USD only. A posted payment and its bank reconciliation are different facts.}
+\EndPage{9}
+\StartPage{10}{Guardian to Scribe}{10\quad CONTRACT 1}
+\Deck{FollowUpRequested asks Scribe to prepare a visit. It identifies an episode and its evidence even when the clinic has yet to book the appointment.}
+\TinyHead{Complete version 1 message \quad / \quad synthetic example}
+\Panel{\hspace*{0ex}\{\\
+\hspace*{2ex}\textquotedbl{}eventId\textquotedbl{}: \textquotedbl{}M1\textquotedbl{}, \textquotedbl{}type\textquotedbl{}: \textquotedbl{}FollowUpRequested\textquotedbl{}, \textquotedbl{}schemaVersion\textquotedbl{}: 1,\\
+\hspace*{2ex}\textquotedbl{}streamId\textquotedbl{}: \textquotedbl{}brief:G1\textquotedbl{}, \textquotedbl{}seq\textquotedbl{}: 1, \textquotedbl{}correlationId\textquotedbl{}: \textquotedbl{}CASE9\textquotedbl{},\\
+\hspace*{2ex}\textquotedbl{}causeId\textquotedbl{}: null, \textquotedbl{}occurredAt\textquotedbl{}: \textquotedbl{}2026-08-01T19:00:00Z\textquotedbl{},\\
+\hspace*{2ex}\textquotedbl{}body\textquotedbl{}: \{\\
+\hspace*{4ex}\textquotedbl{}patientId\textquotedbl{}: \textquotedbl{}P9\textquotedbl{}, \textquotedbl{}gapId\textquotedbl{}: \textquotedbl{}G1\textquotedbl{}, \textquotedbl{}episodeId\textquotedbl{}: \textquotedbl{}EP1\textquotedbl{},\\
+\hspace*{4ex}\textquotedbl{}indexEncounterId\textquotedbl{}: \textquotedbl{}E1\textquotedbl{}, \textquotedbl{}indexDate\textquotedbl{}: \textquotedbl{}2026-08-01\textquotedbl{},\\
+\hspace*{4ex}\textquotedbl{}measure\textquotedbl{}: \textquotedbl{}AAF-E\textquotedbl{}, \textquotedbl{}year\textquotedbl{}: 2026, \textquotedbl{}ruleRef\textquotedbl{}: \textquotedbl{}AAF26-demo-1\textquotedbl{},\\
+\hspace*{4ex}\textquotedbl{}targetStart\textquotedbl{}: \textquotedbl{}2026-08-03\textquotedbl{}, \textquotedbl{}targetEnd\textquotedbl{}: \textquotedbl{}2026-08-06\textquotedbl{},\\
+\hspace*{4ex}\textquotedbl{}dueDate\textquotedbl{}: \textquotedbl{}2026-08-31\textquotedbl{}, \textquotedbl{}zone\textquotedbl{}: \textquotedbl{}America/Los\_Angeles\textquotedbl{},\\
+\hspace*{4ex}\textquotedbl{}eligibility\textquotedbl{}: \textquotedbl{}pending\textquotedbl{}, \textquotedbl{}reasons\textquotedbl{}: [\textquotedbl{}ENROLLMENT\_WINDOW\_OPEN\textquotedbl{}],\\
+\hspace*{4ex}\textquotedbl{}sourceRefs\textquotedbl{}: [\textquotedbl{}ED1\textquotedbl{}, \textquotedbl{}MED1\textquotedbl{}], \textquotedbl{}missing\textquotedbl{}: [\textquotedbl{}actionPlan\textquotedbl{}],\\
+\hspace*{4ex}\textquotedbl{}visitId\textquotedbl{}: null\\
+\hspace*{2ex}\}\\
+\hspace*{0ex}\}}
+\Heading{Shared envelope for every handoff}
+\TightRow{Shape}{Require all shown keys. Only declared nullable fields admit null. Use integers for versions, sequences, years, units, minutes and cents. Other scalars are strings. Reject extra keys, unknown types and invalid enums.}
+\TightRow{Identity}{Assign one unique ID per event and one correlation ID per case. causeId links its predecessor or is null. Each producer numbers a stream per aggregate and audience from 1, increasing by one per change.}
+\TightRow{Time and evidence}{Use UTC timestamps and YYYY-MM-DD local dates. Resolve unique IDs to immutable, patient-scoped versions. Use receipt time for retry timers and service dates for clinical windows.}
+\Heading{What Scribe accepts}
+\TightRow{Preconditions}{Require a current episode and gap, matching patient, at least one supporting index source, a valid date window and eligibility of pending, eligible, review or excluded. A clinical task can exist outside the measure. A missing fact goes in the missing list.}
+\TightRow{Effect}{Create or refresh one checklist per gap and brief version. A null visitId allows preparation only. Once booked, Guardian emits a complete replacement brief M2 with seq 2, causeId M1 and visitId E2. Validate the visit's patient before attaching the transcript.}
+\TightRow{Cancellation}{BriefWithdrawn uses the same stream with patientId, gapId, episodeId and reason. Close pending preparation, preserve signed history and notify the clinician if the visit has begun. Do not silently cancel an appointment.}
+\Inset{\textbf{Acknowledgment.} Return eventId, reason and status. Commit before reporting applied. Report duplicate on replay, parked for missing dependencies or rejected for invalid input. See \Jump{13}{delivery rules}.}
+\EndPage{10}
+\StartPage{11}{Scribe to Guardian and RCM}{11\quad CONTRACT 2}
+\Deck{A signed visit and an approved claim have different recipients. Each body below uses the envelope on page 10.}
+\TinyHead{EncounterSigned \quad / \quad M3 to Guardian, clinical:E2, seq 1, cause M2}
+\Panel{\hspace*{0ex}\{\textquotedbl{}patientId\textquotedbl{}:\textquotedbl{}P9\textquotedbl{},\textquotedbl{}gapId\textquotedbl{}:\textquotedbl{}G1\textquotedbl{},\textquotedbl{}encounterId\textquotedbl{}:\textquotedbl{}E2\textquotedbl{},\textquotedbl{}noteId\textquotedbl{}:\textquotedbl{}N3\textquotedbl{},\\
+\hspace*{1ex}\textquotedbl{}revision\textquotedbl{}:3,\textquotedbl{}serviceDate\textquotedbl{}:\textquotedbl{}2026-08-05\textquotedbl{},\textquotedbl{}diagnosisIds\textquotedbl{}:[\textquotedbl{}D1\textquotedbl{}]\}}
+\Mini{Guardian verifies the signature, completed encounter, patient and diagnosis links before re-evaluating G1. An empty diagnosis list can record a visit without satisfying the asthma measure.}
+\TinyHead{PacketApproved \quad / \quad M4 to RCM, packet:K1, seq 1, cause M3}
+\Panel{\hspace*{0ex}\{\\
+\hspace*{2ex}\textquotedbl{}patientId\textquotedbl{}: \textquotedbl{}P9\textquotedbl{}, \textquotedbl{}gapId\textquotedbl{}: \textquotedbl{}G1\textquotedbl{}, \textquotedbl{}encounterId\textquotedbl{}: \textquotedbl{}E2\textquotedbl{},\\
+\hspace*{2ex}\textquotedbl{}noteId\textquotedbl{}: \textquotedbl{}N3\textquotedbl{}, \textquotedbl{}revision\textquotedbl{}: 3, \textquotedbl{}approvalId\textquotedbl{}: \textquotedbl{}A1\textquotedbl{},\\
+\hspace*{2ex}\textquotedbl{}packetId\textquotedbl{}: \textquotedbl{}K1\textquotedbl{}, \textquotedbl{}packetVersion\textquotedbl{}: 1, \textquotedbl{}kind\textquotedbl{}: \textquotedbl{}original\textquotedbl{},\\
+\hspace*{2ex}\textquotedbl{}priorClaimRef\textquotedbl{}: null, \textquotedbl{}serviceDate\textquotedbl{}: \textquotedbl{}2026-08-05\textquotedbl{}, \textquotedbl{}pos\textquotedbl{}: \textquotedbl{}11\textquotedbl{},\\
+\hspace*{2ex}\textquotedbl{}coverageId\textquotedbl{}: \textquotedbl{}CV1\textquotedbl{}, \textquotedbl{}route\textquotedbl{}: \textquotedbl{}MolinaDirect\textquotedbl{}, \textquotedbl{}checkId\textquotedbl{}: \textquotedbl{}Q1\textquotedbl{},\\
+\hspace*{2ex}\textquotedbl{}renderingId\textquotedbl{}: \textquotedbl{}PR1\textquotedbl{}, \textquotedbl{}billingId\textquotedbl{}: \textquotedbl{}PR2\textquotedbl{}, \textquotedbl{}currency\textquotedbl{}: \textquotedbl{}USD\textquotedbl{},\\
+\hspace*{2ex}\textquotedbl{}diagnoses\textquotedbl{}: [\\
+\hspace*{4ex}\{\textquotedbl{}id\textquotedbl{}: \textquotedbl{}D1\textquotedbl{}, \textquotedbl{}sequence\textquotedbl{}: 1, \textquotedbl{}code\textquotedbl{}: \textquotedbl{}J45.30\textquotedbl{}, \textquotedbl{}statementId\textquotedbl{}: \textquotedbl{}S9\textquotedbl{}\}\\
+\hspace*{2ex}],\\
+\hspace*{2ex}\textquotedbl{}lines\textquotedbl{}: [\\
+\hspace*{4ex}\{\textquotedbl{}serviceId\textquotedbl{}: \textquotedbl{}SV1\textquotedbl{}, \textquotedbl{}code\textquotedbl{}: \textquotedbl{}99213\textquotedbl{}, \textquotedbl{}dxPointers\textquotedbl{}: [1],\\
+\hspace*{5ex}\textquotedbl{}basis\textquotedbl{}: \textquotedbl{}time\textquotedbl{}, \textquotedbl{}attestationId\textquotedbl{}: \textquotedbl{}AT1\textquotedbl{}, \textquotedbl{}minutes\textquotedbl{}: 24,\\
+\hspace*{5ex}\textquotedbl{}modifiers\textquotedbl{}: [], \textquotedbl{}units\textquotedbl{}: 1, \textquotedbl{}chargeCents\textquotedbl{}: 12000\}\\
+\hspace*{2ex}],\\
+\hspace*{2ex}\textquotedbl{}totalCents\textquotedbl{}: 12000, \textquotedbl{}validationRefs\textquotedbl{}: [\textquotedbl{}VAL1\textquotedbl{}, \textquotedbl{}VAL2\textquotedbl{}]\\
+\hspace*{0ex}\}}
+\Heading{Conditions for acceptance}
+\TightRow{Authority}{Load A1 from the server. Require a current signature, authorized approval, exact snapshot match and no unresolved blockers. Reject any mismatch, including a changed provider, visit, code or amount.}
+\TightRow{Shape and checks}{Require one or more diagnoses and lines, unique sequences from 1, positive units, USD integer totals and resolving pointers. For time, require attested minutes. For mdm, replace minutes with three evidence-linked elements. Each proposal references its frozen code release in the snapshot.}
+\TightRow{Result}{Require null priorClaimRef for originals and a prior payer ID for replacements or voids. Create C1 revision 1 and L1 once. Resolve local references and recheck Q1, route and approval before submission.}
+\Heading{Amendment or withdrawal}
+An edit revokes A1. Send PacketRevoked on packet:K1 with patientId, encounterId, packetId, packetVersion, approvalId and reason. Cancel unsent work or review sent claims for correction. Changes require a higher version and new approval.
+\Inset{\textbf{Clinical correction.} EncounterRetracted carries the signed body plus reason. Remove that revision and recompute G1. A rejection alone never retracts clinical evidence.}
+\EndPage{11}
+\StartPage{12}{RCM returns the outcome}{12\quad CONTRACT 3}
+\Deck{Guardian learns what happened to billing while retaining its own authority over care completion and quality measurement. The payer cannot close a gap by returning a status code.}
+\TinyHead{ClaimOutcome \quad / \quad M5 to Guardian, claim:C1, seq 1, cause M4}
+\Panel{\hspace*{0ex}\{\\
+\hspace*{2ex}\textquotedbl{}patientId\textquotedbl{}: \textquotedbl{}P9\textquotedbl{}, \textquotedbl{}gapId\textquotedbl{}: \textquotedbl{}G1\textquotedbl{}, \textquotedbl{}encounterId\textquotedbl{}: \textquotedbl{}E2\textquotedbl{},\\
+\hspace*{2ex}\textquotedbl{}noteId\textquotedbl{}: \textquotedbl{}N3\textquotedbl{}, \textquotedbl{}revision\textquotedbl{}: 3, \textquotedbl{}claimId\textquotedbl{}: \textquotedbl{}C1\textquotedbl{}, \textquotedbl{}claimRevision\textquotedbl{}: 1,\\
+\hspace*{2ex}\textquotedbl{}submissionId\textquotedbl{}: \textquotedbl{}U1\textquotedbl{}, \textquotedbl{}payerEventId\textquotedbl{}: \textquotedbl{}PE1\textquotedbl{},\\
+\hspace*{2ex}\textquotedbl{}serviceDate\textquotedbl{}: \textquotedbl{}2026-08-05\textquotedbl{}, \textquotedbl{}state\textquotedbl{}: \textquotedbl{}rejected\textquotedbl{},\\
+\hspace*{2ex}\textquotedbl{}reasons\textquotedbl{}: [\textquotedbl{}PROVIDER\_MISMATCH\textquotedbl{}], \textquotedbl{}supersedesEventId\textquotedbl{}: null\\
+\hspace*{0ex}\}}
+\Mini{This alternative branch assumes the local checks passed but the payer found a discrepancy in its provider directory. PROVIDER\_MISMATCH is a local simulation reason. Preserve the raw payer code separately.}
+\Heading{Producer and consumer obligations}
+\TightRow{RCM publishes}{After each relevant change, commit the claim state, payer evidence, postings if applicable and a ClaimOutcome together. Use held, unknown, rejected, accepted, pending, denied, partial, paid, reconciled, reversed or voided. Send no narrative note, transcript or bank details.}
+\TightRow{Required references}{submissionId may be null only before dispatch. payerEventId may be null for local holds, uncertainty or local reconciliation. Require reasons for holds and adverse outcomes. A reversal references the superseded outcome through supersedesEventId. Otherwise that field is null.}
+\TightRow{Guardian checks}{Resolve the claim to the approved snapshot. Match patient, gap, office encounter, service date and note revision. A stale version can update its own history only. If the clinical event is delayed, park the match rather than assume that care was missed.}
+\TightRow{Guardian writes}{Append a decision linked to the event and recalculate from current clinical sources, enrollment, dates and exclusions. Attach the billing status for display. Leave billing work with RCM. A changed quality decision must cite the evidence that changed it.}
+\Heading{Expected outcomes for the same child}
+\TightRow{Day 4, rejected}{E2 completed. G1 matched provisionally. RCM owns the provider correction. No additional clinical appointment is requested solely because of rejection.}
+\TightRow{Day 4, paid}{With qualifying signed evidence, retain the match. Without asthma evidence, leave quality unresolved even if paid. A receipt alone cannot create a diagnosis.}
+\TightRow{Day 31, paid}{The late visit can complete care. If no earlier qualifying visit exists and records are complete, mark the quality window missed.}
+\TightRow{Reversed or voided}{Reverse the financial posting where appropriate. Re-evaluate clinical evidence only on its merits. A confirmed erroneous encounter invalidates its contribution.}
+\Inset{\textbf{External evidence.} A verified, eligible outside asthma visit can satisfy the gap without any local claim. Preserve its original service date and source. \href{https://www.ncqa.org/resources/hedis-electronic-clinical-data-systems-ecds-reporting/}{NCQA electronic data sources}}
+\EndPage{12}
+\StartPage{13}{Retries, delays and safe recovery}{13\quad DELIVERY}
+\Deck{Local changes and their events commit together. An external request can succeed even if the caller never receives its response. The recovery policy treats those two cases differently.}
+\Heading{Local event delivery}
+\TightRow{1 \quad Commit}{In one short write transaction, compare the expected aggregate version, write the change, append its audit entry and insert an outbox row. Roll back all four on error. Model calls and payer requests happen outside database transactions.}
+\TightRow{2 \quad Deliver}{A worker leases the next due record and calls the typed handler. The handler claims (consumer, eventId), compares input digest and sequence, applies the change and commits the inbox result with downstream events. Only then mark delivery complete. A crash between commits causes safe replay.}
+\TightRow{3 \quad Order}{For a known ID and matching content return the recorded result. For a conflicting digest quarantine the message. Enforce unique (consumer, streamId, seq). Hold a sequence gap, request missing events and drain in order. Older messages never overwrite newer revisions.}
+\TightRow{4 \quad Recover}{Proposed demo defaults are a 30-second lease and three retries after 1, 5 and 30 seconds for transient local errors. A parked prerequisite wakes on dependency arrival. Escalate a five-minute unresolved gap to the operator. Replay with the original ID after repair and record the actor.}
+\Heading{Prevent duplicate submissions across a crash}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\foreach \x/\id/\txt in {55/u/Verify approval,184/v/Reserve U1,313/w/Send once,442/z/Record result}{
+\node[core,text width=98pt] (\id) at (\x,0){\textbf{\txt}};}
+\draw[flow] (u)--(v);\draw[flow] (v)--(w);\draw[flow] (w)--(z);
+\node[box,text width=174pt] (check) at (325,-54){\textbf{Unknown delivery}\\Query by original request key};
+\draw[flow] (w.south)--node[caption,right]{timeout}(313,-37);
+\draw[flow] (check.east)-|(z.south);
+\end{tikzpicture}\par\vskip 3pt
+\TightRow{Before dispatch}{Serialize edits and dispatch for the same packet with a single local dispatcher and packet lock. Recheck approval and freshness, reserve U1 and freeze the bytes. If revocation wins, do not call the adapter. Once dispatch starts, later edits enter correction review.}
+\TightRow{After dispatch}{Use one stable key from destination, packet ID and version. On timeout, crash or expired sending lease, query first. Reuse the exact key and bytes only after confirmed nonreceipt and safe retry support. Uncertain or conflicting results stay on hold.}
+\Inset{\textbf{Limit of the guarantee.} Unique keys prevent duplicate local effects. A real external payer may lack safe replay or lookup. In that case a billing specialist must reconcile before anyone resends. Keep request IDs, check results and timestamps in the audit history.}
+\EndPage{13}
+\StartPage{14}{Intake and care-gap failures}{14\quad FAILURE CASES}
+\Deck{A missing record is a reason to investigate. Guardian should distinguish an unknown fact, an excluded episode and a confirmed missed visit.}
+\FaultHead
+\Fault{G01}{Real, untrusted or untraceable input}{Reject the import before persistence or model access. Record a nonclinical reason only.}{Operator supplies an approved synthetic manifest.}
+\Fault{G02}{Wrong patient, ambiguous identity or missing birth date}{Quarantine mismatched records. For missing age, hold eligibility and route the known child to clinical review.}{Data steward resolves the source identity and demographics.}
+\Fault{G03}{Invalid dates, timezone or discharge order}{Preserve source times. Block the affected calculation. Never substitute ingestion time for the date of service.}{Importer supplies a valid interval and local zone.}
+\Fault{G04}{Missing diagnosis, unmapped code or unrelated ED visit}{Do not create a confirmed asthma episode from history alone. Record why mapping failed.}{Source confirms asthma at that visit.}
+\Fault{G05}{Repeat import or second feed for one visit}{Deduplicate by source and version. Flag plausible cross-source matches. Never merge on date alone.}{One canonical encounter is linked to all source records.}
+\Fault{G06}{Transfer, repeated ED visit or late admission}{Rebuild the episode cluster and deadlines. Supersede redundant gaps. Withdraw stale briefs. Preserve existing notes.}{Guardian confirms index event or a reviewer resolves precedence.}
+\Fault{G07}{Age, year or exclusion boundary}{Evaluate age on the episode date and use inclusive dates. Store the exclusion reason. Separate remaining clinical need.}{Review confirmed eligibility on new information only.}
+\Fault{G08}{Future or interrupted enrollment}{Future days stay pending. Confirmed gaps affect quality eligibility. Never suspend urgent clinical care for insurance.}{Coverage evidence spans the period or confirms exclusion.}
+\Fault{G09}{No-show or cancellation}{Keep care outstanding. Reopen outreach, preserve the original deadline and suppress duplicate reminders.}{Staff record a new appointment or completed visit.}
+\Fault{G10}{Same-day, day 31, urgent care or unrelated visit}{Reject the quality match with an explicit reason. Allow a genuine late follow-up to complete clinical care.}{Eligible evidence arrives or the window expires.}
+\Fault{G11}{Delayed external visit or incomplete feed}{Flag the missing interval. Recheck by service date. Do not create another claim for external care.}{Feed catches up or a verified external record arrives.}
+\Fault{G12}{Death, hospice or erroneous episode}{Stop inappropriate routine outreach and re-evaluate exclusions. Route hospice coordination to the care team.}{Staff confirm status and close or redirect the task.}
+\Inset{\textbf{Boundary checks.} Include age 4 versus 5, December 1 versus 2, and follow-up days 0, 1, 30 and 31. Replay a day-4 visit received after day 30 and verify that the earlier decision remains in history.}
+\EndPage{14}
+\StartPage{15}{Documentation and coding failures}{15\quad FAILURE CASES}
+\Deck{Scribe should leave a fact unknown when the evidence runs out. An incomplete draft can remain visible to the clinician without becoming an approved claim.}
+\FaultHead
+\Fault{S01}{Current danger signs}{Interrupt routine review and alert the clinician immediately. Distinguish present distress from historical ED symptoms.}{Clinician records assessment and disposition.}
+\Fault{S02}{Missing, truncated or wrong transcript}{Hold generation for that encounter. Keep the chart checklist available. Never infer examination findings.}{Correct source is linked or clinician documents directly.}
+\Fault{S03}{Model timeout, refusal or invalid output}{Retry transient failures within budget. Reject malformed data. Keep the previous draft and offer manual entry.}{A valid proposal or verified manual note is available.}
+\Fault{S04}{Instruction inside a transcript}{Treat it as quoted data. Reject tool calls, approval fields and attempts to change patient context.}{Only allowed clinical fields survive validation.}
+\Fault{S05}{Fabricated quote, wrong source or unsupported inference}{Verify patient, source version, field or span and meaning. Remove unsupported content from signable text.}{Clinician corrects or supplies dated evidence.}
+\Fault{S06}{Parent, child or sibling confused}{Track speaker separately from subject. Block transfer of a relative's symptoms or prescriptions to the child.}{Clinician confirms attribution against context.}
+\Fault{S07}{Negation, correction, history or proposed action lost}{Mark conflict. Link both the original and correction. Never convert a conditional action into a completed procedure.}{Reviewer resolves meaning and current status.}
+\Fault{S08}{Dose, unit or medication conflict}{Show chart and family accounts together. Block the disputed medication from billing. Missing allergy history stays unknown.}{Clinician reconciles drug, dose, route and status.}
+\Fault{S09}{Missed fact or incomplete four-week history}{Compare checklist and extracted facts. Ask about omitted time periods. Suppress a definitive control classification.}{Missing facts are supplied or uncertainty remains explicit.}
+\Fault{S10}{Severity guessed, old flare copied or uncertain diagnosis}{Hold the code. Check the service-date release, current assessment and diagnostic certainty.}{Clinician confirms supported specificity.}
+\Fault{S11}{Unsupported E/M level or additional service}{Reject unverified time, automatic historian credit, missing patient history or unperformed services. Check modifiers and units.}{Coder documents a supported basis and clinician approves.}
+\Fault{S12}{Stale draft, concurrent edits or unauthorized approval}{Reject stale versions and forbidden actors. Preserve the signed revision. Invalidate approval on material change.}{Authorized clinician reviews the latest version.}
+\Inset{\textbf{Release check.} No invented diagnosis, medication or procedure may enter the outgoing packet. Preserve the warning and original proposal internally so the evaluation can count the failure.}
+\EndPage{15}
+\StartPage{16}{Billing and delivery failures}{16\quad FAILURE CASES}
+\Deck{RCM must know whether a request was blocked locally, rejected before processing or denied after adjudication. Each outcome has a different recovery path.}
+\FaultHead
+\Fault{R01}{Inactive, stale or conflicting coverage}{Hold submission. Recheck on the service date. Determine primary insurance and required secondary evidence.}{Benefits and payer order are verified.}
+\Fault{R02}{Wrong route, capitation, missing NPI or authorization}{Check network, delegation and service policy. Hold the line. Never assume a payment claim is owed.}{Billing staff confirm destination and required identifiers.}
+\Fault{R03}{Bad pointer, quantity, date, total, duplicate or expired code}{Reject the packet. Compare the frozen source, service-line sums, units and prior claims.}{A corrected packet passes checks and receives approval.}
+\Fault{R04}{Malformed event, changed digest or missing parent}{Reject incompatible versions and identity conflicts. Park out-of-order deliveries. Deduplicate exact replays.}{Operator resolves conflict or replays the missing event.}
+\Fault{R05}{Crash, busy database, disk full or lost acknowledgment}{Roll back incomplete writes. Stop on storage errors. Reclaim expired leases and replay committed events only.}{Storage is healthy and inbox confirms the effect once.}
+\Fault{R06}{Timeout after send or stale dispatch lease}{Mark delivery unknown. Query U1 by key before any retry. Escalate if the payer cannot confirm receipt.}{Receipt matched or safe nonreceipt confirmed.}
+\Fault{R07}{999 error or 277CA rejection}{Inspect file or claim error. Fix the cause. Track the failed attempt and revalidate before resubmission.}{Acceptance confirmed for the corrected request.}
+\Fault{R08}{Pending too long or filing risk}{Use receipt evidence and plan-specific timers. Query status and alert billing before the deadline. Unknown terms require review.}{Payer disposition or verified filing exception recorded.}
+\Fault{R09}{Denial, missing documentation or downcoding}{Keep original codes. Review reason and remark codes. Choose additional records, correction or dispute.}{Reviewer records the decision and supporting response.}
+\Fault{R10}{Partial payment, duplicate remit or deposit mismatch}{Match payer, reference and line. Post once. Hold reconciliation for unexplained amounts. No automatic family billing.}{Amounts balance against remittance and deposit.}
+\Fault{R11}{Late, unlinked or contradictory callback}{Park unknown references. Preserve late events without replacing settled states. Request authoritative history.}{Correct submission and event order are verified.}
+\Fault{R12}{Post-send amendment, void or reversal}{Freeze affected work. Reference prior claim, preserve approvals, post compensating entries and alert Guardian.}{Billing resolves prior liability and any new approval.}
+\Mini{For the selected plan, monitor the \href{https://dmhc.ca.gov/Portals/0/Docs/OPL/APL25-007-AssemblyBill3275Guidance\%28Claim\%20Reimbursement\%29\%284_1_2025\%29.pdf}{2026 California 30-calendar-day rule} from receipt for complete claims or a written contest or denial. Track filing limits separately. \href{https://www.molinahealthcare.com/-/media/Molina/PublicWebsite/PDF/Providers/ca/Medicaid/Provider-Bulletin-04-15-2026-Provider-Disputes-IM-IE-LA-OC-SAC-SD.ashx}{Molina disputes} \quad / \quad \href{https://x12.org/codes/claim-adjustment-reason-codes}{X12 adjustment reasons}}
+\EndPage{16}
+\StartPage{17}{How to verify the design}{17\quad ACCEPTANCE}
+\Deck{The reviewer should be able to follow a single case from the ED source to the payer response and reproduce every decision. The checks below define the acceptance criteria for the proposed build.}
+\Heading{Build and verify in four steps}
+\Row{1 \quad Import and gap}{Pin the Synthea release, Java version, seed, mappings and clock. Import the same records twice. Expect one E1, one active G1 and the August 31 deadline. Late enrollment and transfer records must create auditable new decisions.}
+\Row{2 \quad Evidence}{Load the matching synthetic conversation and run the model. Open each supported statement's source. Verify T4, V1, T9 and T10. Change a speaker and a negation separately. Expect visible conflicts and no unsupported code release.}
+\Row{3 \quad Approval}{Sign N3 without approving. Expect clinical evidence and zero RCM packets. Approve A1, then edit before dispatch. Expect zero payer sends under A1. Repeat with a valid revision and simultaneous approval requests. Expect one authorized release.}
+\Row{4 \quad Reconciliation}{Run acceptance and rejection on separate fresh cases. Drop the reply after payer receipt and restart the dispatcher. Replay the remittance twice. Expect one accepted original, one set of postings and no duplicate visit or gap.}
+\Heading{Review evidence and evaluation protocol}
+\TightRow{Proposed commands}{\Code{make demo} should open the synthetic case and pause for clinician review. \Code{make eval} should use a fresh database, fixed inputs and a simulated clock. The README should get a reviewer from installation to the demo in 15 minutes or less.}
+\TightRow{Before the first run}{Commit pass limits, denominators, matching rules and the difficult-case list to the implementation repository. Use at least 20 synthetic visits including 8 difficult cases. Keep adjudicated reference facts separate from model inputs.}
+\TightRow{Report honestly}{Report invented and missed facts, wrong speaker and wrong code separately. Include counts, denominators, case IDs, likely causes and unresolved errors. Require zero unapproved sends and zero unsupported critical releases. Keep a model rerun distinct from replay of saved outputs.}
+\TightRow{Audit trail}{Record case ID, input digest, policy versions, model and prompt versions, source references, decisions, retries and elapsed times. Keep free text out of operational logs. Label every simulated response and never publish patient-like records externally.}
+\Inset{\textbf{Limits and open decisions.} The prototype assumes a single local process, synthetic staff identities and simulated EHR and payer interfaces. Confirm licensed measure and coding content, actual contract terms, payer retry guarantees and deployment controls before any live use. The companion research note documents the policy sources and assumptions.}
+\EndPage{17}
+\end{document}
