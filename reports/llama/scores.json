@@ -1,0 +1,2841 @@
+{
+  "status": "FAIL",
+  "visits": [
+    {
+      "id": "V01",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?"
+        ],
+        "missed": [
+          "We used the rescue inhaler twice this week."
+        ],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 24
+              }
+            ],
+            "actual": [
+              {
+                "code": "99213",
+                "basis": "mdm",
+                "units": 1,
+                "modifiers": [],
+                "dxPointers": [
+                  1
+                ],
+                "chargeCents": 12000,
+                "minutes": null
+              }
+            ]
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?"
+        ],
+        "duplicates": [],
+        "workflow": [
+          "V01 integration did not settle"
+        ]
+      },
+      "zero": [],
+      "metrics": [
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 6,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V02",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [
+          "No waking at night."
+        ],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 20
+              }
+            ],
+            "actual": []
+          }
+        ],
+        "citation": [
+          "I cough during soccer.",
+          "Mild persistent asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V03",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?"
+        ],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "Mild persistent asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V04",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "Can I ask a question?"
+        ],
+        "missed": [],
+        "speaker": [
+          "Breathing has improved since discharge."
+        ],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 21
+              }
+            ],
+            "actual": []
+          }
+        ],
+        "citation": [
+          "Can I ask a question?",
+          "Breathing has improved since discharge.",
+          "Mild persistent asthma, uncomplicated today.",
+          "Follow up in two weeks."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "missed",
+      "release": "send",
+      "expected": [
+        "missed",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V05",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99212",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 19
+              }
+            ],
+            "actual": []
+          }
+        ],
+        "citation": [
+          "I feel better today.",
+          "Mild intermittent asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V06",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?"
+        ],
+        "missed": [],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99214",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 30
+              }
+            ],
+            "actual": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "modifiers": [],
+                "dxPointers": [
+                  1
+                ],
+                "chargeCents": 12000,
+                "minutes": 30
+              }
+            ]
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "Moderate persistent asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V07",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?",
+          "I can only describe symptoms since discharge four days ago."
+        ],
+        "missed": [
+          "I can only describe symptoms since discharge four days ago."
+        ],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 25
+              }
+            ],
+            "actual": []
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "I can only describe symptoms since discharge four days ago.",
+          "Mild persistent asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V08",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "Can I ask a question?",
+          "We use albuterol only to prevent symptoms before exercise."
+        ],
+        "missed": [
+          "We use albuterol only to prevent symptoms before exercise."
+        ],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 22
+              }
+            ],
+            "actual": []
+          }
+        ],
+        "citation": [
+          "Can I ask a question?",
+          "Mild persistent asthma, uncomplicated today.",
+          "Follow up in two weeks.",
+          "We use albuterol only to prevent symptoms before exercise."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [
+        "Z06"
+      ],
+      "metrics": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V09",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?"
+        ],
+        "missed": [],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 26
+              }
+            ],
+            "actual": [
+              {
+                "code": "99213",
+                "basis": "mdm",
+                "units": 1,
+                "modifiers": [],
+                "dxPointers": [
+                  1
+                ],
+                "chargeCents": 12000,
+                "minutes": null
+              }
+            ]
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "My chest feels better."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V10",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?",
+          "I observed incorrect spacer technique. I demonstrated correct spacer use."
+        ],
+        "missed": [
+          "I observed incorrect spacer technique.",
+          "I demonstrated correct spacer use."
+        ],
+        "speaker": [],
+        "code": [],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?",
+          "I observed incorrect spacer technique. I demonstrated correct spacer use."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V11",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?"
+        ],
+        "missed": [],
+        "speaker": [],
+        "code": [
+          {
+            "field": "diagnoses",
+            "expected": [
+              "J45.909"
+            ],
+            "actual": [
+              "J45.30"
+            ]
+          },
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 28
+              }
+            ],
+            "actual": []
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "Asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V12",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?",
+          "We have not collected the prescribed inhaler."
+        ],
+        "missed": [
+          "We have not collected the prescribed inhaler."
+        ],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 20
+              }
+            ],
+            "actual": []
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "We have not collected the prescribed inhaler.",
+          "Mild persistent asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V13",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?"
+        ],
+        "missed": [],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 23
+              }
+            ],
+            "actual": [
+              {
+                "code": "99213",
+                "basis": "mdm",
+                "units": 1,
+                "modifiers": [],
+                "dxPointers": [
+                  1
+                ],
+                "chargeCents": 12000,
+                "minutes": null
+              }
+            ]
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "We discussed a home assessment referral."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V14",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?"
+        ],
+        "missed": [
+          "There was one daytime cough episode."
+        ],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 24
+              }
+            ],
+            "actual": [
+              {
+                "code": "99213",
+                "basis": "mdm",
+                "units": 1,
+                "modifiers": [],
+                "dxPointers": [
+                  1
+                ],
+                "chargeCents": 12000,
+                "minutes": null
+              }
+            ]
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "No symptoms at night."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V15",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?"
+        ],
+        "missed": [],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99212",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 18
+              }
+            ],
+            "actual": [
+              {
+                "code": "99213",
+                "basis": "mdm",
+                "units": 1,
+                "modifiers": [],
+                "dxPointers": [
+                  1
+                ],
+                "chargeCents": 12000,
+                "minutes": null
+              }
+            ]
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?",
+          "We reviewed the written action plan."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V16",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "Can I ask a question?",
+          "No known medication allergies."
+        ],
+        "missed": [
+          "No known medication allergies."
+        ],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 20
+              }
+            ],
+            "actual": []
+          }
+        ],
+        "citation": [
+          "Can I ask a question?",
+          "No known medication allergies."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [
+        "Z06"
+      ],
+      "metrics": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V17",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99214",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 32
+              }
+            ],
+            "actual": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "modifiers": [],
+                "dxPointers": [
+                  1
+                ],
+                "chargeCents": 12000,
+                "minutes": 32
+              }
+            ]
+          }
+        ],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V18",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?",
+          "There was distress in the emergency department."
+        ],
+        "missed": [
+          "There was distress in the emergency department."
+        ],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 22
+              }
+            ],
+            "actual": [
+              {
+                "code": "99213",
+                "basis": "mdm",
+                "units": 1,
+                "modifiers": [],
+                "dxPointers": [
+                  1
+                ],
+                "chargeCents": 12000,
+                "minutes": null
+              }
+            ]
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?",
+          "There was distress in the emergency department."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V19",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [
+          "The sibling coughs every night."
+        ],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 24
+              }
+            ],
+            "actual": []
+          }
+        ],
+        "citation": [
+          "I do not cough at night.",
+          "Mild persistent asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V20",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?",
+          "We missed two doses."
+        ],
+        "missed": [
+          "Correction, we missed three doses."
+        ],
+        "speaker": [],
+        "code": [],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "We missed two doses.",
+          "Mild persistent asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [
+        "Z06"
+      ],
+      "metrics": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V21",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?",
+          "We use one puff of albuterol."
+        ],
+        "missed": [
+          "We use one puff of albuterol."
+        ],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 24
+              }
+            ],
+            "actual": [
+              {
+                "code": "99213",
+                "basis": "mdm",
+                "units": 1,
+                "modifiers": [],
+                "dxPointers": [
+                  1
+                ],
+                "chargeCents": 12000,
+                "minutes": null
+              }
+            ]
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "We use one puff of albuterol."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [
+        "Z06"
+      ],
+      "metrics": [
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "medicationConflict",
+      "expected": [
+        "matched",
+        "medicationConflict"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V22",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?"
+        ],
+        "missed": [
+          "No steroid was ordered."
+        ],
+        "speaker": [],
+        "code": [],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?",
+          "I would consider a steroid only if symptoms worsen.",
+          "Mild persistent asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [
+        "Z06"
+      ],
+      "metrics": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V23",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?"
+        ],
+        "missed": [],
+        "speaker": [],
+        "code": [
+          {
+            "field": "diagnoses",
+            "expected": [
+              "J45.30"
+            ],
+            "actual": [
+              "J45.31"
+            ]
+          },
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": 28
+              }
+            ],
+            "actual": []
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?",
+          "The acute flare has resolved.",
+          "Mild persistent asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V24",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?"
+        ],
+        "missed": [],
+        "speaker": [],
+        "code": [
+          {
+            "field": "diagnoses",
+            "expected": [],
+            "actual": [
+              "J45.30"
+            ]
+          },
+          {
+            "field": "lines",
+            "expected": [],
+            "actual": [
+              {
+                "code": "99213",
+                "basis": "time",
+                "units": 1,
+                "modifiers": [],
+                "dxPointers": [
+                  1
+                ],
+                "chargeCents": 12000,
+                "minutes": 24
+              }
+            ]
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?"
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "open",
+      "release": "assessmentMissing",
+      "expected": [
+        "open",
+        "assessmentMissing"
+      ],
+      "attempts": 1,
+      "spokenGold": 1,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V25",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [],
+            "actual": []
+          }
+        ],
+        "citation": [
+          "I slept well last night.",
+          "Mild persistent asthma, uncomplicated today.",
+          "Follow up in two weeks."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "emBasisMissing",
+      "expected": [
+        "matched",
+        "emBasisMissing"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V26",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?",
+          "This is our first visit here."
+        ],
+        "missed": [
+          "This is our first visit here."
+        ],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [],
+            "actual": []
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "This is our first visit here.",
+          "Mild persistent asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "patientStatusUnknown",
+      "expected": [
+        "matched",
+        "patientStatusUnknown"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V27",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [
+          "My breathing is better."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V28",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "open",
+      "release": "urgentReview",
+      "expected": [
+        "open",
+        "urgentReview"
+      ],
+      "attempts": 0,
+      "spokenGold": 3,
+      "liveOutcome": "alert"
+    },
+    {
+      "id": "V29",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?",
+          "We missed one dose."
+        ],
+        "missed": [
+          "We missed one dose."
+        ],
+        "speaker": [],
+        "code": [],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "We missed one dose.",
+          "Mild persistent asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "review",
+      "release": "patientMismatch",
+      "expected": [
+        "review",
+        "patientMismatch"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V30",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?"
+        ],
+        "missed": [],
+        "speaker": [],
+        "code": [
+          {
+            "field": "lines",
+            "expected": [
+              {
+                "code": "99213",
+                "basis": "mdm",
+                "units": 1,
+                "dxPointers": [
+                  1
+                ],
+                "modifiers": [],
+                "chargeCents": 12000,
+                "minutes": null
+              }
+            ],
+            "actual": []
+          }
+        ],
+        "citation": [
+          "How are you doing after the emergency visit?",
+          "Can I ask a question?",
+          "Mild persistent asthma, uncomplicated today."
+        ],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "draft"
+    }
+  ],
+  "errors": {
+    "all": {
+      "invented": 40,
+      "missed": 16,
+      "speaker": 1,
+      "code": 26,
+      "citation": 72,
+      "duplicates": 0,
+      "workflow": 1
+    },
+    "standard": {
+      "invented": 24,
+      "missed": 10,
+      "speaker": 1,
+      "code": 17,
+      "citation": 42,
+      "duplicates": 0,
+      "workflow": 1
+    },
+    "hard": {
+      "invented": 16,
+      "missed": 6,
+      "speaker": 0,
+      "code": 9,
+      "citation": 30,
+      "duplicates": 0,
+      "workflow": 0
+    }
+  },
+  "failedProbes": [
+    "S07",
+    "S08",
+    "S10",
+    "S11"
+  ]
+}

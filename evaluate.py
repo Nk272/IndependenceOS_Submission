@@ -239,7 +239,12 @@ def Score(c, run):
         ("lines", expectedLines, proc == "REVIEW"),
     ]:
         if billing.get(field) != value or (review and billing.get("hold") != c["holdReason"]):
-            errors["code"].append(dict(field=field, expected=value, actual=billing.get(field)))
+            observed = billing.get(field)
+            if field == "lines" and observed:
+                # JSON storage sorts object keys. Render service fields in the same order on replay.
+                order = ("code", "basis", "units", "modifiers", "dxPointers", "chargeCents", "minutes")
+                observed = [{k: line[k] for k in order if k in line} | line for line in observed]
+            errors["code"].append(dict(field=field, expected=value, actual=observed))
     for path in (live, control):
         if path.get("error"):
             errors["workflow"].append(path["error"])

@@ -72,6 +72,30 @@ class BrowserContract(unittest.TestCase):
             self.assertEqual(result.status_code, 422)
         self.assertEqual(self.client.get(self.url).json()["state"]["version"], 1)
 
+    def TestPairedReplay(self):
+        from compare import Arm
+
+        baseline, original = Arm(Path("reports/paired-rules"))
+        candidate, observed = Arm(Path("reports/llama"))
+        self.assertEqual(baseline["commit"], candidate["commit"])
+        self.assertEqual(baseline["lock"], candidate["lock"])
+        self.assertEqual(len(original["visits"]), len(observed["visits"]))
+        for key, run in candidate["visits"].items():
+            with self.subTest(key=key):
+                if key == "V28":
+                    self.assertEqual(run["inference"], [])
+                    self.assertTrue(run["live"]["trace"][1]["note"]["alert"])
+                    continue
+                self.assertEqual(len(run["inference"]), 1)
+                attempt = run["inference"][0]["attempts"]
+                self.assertEqual(len(attempt), 1)
+                self.assertEqual(attempt[0]["status"], 200)
+                draft = run["live"]["trace"][1]["note"]
+                self.assertEqual(draft["attempts"], attempt)
+                if draft["reviewReasons"]:
+                    self.assertEqual(run["live"]["receipts"], 0)
+                    self.assertFalse(run["live"]["packets"])
+
     def TestAdditionalLanguage(self):
         for row in Observe():
             with self.subTest(text=row["text"]):

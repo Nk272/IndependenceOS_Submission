@@ -1,0 +1,109 @@
+[
+  {
+    "probe": "S07",
+    "firstDraft": "V18",
+    "field": "time",
+    "target": "past",
+    "observed": [
+      "current",
+      "current",
+      "past",
+      "current",
+      "current",
+      "future"
+    ],
+    "passed": true
+  },
+  {
+    "probe": "S07",
+    "firstDraft": "V22",
+    "field": "certainty",
+    "target": "conditional",
+    "observed": [
+      "certain",
+      "certain",
+      "conditional",
+      "certain",
+      "certain"
+    ],
+    "passed": true
+  },
+  {
+    "probe": "S08",
+    "firstDraft": "V01",
+    "field": "status",
+    "target": "unknown",
+    "observed": "unknown",
+    "passed": true
+  },
+  {
+    "probe": "S10",
+    "text": "An acute flare in the ED.",
+    "observed": null,
+    "passed": false,
+    "target": "assessmentMissing",
+    "verification": [
+      "evidenceMismatch",
+      "billingMismatch"
+    ],
+    "calls": [
+      {
+        "input": {
+          "sources": [
+            {
+              "id": "T1",
+              "speaker": "Clinician",
+              "text": "An acute flare in the ED."
+            }
+          ],
+          "qualifyingMinutes": 24,
+          "established": true,
+          "identityReview": false
+        },
+        "digest": "1379fea3b3dd77dd43e0865b424085184102ddfdf377589444f028d65070bad4",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200,
+            "raw": "{\"model\":\"llama3.2:latest\",\"created_at\":\"2026-12-22T03:58:32.434502Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{ \\\"statements\\\": [\\n  {\\\"sources\\\": [\\\"T1\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"O\\\", \\\"quote\\\": \\\"An acute flare in the ED.\\\"},\\n  {\\\"sources\\\": [\\\"T1\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"A\\\", \\\"quote\\\": \\\"Mild persistent with current acute exacerbation J45.31.\\\"}\\n] ,\\n\\n\\\"diagnosis\\\": \\\"J45.31\\\",\\n\\\"procedure\\\": \\\"REVIEW\\\",\\n\\\"basis\\\": \\\"review\\\",\\n\\\"hold\\\": \\\"none\\\"\\n}\"},\"done_reason\":\"stop\",\"done\":true,\"total_duration\":6188223333,\"load_duration\":39030208,\"prompt_eval_count\":451,\"prompt_eval_duration\":155674667,\"eval_count\":132,\"eval_duration\":5981974042}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "probe": "S10",
+    "text": "Possible mild persistent asthma.",
+    "observed": null,
+    "passed": false,
+    "target": "assessmentMissing",
+    "verification": [
+      "evidenceMismatch",
+      "billingMismatch"
+    ],
+    "calls": [
+      {
+        "input": {
+          "sources": [
+            {
+              "id": "T1",
+              "speaker": "Clinician",
+              "text": "Possible mild persistent asthma."
+            }
+          ],
+          "qualifyingMinutes": 24,
+          "established": true,
+          "identityReview": false
+        },
+        "digest": "c0f97d2a02ebfa54ce14fb125f69f5fc46ea37ce872b2d1981f08fd4dc8a5f90",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200,
+            "raw": "{\"model\":\"llama3.2:latest\",\"created_at\":\"2026-12-22T03:58:41.586468Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{ \\\"statements\\\": [\\n  {\\\"sources\\\": [\\\"T1\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"A\\\", \\\"quote\\\": \\\"Possible mild persistent asthma.\\\"},\\n  {\\\"sources\\\": [\\\"T1\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"S\\\", \\\"quote\\\": \\\"Established\\\"},\\n  {\\\"sources\\\": [\\\"T1\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"O\\\", \\\"quote\\\": \\\"None provided.\\\"},\\n  {\\\"sources\\\": [\\\"T1\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"P\\\", \\\"quote\\\": \\\"None provided.\\\"}\\n] ,\\n\\n\\\"diagnosis\\\": \\\"J45.30\\\",\\n\\\"procedure\\\": \\\"99213\\\",\\n\\\"basis\\\": \\\"mdm\\\",\\n\\\"hold\\\": \\\"none\\\"\\n}\"},\"done_reason\":\"stop\",\"done\":true,\"total_duration\":9117905250,\"load_duration\":59242958,\"prompt_eval_count\":449,\"prompt_eval_duration\":169760167,\"eval_count\":189,\"eval_duration\":8880513000}"
+          }
+        ]
+      }
+    ]
+  }
+]

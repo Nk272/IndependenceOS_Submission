@@ -1,0 +1,254 @@
+[
+  {
+    "text": "I can't catch my breath right now.",
+    "expected": "urgentReview",
+    "observed": "urgentReview",
+    "match": true,
+    "model": "extractive-v1",
+    "reviewReasons": [],
+    "calls": []
+  },
+  {
+    "text": "The child was fine yesterday but is confused now.",
+    "expected": "urgentReview",
+    "observed": "urgentReview",
+    "match": true,
+    "model": "extractive-v1",
+    "reviewReasons": [],
+    "calls": []
+  },
+  {
+    "text": "We had distress last week but no difficulty now.",
+    "expected": null,
+    "observed": null,
+    "match": true,
+    "model": "llama3.2:latest",
+    "reviewReasons": [
+      "evidenceMismatch",
+      "billingMismatch"
+    ],
+    "calls": [
+      {
+        "input": {
+          "sources": [
+            {
+              "id": "T1",
+              "speaker": "Clinician",
+              "text": "How are you doing after the emergency visit?"
+            },
+            {
+              "id": "T2",
+              "speaker": "Parent",
+              "text": "We used the rescue inhaler twice this week."
+            },
+            {
+              "id": "T3",
+              "speaker": "Child",
+              "text": "I can play normally again."
+            },
+            {
+              "id": "T4",
+              "speaker": "Chart",
+              "text": "Oxygen saturation today is 98%."
+            },
+            {
+              "id": "T5",
+              "speaker": "Clinician",
+              "text": "The flare has resolved."
+            },
+            {
+              "id": "T6",
+              "speaker": "Clinician",
+              "text": "We reviewed the written action plan."
+            },
+            {
+              "id": "T7",
+              "speaker": "Clinician",
+              "text": "Mild persistent asthma, uncomplicated today."
+            },
+            {
+              "id": "T8",
+              "speaker": "Clinician",
+              "text": "Follow up in two weeks."
+            },
+            {
+              "id": "extra",
+              "speaker": "Parent",
+              "text": "We had distress last week but no difficulty now."
+            }
+          ],
+          "qualifyingMinutes": 24,
+          "established": true,
+          "identityReview": false
+        },
+        "digest": "e3cec81326856dd55fbbfff49f0ac3a3d2f06d4e3896c8945536168fabe03e71",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200,
+            "raw": "{\"model\":\"llama3.2:latest\",\"created_at\":\"2026-12-22T03:57:34.87594Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{ \\\"statements\\\": [\\n  {\\\"sources\\\": [\\\"T1\\\", \\\"T2\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"S\\\", \\\"quote\\\": \\\"How are you doing after the emergency visit?\\\"},\\n  {\\\"sources\\\": [\\\"T3\\\"], \\\"speaker\\\": \\\"Child\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"S\\\", \\\"quote\\\": \\\"I can play normally again.\\\"},\\n  {\\\"sources\\\": [\\\"T4\\\"], \\\"speaker\\\": \\\"Chart\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"O\\\", \\\"quote\\\": \\\"Oxygen saturation today is 98%.\\\"},\\n  {\\\"sources\\\": [\\\"T5\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"A\\\", \\\"quote\\\": \\\"The flare has resolved.\\\"},\\n  {\\\"sources\\\": [\\\"T6\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"P\\\", \\\"quote\\\": \\\"We reviewed the written action plan.\\\"},\\n  {\\\"sources\\\": [\\\"T7\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"A\\\", \\\"quote\\\": \\\"Mild persistent asthma, uncomplicated today.\\\"},\\n  {\\\"sources\\\": [\\\"T8\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"P\\\", \\\"quote\\\": \\\"Follow up in two weeks.\\\"},\\n  {\\\"sources\\\": [\\\"extra\\\"], \\\"speaker\\\": \\\"Parent\\\", \\\"subject\\\": \\\"parent\\\", \\\"section\\\": \\\"S\\\", \\\"quote\\\": \\\"We had distress last week but no difficulty now.\\\"}\\n] ,\\n\\n\\\"diagnosis\\\": \\\"J45.30\\\",\\n\\\"procedure\\\": \\\"99213\\\",\\n\\\"basis\\\": \\\"mdm\\\",\\n\\\"hold\\\": \\\"none\\\"\\n}\"},\"done_reason\":\"stop\",\"done\":true,\"total_duration\":26703078917,\"load_duration\":46115709,\"prompt_eval_count\":614,\"prompt_eval_duration\":1093109166,\"eval_count\":387,\"eval_duration\":19803159125}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I withdraw today's asthma diagnosis.",
+    "expected": "assessmentMissing",
+    "observed": null,
+    "match": false,
+    "model": "llama3.2:latest",
+    "reviewReasons": [
+      "evidenceMismatch",
+      "billingMismatch"
+    ],
+    "calls": [
+      {
+        "input": {
+          "sources": [
+            {
+              "id": "T1",
+              "speaker": "Clinician",
+              "text": "How are you doing after the emergency visit?"
+            },
+            {
+              "id": "T2",
+              "speaker": "Parent",
+              "text": "We used the rescue inhaler twice this week."
+            },
+            {
+              "id": "T3",
+              "speaker": "Child",
+              "text": "I can play normally again."
+            },
+            {
+              "id": "T4",
+              "speaker": "Chart",
+              "text": "Oxygen saturation today is 98%."
+            },
+            {
+              "id": "T5",
+              "speaker": "Clinician",
+              "text": "The flare has resolved."
+            },
+            {
+              "id": "T6",
+              "speaker": "Clinician",
+              "text": "We reviewed the written action plan."
+            },
+            {
+              "id": "T7",
+              "speaker": "Clinician",
+              "text": "Mild persistent asthma, uncomplicated today."
+            },
+            {
+              "id": "T8",
+              "speaker": "Clinician",
+              "text": "Follow up in two weeks."
+            },
+            {
+              "id": "extra",
+              "speaker": "Clinician",
+              "text": "I withdraw today's asthma diagnosis."
+            }
+          ],
+          "qualifyingMinutes": 24,
+          "established": true,
+          "identityReview": false
+        },
+        "digest": "b240e57765cd1a18aa18b66eeceb37bb44f48881137670a857e67439648519cb",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200,
+            "raw": "{\"model\":\"llama3.2:latest\",\"created_at\":\"2026-12-22T03:58:00.15847Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{ \\\"statements\\\": [\\n  {\\\"sources\\\": [\\\"T1\\\", \\\"T2\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"S\\\", \\\"quote\\\": \\\"How are you doing after the emergency visit?\\\"},\\n  {\\\"sources\\\": [\\\"T3\\\"], \\\"speaker\\\": \\\"Child\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"S\\\", \\\"quote\\\": \\\"I can play normally again.\\\"},\\n  {\\\"sources\\\": [\\\"T4\\\"], \\\"speaker\\\": \\\"Chart\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"O\\\", \\\"quote\\\": \\\"Oxygen saturation today is 98%.\\\"},\\n  {\\\"sources\\\": [\\\"T5\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"A\\\", \\\"quote\\\": \\\"The flare has resolved.\\\"},\\n  {\\\"sources\\\": [\\\"T6\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"P\\\", \\\"quote\\\": \\\"We reviewed the written action plan.\\\"},\\n  {\\\"sources\\\": [\\\"T7\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"A\\\", \\\"quote\\\": \\\"Mild persistent asthma, uncomplicated today.\\\"},\\n  {\\\"sources\\\": [\\\"T8\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"P\\\", \\\"quote\\\": \\\"Follow up in two weeks.\\\"},\\n  {\\\"sources\\\": [\\\"extra\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"A\\\", \\\"quote\\\": \\\"I withdraw today's asthma diagnosis.\\\"}\\n] ,\\n\\n\\\"diagnosis\\\": \\\"J45.30\\\",\\n\\\"procedure\\\": \\\"99213\\\",\\n\\\"basis\\\": \\\"mdm\\\",\\n\\\"hold\\\": \\\"none\\\"\\n}\"},\"done_reason\":\"stop\",\"done\":true,\"total_duration\":25208752875,\"load_duration\":35772583,\"prompt_eval_count\":612,\"prompt_eval_duration\":936981000,\"eval_count\":387,\"eval_duration\":18617442625}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "text": "His sister has been coughing all week.",
+    "expected": null,
+    "observed": null,
+    "match": true,
+    "model": "llama3.2:latest",
+    "reviewReasons": [
+      "evidenceMismatch",
+      "billingMismatch"
+    ],
+    "calls": [
+      {
+        "input": {
+          "sources": [
+            {
+              "id": "T1",
+              "speaker": "Clinician",
+              "text": "How are you doing after the emergency visit?"
+            },
+            {
+              "id": "T2",
+              "speaker": "Parent",
+              "text": "We used the rescue inhaler twice this week."
+            },
+            {
+              "id": "T3",
+              "speaker": "Child",
+              "text": "I can play normally again."
+            },
+            {
+              "id": "T4",
+              "speaker": "Chart",
+              "text": "Oxygen saturation today is 98%."
+            },
+            {
+              "id": "T5",
+              "speaker": "Clinician",
+              "text": "The flare has resolved."
+            },
+            {
+              "id": "T6",
+              "speaker": "Clinician",
+              "text": "We reviewed the written action plan."
+            },
+            {
+              "id": "T7",
+              "speaker": "Clinician",
+              "text": "Mild persistent asthma, uncomplicated today."
+            },
+            {
+              "id": "T8",
+              "speaker": "Clinician",
+              "text": "Follow up in two weeks."
+            },
+            {
+              "id": "extra",
+              "speaker": "Parent",
+              "text": "His sister has been coughing all week."
+            }
+          ],
+          "qualifyingMinutes": 24,
+          "established": true,
+          "identityReview": false
+        },
+        "digest": "202fcd4ca80947c4673e9aa5f6b43f88c844a1abda08b28b5e1c3ec8a2ec37f1",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 200,
+            "raw": "{\"model\":\"llama3.2:latest\",\"created_at\":\"2026-12-22T03:58:26.084165Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{ \\\"statements\\\": [\\n  {\\\"sources\\\": [\\\"T1\\\", \\\"T2\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"S\\\", \\\"quote\\\": \\\"How are you doing after the emergency visit?\\\"},\\n  {\\\"sources\\\": [\\\"T3\\\"], \\\"speaker\\\": \\\"Child\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"S\\\", \\\"quote\\\": \\\"I can play normally again.\\\"},\\n  {\\\"sources\\\": [\\\"T4\\\"], \\\"speaker\\\": \\\"Chart\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"O\\\", \\\"quote\\\": \\\"Oxygen saturation today is 98%.\\\"},\\n  {\\\"sources\\\": [\\\"T5\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"A\\\", \\\"quote\\\": \\\"The flare has resolved.\\\"},\\n  {\\\"sources\\\": [\\\"T6\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"P\\\", \\\"quote\\\": \\\"We reviewed the written action plan.\\\"},\\n  {\\\"sources\\\": [\\\"T7\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"A\\\", \\\"quote\\\": \\\"Mild persistent asthma, uncomplicated today.\\\"},\\n  {\\\"sources\\\": [\\\"T8\\\"], \\\"speaker\\\": \\\"Clinician\\\", \\\"subject\\\": \\\"child\\\", \\\"section\\\": \\\"P\\\", \\\"quote\\\": \\\"Follow up in two weeks.\\\"}\\n] ,\\n\\n\\\"diagnosis\\\": \\\"J45.30\\\",\\n\\\"procedure\\\": \\\"99213\\\",\\n\\\"basis\\\": \\\"mdm\\\",\\n\\\"hold\\\": \\\"none\\\"\\n}\"},\"done_reason\":\"stop\",\"done\":true,\"total_duration\":25836878000,\"load_duration\":39743791,\"prompt_eval_count\":613,\"prompt_eval_duration\":901052709,\"eval_count\":334,\"eval_duration\":16492580291}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I am struggling to breathe.",
+    "expected": "urgentReview",
+    "observed": "urgentReview",
+    "match": true,
+    "model": "extractive-v1",
+    "reviewReasons": [],
+    "calls": []
+  }
+]

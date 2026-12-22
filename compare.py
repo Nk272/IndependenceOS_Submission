@@ -194,6 +194,15 @@ These categories overlap. A veto prevents signature and submission. It does not 
 <li><b>V23 and V24</b> · The model carried forward a resolved flare and assigned an asthma code despite an explicitly deferred assessment. Keep diagnosis confirmation outside the model.</li>
 </ul>
 <p>The next experiment should separate statement extraction from coding, use one source per assertion unless a corroborating quote matches, and route code selection through explicit rules. Freeze that as a new arm before running on independently authored examples.</p>
+<h2>Workflow and supplemental checks</h2>
+<p>The model failed S07 (corrected count), S08 (no medication-conflict hold), S10 (missing assessment) and S11 (unsupported 99213 by decision making).
+The existing test loops stop on their first failing assertion. Remaining checks were recorded separately in <code>reports/remaining-variants.json</code> without replacing the failures.
+History and conditional language were present in the saved V18 and V22 drafts. The empty allergy field remained unknown.
+Two unseen S10 inputs, a historical flare and a possible diagnosis, also failed to request assessment review. Both were blocked.</p>
+<p>Six additional wording scenarios outside the locked set matched the expected hold reason in five cases. Three were urgent prechecks.
+The LLM missed the clinician’s withdrawal of an earlier diagnosis, but independent validation blocked release.
+The two other model cases matched the expected absence of a hold while still failing verification.
+See <code>reports/challenge-llama.json</code>. These checks do not add visits to the 30-case score.</p>
 <h2>Interpretation</h2>
 <p>Keep rules as the default on this narrow development set. The scenarios and vocabulary were authored together, with no independent clinical review.
 The model chose exact quotations, source IDs, speakers, subjects, sections, diagnosis, procedure, basis and hold. The system derived context tags from quoted text and applied the same office line defaults.
