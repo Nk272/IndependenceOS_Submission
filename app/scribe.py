@@ -127,11 +127,21 @@ def Infer(rows, log, engine=Extract):
 
 def Urgent(rows):
     for row in rows:
-        text = row["text"].lower()
-        if (re.search(r"confus|respiratory distress|breathing is difficult|can't breathe|cannot breathe", text)
-            and not re.search(r"\b(no|denies|resolved|yesterday|previously|was|had)\b|in the emergency department",text)
-            and Context(row)["subject"]=="child"):
-            return True
+        text = row["text"].casefold().replace("’","'")
+        for clause in re.split(r"[.;!?]|\b(?:but|however|although)\b",text):
+            if Context(dict(row,text=clause.strip()))["subject"]!="child":
+                continue
+            danger = re.search(r"confus|respiratory distress|breathing is difficult|"
+                r"(?:can't|cannot|unable to) (?:breathe|catch (?:my|his|her|their) breath)|"
+                r"(?:struggling|hard|difficult) to breathe|gasping|blue lips",clause)
+            if not danger:
+                continue
+            prefix = clause[:danger.start()]
+            if re.search(r"\b(no|denies|without|not)\s+(?:any |currently )?$",prefix):
+                continue
+            historical = re.search(r"\b(resolved|yesterday|previously|was|had|last week)\b|in the emergency department",clause)
+            if not historical or re.search(r"\b(now|currently|still)\b",clause):
+                return True
     return False
 
 
@@ -152,7 +162,9 @@ def Propose(visit,facts,urgent,mismatch):
     evidence = []
     if urgent:
         reason = "urgentReview"
-    elif len(assessments)!=1:
+    elif len(assessments)!=1 or any(f["speaker"]=="Clinician" and
+            re.search(r"withdraw|retract|rule[ds]? out asthma|no asthma|asthma is uncertain|diagnosis is unclear",
+                      f["value"].casefold()) for f in facts):
         reason = "assessmentMissing"
     else:
         dx = codes[assessments[0]["value"].casefold()]

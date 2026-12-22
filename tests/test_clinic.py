@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 from fastapi.testclient import TestClient
 from app import api
+from challenge import Observe
 from probes import Probes
 
 
@@ -40,6 +41,11 @@ class BrowserContract(unittest.TestCase):
         posted=self.client.post(self.url,json=packet)
         self.assertEqual(posted.status_code,200,posted.text)
         return posted.json()["state"]
+
+    def TestAdditionalLanguage(self):
+        for row in Observe():
+            with self.subTest(text=row["text"]):
+                self.assertEqual(row["observed"],row["expected"])
 
     def TestApproval(self):
         self.assertIsNone(self.Step("draft")["claim"])
