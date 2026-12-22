@@ -58,5 +58,8 @@ available free structured route if unavailable. No paid model without approval.
 Each source gets one constrained subject and SOAP section or omission. Send only
 synthetic text, speaker and source IDs. Keep verification, billing and approval local.
 No key, personal identifiers, real records or expected answers in model inputs.
+GLM 5.3 free returned HTTP 429 twice in calibration, including the final probe.
+Use approved DeepSeek V4.1 Flash 1214 for the measured run (USD 0.50 ceiling).
+Cap token prices, input size and output tokens. No fallback within a run.
 Preserve the first response, immutable cohort, thresholds and historical reports.
 Compare gates, errors, actual receipts and limits. No production safety claim.

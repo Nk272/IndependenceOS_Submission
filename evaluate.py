@@ -145,12 +145,7 @@ def Run(path, engine="rules"):
             with (path / "progress.jsonl").open("a") as stream:
                 stream.write(Encode({key: result}) + "\n")
             print(key, len(model.calls), "model calls", flush=True)
-            if hosted and model.calls:
-                if any(
-                    call["attempts"][-1].get("error") in ("providerRejected", "providerUnavailable")
-                    for call in model.calls
-                ):
-                    raise ValueError("openRouterRunInterrupted")
+            if hosted and model.calls and not openrouter.paid:
                 time.sleep(3.1)
 
     for c in cases:

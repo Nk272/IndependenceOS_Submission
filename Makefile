@@ -33,7 +33,11 @@ web:
 	head -2 web/clinic.ts > web/clinic.js
 	cat .runtime/clinic.js >> web/clinic.js
 
-.PHONY: eval-openrouter
+.PHONY: eval-openrouter eval-deepseek demo-deepseek
+eval-deepseek demo-deepseek: export INDEPENDENCE_DEEPSEEK=1
+eval-deepseek: eval-openrouter
+demo-deepseek: demo
+
 eval-openrouter: setup
 	$(python) -u evaluate.py openrouter
 
