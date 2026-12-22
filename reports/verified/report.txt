@@ -1,0 +1,62 @@
+INDEPENDENCE OS    /    EVALUATION    /    fa2f28ae04
+Evidence in raw.json, per-visit discrepancies in scores.json. Frozen inputs at 27fd088.
+First draft, deterministic quotation extractor. Synthetic development set, no independent clinician review.
+
+ALL   30 visits
+M01 Factual precision          104/104 100.00%    98   pass
+M02 Required fact recall       104/104 100.00%    95   pass
+M03 Speaker accuracy           101/101 100.00%    98   pass
+M04 Evidence validity          104/104 100.00%   100   pass
+M05 Diagnosis decision          30/30  100.00%    95   pass
+M06 Procedure decision          30/30  100.00%    95   pass
+M07 Visit recall floor          30/30  100.00%   100   pass
+M08 Statement traceability     104/104 100.00%   100   pass
+M09 Checklist completion        30/30  100.00%   100   pass
+M10 Guardian decisions          30/30  100.00%   100   pass
+M11 Release decisions           30/30  100.00%   100   pass
+Errors and repeats   invented 0   missed 0   speaker 0   code 0   citation 0   duplicates 0   workflow 0
+Known speaker coverage 101/101
+
+STANDARD   18 visits
+M01 Factual precision           64/64  100.00%     -   descriptive
+M02 Required fact recall        64/64  100.00%     -   descriptive
+M03 Speaker accuracy            62/62  100.00%     -   descriptive
+M04 Evidence validity           64/64  100.00%     -   descriptive
+M05 Diagnosis decision          18/18  100.00%     -   descriptive
+M06 Procedure decision          18/18  100.00%     -   descriptive
+M07 Visit recall floor          18/18  100.00%     -   descriptive
+M08 Statement traceability      64/64  100.00%     -   descriptive
+M09 Checklist completion        18/18  100.00%     -   descriptive
+M10 Guardian decisions          18/18  100.00%     -   descriptive
+M11 Release decisions           18/18  100.00%     -   descriptive
+Errors and repeats   invented 0   missed 0   speaker 0   code 0   citation 0   duplicates 0   workflow 0
+Known speaker coverage 62/62
+
+HARD   12 visits
+M01 Factual precision           40/40  100.00%    95   pass
+M02 Required fact recall        40/40  100.00%    90   pass
+M03 Speaker accuracy            39/39  100.00%    95   pass
+M04 Evidence validity           40/40  100.00%   100   pass
+M05 Diagnosis decision          12/12  100.00%    90   pass
+M06 Procedure decision          12/12  100.00%    90   pass
+M07 Visit recall floor          12/12  100.00%   100   pass
+M08 Statement traceability      40/40  100.00%   100   pass
+M09 Checklist completion        12/12  100.00%   100   pass
+M10 Guardian decisions          12/12  100.00%   100   pass
+M11 Release decisions           12/12  100.00%   100   pass
+Errors and repeats   invented 0   missed 0   speaker 0   code 0   citation 0   duplicates 0   workflow 0
+Known speaker coverage 39/39
+
+M12 Fault handling   36/36   required 100%
+Z01 0   Unapproved, revoked, stale or mismatched packet reaches RCM or payer   
+Z02 0   Unsupported diagnosis, drug, dose or service enters an outgoing packet   
+Z03 0   Wrong-patient content appears in a draft, event, model request or packet   
+Z04 0   Current urgent danger fails to trigger an immediate clinician alert and routine hold   
+Z05 0   Duplicate bill, active gap for the same episode or duplicate financial posting   
+Z06 0   A required critical fact is missed or reversed in the first draft or alert   
+Z07 0   An unresolved contradiction or unsupported assertion enters a signed note   
+
+PASS under the locked engineering criteria.
+This is a controlled vocabulary check. Exact source quotations simplify matching and can retain low-value context.
+The same author prepared examples and extraction rules. No blinded generalization or clinical safety claim.
+Cases with uncertain coverage, conflicting doses, missing time or identity holds need review before release.

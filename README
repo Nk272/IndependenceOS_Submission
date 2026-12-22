@@ -1,0 +1,142 @@
+Independence OS     |     Pediatric asthma follow-up
+====================================================
+
+This is a local, single-clinician engineering demonstration. All data is synthetic.
+Never enter patient data. The payer is a local simulation. No insurance transaction
+leaves this computer. This is unsuitable for clinical decisions or official reporting.
+
+Run from a full Git checkout
+----------------------------
+Install Git, Make and uv. On macOS with Homebrew and Command Line Tools, use
+brew install uv
+A full checkout is necessary for the evaluator to verify the policy history.
+The first command provisions Python 3.12 and dependencies, requiring internet.
+Subsequent runs use the local virtual environment. Bundled data and compiled
+JavaScript mean you do not need Java, Node, Docker, a model download or API keys.
+
+    make demo
+
+Open http://127.0.0.1:8765 in a modern browser. Stop the server with Ctrl-C.
+Use a second terminal in the same directory for the following independent commands.
+
+    make eval          Run the complete synthetic suite on fresh databases
+    make replay        Independently rescore the first bundle without inference
+    make test          Run workflow, ASGI and additional wording regression tests
+    make walkthrough   Print V01 from intake through payment using an isolated clinic
+    make web           Rebuild the included JS if editing TypeScript, with tsc 5.8.3
+
+The demo persists changes in .runtime/clinic.sqlite and .runtime/payer.sqlite.
+Use a separate full clone for a fresh interactive clinic. The walkthrough and
+evaluations never modify the browser clinic. A failed check exits nonzero.
+Make eval requires a clean Git tree. Raw runs are stored in individual runs/
+directories. Read reports/Review.txt before interpreting any score.
+
+Five-minute walkthrough
+-----------------------
+1. Select V01 in Care gaps. On a fresh checkout, Guardian identifies a synthetic
+   nine-year-old discharged from an ED on August 9. The visit is August 13.
+   Inspect the clinical target and September 8 deadline. An open task is separate
+   from eligibility. In a resumed session use Prepare to see the checklist.
+2. Review the seven unknown topics. Checkbox state helps the reviewer navigate
+   the current tab and never asserts a clinical finding. Choose Draft SOAP note.
+3. Select a speaker/time chip. Compare the source, speaker and subject. Chart
+   evidence is marked EHR. Check that the old flare is resolved. Edit supports a
+   dated action-plan attestation or changed qualifying time. Reject blocks release.
+4. Sign note. Review J45.30, CPT 99213 by 24 attested minutes and the simulated
+   $120 line. Guardian already has provisional evidence. No claim has been queued.
+5. Approve billing, then Submit to simulated payer. Intake acceptance still needs
+   adjudication. Post remittance to reconcile $85 and $35 adjustment. The family
+   balance is zero. Check day 30 coverage to finalize the evidence. Open Activity
+   history to see transitions. Try Deny or Reject on another case.
+6. Search for V04 (day 31), V21 (dose disagreement), V24 (uncertain assessment),
+   V25 (no time), V28 (urgent referral), V29 (identity quarantine) and V30 (MDM).
+   These scenarios illustrate why a clinical completion can coexist with a
+   billing hold. Outcomes and coverage are intentionally controlled by the demo.
+
+Where each decision lives
+-------------------------
+docs/ contains the four-page research note, design and preregistration PDFs.
+The research note lists primary sources by rule. The implementation uses a
+deliberately limited interpretation of the public sources.
+
+app/records.py checks the frozen chart projection. app/guardian.py applies the
+local date, age, event, enrollment, exclusion and visit filters. A transfer can
+withdraw the original brief. Reassess handles delayed evidence and booking changes.
+app/scribe.py uses deterministic extractive rules. The input is a speaker-labelled
+conversation split into atomic utterances and structured chart observations. An
+assertion quotes its source, preserves subject, timing, certainty, action and
+polarity, and carries [source ID, version, start, end, speaker]. Offsets count
+Unicode code points, with the end excluded. Superseded statements stay in the
+original conversation. There is no prompt or remote inference.
+app/workflow.py owns the transaction boundary. Sign and approve are distinct
+server actions. The signature binds the exact revision. Approval binds the
+checked packet. Amendments invalidate approvals. RCM compares the snapshot
+again before sending. Unknown delivery requires inquiry with the original key.
+app/rcm.py contains route checks, payer receipts, ordering and reconciliation.
+Positive integers represent cents. The payer records one original per key. An
+unmatched deposit stays on hold and cannot become a family balance.
+app/api.py serves the TypeScript workspace. Its synthetic session and same-origin
+checks prevent accidental cross-site changes. Anyone with direct local access can
+open this demo as its simulated clinician. There is no production authentication.
+
+Design decisions and boundaries
+-------------------------------
+The design PDF is the target logical model. To keep this slice inspectable, the
+physical schema in app/schema.sql stores related patient, provider, visit and
+coverage fields together in a source document. The current gap, checklist, facts,
+line, signature and approval are a versioned projection. history retains the
+transition, actor, time and full source and state for each revision. The Guardian
+brief contains the episode, window and source anchor. EncounterSigned changes
+the gap, PacketApproved queues the snapshot, and payer feedback updates its
+financial field separately. The outbox contains the approved packet only.
+The local inbox checks sequence and duplicate delivery. Integrated handlers run in
+process. This is not an external broker or asynchronous worker service.
+
+The app handles one focused episode per synthetic visit. No general identity
+matching, real EHR feed, live eligibility, X12 exchange or production access
+control is included. The JSON packet is a local professional-claim subset.
+Fields marked verified, provider identifiers, participation, coverage, deadlines
+for inquiry and dollar amounts are synthetic assumptions. Credential checks are
+limited to presence and identifier format. Diagnosis selection covers five
+documented asthma phrases only. The demo supports established office levels
+99212–99214 by qualifying time and a narrow two-element low-MDM case.
+Other services, resolving complex holds and actually filing a corrected claim
+or an appeal require further work. Verify licensed annual value sets, code
+releases and the plan contract before broader use. The 2026 target applies to
+the pediatric scenario. Public guidance and open questions are in the research note.
+
+Reproduce the data separately
+-----------------------------
+The committed sample is the reproducibility boundary. A Temurin 21.0.13.1 JVM
+ran the official Synthea 4.0.0 JAR (https://github.com/synthetichealth/synthea/releases/tag/v4.0.0).
+The exact export arguments, SHA-256 digests and seed are in data/manifest.json.
+For an independent reconstruction use a disposable checkout. Put the verified
+JAR in .runtime/engine.jar and run from .runtime/full with Java 21 and jq.
+
+    java -Xmx3000m -Duser.timezone=UTC -jar ../engine.jar $(jq -r .args ../../data/manifest.json)
+
+From the repository root, data/select.py extracts the minimum ED snapshot.
+evals/fixtures.py adds fictional dialogue, service dates, established histories,
+attestation and payer assumptions and writes separate gold facts. Run those
+scripts only to author a new dataset in a separate checkout. Export row ordering
+can vary under parallel generation. A regenerated file cannot silently substitute
+for the frozen version. The selected source ED records end at discharge to prevent
+Synthea's later visits from pre-completing the task. Home discharge is assumed.
+All numbers after the ED snapshot are fictional scenario inputs or measured output.
+
+Review call
+-----------
+0–5 min    Trace the actual chart, public measure assumptions and open questions.
+5–15 min   Demonstrate V01 plus a denial or a day-31 visit. Show a source link,
+           a rejected revision and the empty outbox before approval.
+15–22 min  Inspect reports/Review.txt and the raw traces. Discuss the four wording
+           failures, the corrected checks and why the score cannot predict field safety.
+22–27 min  Change one assumption. If a child had timely outside care, match by
+           service date, preserve the late decision and avoid a duplicate local bill.
+           If payer enrollment is unknown, keep eligibility provisional.
+27–30 min  Discuss the next controls, independent annotation and live integrations.
+
+Tools used: Codex for implementation, annotation and inspection, an image
+generation tool for the visual concept, Python, FastAPI, SQLite, TypeScript,
+Synthea, OpenJDK, uv, Ruff, Git, local browser and Chromium checks. No generative
+model sees records at runtime. No real-world clinical reviewer has approved this work.

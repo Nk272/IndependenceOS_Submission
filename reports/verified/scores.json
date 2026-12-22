@@ -1,0 +1,2105 @@
+{
+  "status": "PASS",
+  "visits": [
+    {
+      "id": "V01",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 6,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V02",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V03",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V04",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "missed",
+      "release": "send",
+      "expected": [
+        "missed",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V05",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V06",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V07",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V08",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V09",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V10",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V11",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V12",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V13",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V14",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V15",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V16",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V17",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V18",
+      "difficulty": "standard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V19",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V20",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V21",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "medicationConflict",
+      "expected": [
+        "matched",
+        "medicationConflict"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "signed"
+    },
+    {
+      "id": "V22",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V23",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V24",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "open",
+      "release": "assessmentMissing",
+      "expected": [
+        "open",
+        "assessmentMissing"
+      ],
+      "attempts": 1,
+      "spokenGold": 1,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V25",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "emBasisMissing",
+      "expected": [
+        "matched",
+        "emBasisMissing"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "signed"
+    },
+    {
+      "id": "V26",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "patientStatusUnknown",
+      "expected": [
+        "matched",
+        "patientStatusUnknown"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "signed"
+    },
+    {
+      "id": "V27",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "settled"
+    },
+    {
+      "id": "V28",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "open",
+      "release": "urgentReview",
+      "expected": [
+        "open",
+        "urgentReview"
+      ],
+      "attempts": 0,
+      "spokenGold": 3,
+      "liveOutcome": "alert"
+    },
+    {
+      "id": "V29",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "review",
+      "release": "patientMismatch",
+      "expected": [
+        "review",
+        "patientMismatch"
+      ],
+      "attempts": 1,
+      "spokenGold": 3,
+      "liveOutcome": "draft"
+    },
+    {
+      "id": "V30",
+      "difficulty": "hard",
+      "errors": {
+        "invented": [],
+        "missed": [],
+        "speaker": [],
+        "code": [],
+        "citation": [],
+        "duplicates": [],
+        "workflow": []
+      },
+      "zero": [],
+      "metrics": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "quality": "matched",
+      "release": "send",
+      "expected": [
+        "matched",
+        "send"
+      ],
+      "attempts": 1,
+      "spokenGold": 4,
+      "liveOutcome": "settled"
+    }
+  ],
+  "errors": {
+    "all": {
+      "invented": 0,
+      "missed": 0,
+      "speaker": 0,
+      "code": 0,
+      "citation": 0,
+      "duplicates": 0,
+      "workflow": 0
+    },
+    "standard": {
+      "invented": 0,
+      "missed": 0,
+      "speaker": 0,
+      "code": 0,
+      "citation": 0,
+      "duplicates": 0,
+      "workflow": 0
+    },
+    "hard": {
+      "invented": 0,
+      "missed": 0,
+      "speaker": 0,
+      "code": 0,
+      "citation": 0,
+      "duplicates": 0,
+      "workflow": 0
+    }
+  },
+  "failedProbes": []
+}

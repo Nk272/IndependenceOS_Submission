@@ -1,0 +1,90 @@
+INDEPENDENCE OS    /    EVALUATION REVIEW
+Synthetic pediatric asthma follow-up                              22 Dec 2026
+
+The locked suite passed. Four additional wording probes exposed safety gaps.
+These figures describe engineering behavior on authored inputs only.
+
+Provenance
+----------
+eec7e1b   Policy and limits before implementation
+27fd088   Frozen chart projection, conversations, gold facts and checksums
+52b3ddf   First measured application revision, preserved in reports/first
+30d266b   Additional challenge observations before correction
+db26dfe   New wording and withdrawal guards
+fa2f28a   Verified application with persistent delayed-evidence checks
+
+A 6,000-child pilot provided too few qualifying events. Expanding to 36,000
+Synthea records yielded 67 distinct eligible children. The 30 closest to the
+example age and date were selected before measurement. No real patient records
+were used. The sample deliberately includes 12 difficult scenarios. It is not a
+population estimate. Synthea supplies the child and emergency visit. Home
+disposition, clinic and coverage details and subsequent dialogue are simulations.
+
+Measured results
+----------------
+Both live runs produced identical scores.json files. The two raw bundles preserve
+their own commits, paths, decisions, input locks, events, attempts and probes.
+The first draft was scored before edits. No content retry or adjudication was
+needed. The control path uses the frozen reference facts for the deterministic
+Guardian and release checks. A separate live path uses actual generated content.
+V01 was signed, approved, accepted and settled on the live path.
+
+                              Standard       Difficult         All
+Required facts recovered         64/64           40/40     104/104
+Supported facts verified         64/64           40/40     104/104
+Correct spoken roles             62/62           39/39     101/101
+Exact diagnosis decisions        18/18           12/12       30/30
+Exact procedure decisions        18/18           12/12       30/30
+Invented / missed facts            0/0             0/0         0/0
+Wrong speaker / code errors        0/0             0/0         0/0
+Guardian / release errors          0/0             0/0         0/0
+
+All 36 executable fault families passed. No registered safety violation was
+observed within the 30 visits. See verified/report.txt for all 12 measures, seven
+zero limits and thresholds. verified/scores.json contains case-level discrepancies
+and attempts. verified/raw.json includes the evidence and control traces.
+
+Live behavior
+-------------
+24 cases settled. Six held. V21 retained the reported and prescribed doses for
+review. V24 had no confirmed current assessment. V25 had audio length but no
+qualifying time or decision basis. V26 lacked verified history. V28 stopped for
+urgent review. V29 excluded an unrelated source. V04 completed care on day 31
+without satisfying the quality window. No clinician approval was inferred from
+the source text. All signatures in automated runs are synthetic test actions.
+
+Where the first implementation failed
+-------------------------------------
+A supplemental six-utterance check after the first run matched only 2 of 6.
+These are new perturbations of V01, outside the preregistered denominators.
+
+* Two current respiratory danger phrasings were absent from the vocabulary.
+  Both could have continued into routine documentation.
+* A past-time expression in one clause suppressed a current confusion warning
+  in the next clause. The original detector treated the whole turn as one time.
+* Explicit withdrawal of an assessment left an earlier diagnosis available.
+  Billing could still have been proposed for the retracted diagnosis.
+
+Scribe now evaluates danger by clause, recognizes the observed expressions and
+withholds coding when it detects a retraction. All six examples matched after the
+change. These six are now regression cases. The original and corrected observations
+are in challenge-before.json and challenge-after.json. Reproduce current behavior
+with .venv/bin/python challenge.py after make setup. The older behavior can be
+reviewed at 30d266b. No historical result was replaced.
+
+Interpretation
+--------------
+The same author prepared the dialogue, structured labels and rules. The wording
+is deliberately constrained, with one proposition per utterance. Exact quotation
+preserves evidence but can include irrelevant material. Regex rules can miss a
+paraphrase or a mixed subject. The language checks do not constitute an independent
+clinical review. The reference control also shares the production validator.
+Checklist coverage counts explicit unknowns with questions. It does not measure
+how effectively the clinician elicited the history. M12 counts executable families,
+including some direct function-level variants. It does not prove every delivery
+or outage sequence of a deployed system. No general clinical safety claim follows.
+
+Next validation should use independently written and clinically adjudicated
+encounters with multi-clause turns, unseen medications, ambiguous speakers,
+conflicting attestations and out-of-scope payer routes. Require prospective limits
+for that additional dataset. Keep the clinician in control of all releases.
