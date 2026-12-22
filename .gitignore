@@ -1,0 +1,7 @@
+.runtime/
+.venv/
+__pycache__/
+*.pyc
+runs/
+node_modules/
+.DS_Store
