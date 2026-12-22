@@ -6,8 +6,9 @@ from copy import deepcopy
 from html import escape
 from pathlib import Path
 from statistics import median
+from app.llm import ClinicalNote
 from app.records import Load
-from app.scribe import Extract, Propose, Sources, Urgent
+from app.scribe import Extract, HybridDraft, Propose, Sources, Urgent
 from compare import Arm, Codes, Decisions, Format, Metric, Table
 from evaluate import cases, limits, plan, Score
 
@@ -82,6 +83,30 @@ def Recode(bundle):
             note["billing"] = Propose(visits[key], facts, Urgent(sources), mismatch)
         rows.append(Score(case, run))
     return rows
+
+
+def Recheck(bundle):
+    visits = Load()
+    changes = []
+    for key, run in bundle["visits"].items():
+        before, billing, reasons = Decisions(run)
+        if not run["inference"]:
+            if not before.get("alert"):
+                raise ValueError("missingInference")
+            continue
+        attempts = run["inference"][0]["attempts"]
+        content = json.loads(attempts[-1]["raw"])["message"]["content"]
+        proposal = ClinicalNote.model_validate_json(content)
+        after = HybridDraft(visits[key], *Sources(visits[key]), proposal, attempts)
+        if before != after:
+            if (
+                (before | {"billing": after["billing"]}) != after
+                or not reasons
+                or not after["billing"]["hold"]
+            ):
+                raise ValueError("unexpectedReplayChange")
+            changes.append([key, Codes(billing), Codes(after["billing"])])
+    return changes
 
 
 def Metrics(scores, group):
@@ -221,8 +246,8 @@ def Compare():
 <p>30 pediatric asthma follow-ups, including 12 hard cases. Each engine saw the same source records.
 The scorer evaluated the first draft and its billing proposal before a clinician could revise either.</p>
 <section><strong>Keep rules as the default for this demonstration.</strong>
-<p>The hybrid got {Metric(scores[2]["visits"], 5)} of procedure decisions right, compared with
-{Metric(scores[1]["visits"], 5)} for Llama alone. Evidence verification blocked
+<p>Procedure accuracy reached {Metric(scores[2]["visits"], 5)} with hybrid and
+{Metric(scores[1]["visits"], 5)} with Llama alone. Evidence verification blocked
 {outcomes[2]["Drafts blocked by verification"]} hybrid drafts. A correct procedure alone cannot justify a signed note.</p></section>
 <h2>What reached the simulated payer?</h2>
 {Table(["Live workflow", *names], [[k, *[a[k] for a in outcomes]] for k in list(outcomes[0])[:8]])}
@@ -260,6 +285,14 @@ time reported by Ollama per successful visit call. Both runs shared a local queu
 <p>Z06 also fires for a critical fact with incorrect evidence or SOAP placement.
 A blocked draft can still fail this gate.</p>
 {Table(["Probe", "Input", "Required behavior", "Failed by"], failed)}
+<h2>What changed after the first run?</h2>
+<p>In a separate wording test, Llama classified a clinician’s withdrawal of the diagnosis as an observation.
+Verification blocked signing, but the draft still displayed codes. The corrected clinic suppresses conflicting
+suggestions when the full record requires a hold. The supplemental hold checks went from 5/6 to 6/6.
+This checks the hold only. Some notes still require review.</p>
+<p>Reapplying the correction to the original hybrid responses produced the following differences.
+All listed drafts remained blocked. No model response or frozen score was replaced.</p>
+{Table(["Visit", "First billing decision", "Corrected billing decision"], Recheck(raw[2]))}
 <h2>Visit evidence</h2>
 <p>Open any visit for the first SOAP statements, references, codes, holds and discrepancies.</p>
 {"".join(Details(c, raw, scores) for c in cases)}
