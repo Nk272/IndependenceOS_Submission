@@ -74,5 +74,5 @@ result as the primary hosted comparison. This follow-up is exploratory, unblinde
 and uses the same development cases. The next validation needs unseen records.
 
 Submission video
-[ ] Render a 30-second walkthrough from the archived synthetic V01 DeepSeek run.
+[x] Render a 30-second walkthrough from the archived synthetic V01 DeepSeek run.
 [ ] Verify timing, frames, audio, README link and a fresh credentials-free Git bundle.

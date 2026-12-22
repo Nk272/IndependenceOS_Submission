@@ -5,6 +5,14 @@ This is a local, single-clinician engineering demonstration. All data is synthet
 Never enter patient data. The payer is a local simulation. No insurance transaction
 leaves this computer. This is unsuitable for clinical decisions or official reporting.
 
+30-second demo
+--------------
+Open docs/IndependenceOS-Demo.mp4 to follow one synthetic visit from Guardian's
+care gap through Scribe's source-linked SOAP note to RCM's simulated payment.
+This captioned replay uses V01 from the first DeepSeek hybrid run. That run
+missed the per-visit recall threshold on V07 and V26. See the evaluation report
+for the full results.
+
 Submission guide
 ----------------
 Start with the research note, design document and evaluation report in docs/.
