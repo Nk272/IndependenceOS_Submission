@@ -35,7 +35,7 @@ release separately. Reject mismatched suggestions before dispatch. Keep the firs
 result even if the safety limits fail. No changes to the frozen cases or thresholds.
 
 Hybrid Scribe • prospective comparison
-[ ] Add local clinical extraction and SOAP selection with deterministic coding and release vetoes
+[x] Add local clinical extraction and SOAP selection with deterministic coding and release vetoes
 [ ] Expose hybrid drafts and revisions in clinic and verify with real inference and offline tests
 [ ] Run three matched evaluations, preserve first outcomes, replay and document differences
 

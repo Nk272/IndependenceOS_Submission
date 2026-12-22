@@ -33,6 +33,13 @@ web:
 	head -2 web/clinic.ts > web/clinic.js
 	cat .runtime/clinic.js >> web/clinic.js
 
+.PHONY: eval-hybrid replay-hybrid
+eval-hybrid: setup
+	$(python) -u evaluate.py hybrid
+
+replay-hybrid: setup
+	$(python) evaluate.py reports/hybrid
+
 .PHONY: eval-llm replay-llm
 eval-llm: setup
 	$(python) -u evaluate.py llama

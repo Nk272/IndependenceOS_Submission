@@ -299,9 +299,68 @@ def Propose(visit, facts, urgent, mismatch):
     )
 
 
+def ClinicalFacts(proposal, sources):
+    facts = []
+    seen = set()
+    for item in proposal.statements:
+        if item.source in seen or item.source not in sources:
+            raise ValueError("invalidModelResponse")
+        seen.add(item.source)
+        if item.section == "omit":
+            continue
+        row = sources[item.source]
+        ref = [item.source, row["version"], 0, len(row["text"]), row["speaker"]]
+        fact = Context(row)
+        fact.update(section=item.section, subject=item.subject, refs=[ref], support="supported")
+        facts.append(fact)
+    for fact in facts.copy():
+        if fact["speaker"] == "Chart" and fact["section"] == "O":
+            match = next(
+                (
+                    other
+                    for other in facts
+                    if other["speaker"] != "Chart"
+                    and other["value"] == fact["value"]
+                    and other["subject"] == fact["subject"]
+                ),
+                None,
+            )
+            if match:
+                match["refs"].extend(fact["refs"])
+                facts.remove(fact)
+    return facts
+
+
+def HybridDraft(visit, rows, mismatch, proposal, attempts):
+    sources = {r["id"]: r for r in rows}
+    facts = ClinicalFacts(proposal, sources)
+    projected = Extract(rows)
+    verified = [fact for fact in facts if fact in projected]
+    billing = Propose(visit, verified, False, mismatch)
+    issues = []
+    if not facts or sorted(map(Encode, facts)) != sorted(map(Encode, projected)):
+        issues.append("evidenceMismatch")
+    if billing != Propose(visit, projected, False, mismatch):
+        issues.append("billingMismatch")
+    return dict(
+        facts=facts,
+        billing=billing,
+        alert=False,
+        reviewReasons=issues,
+        engine="hybrid",
+        model=llm.modelName,
+        modelDigest=llm.modelDigest,
+        promptDigest=Digest(llm.clinicalPrompt),
+        inputRefs=list(sources),
+        attempts=attempts,
+    )
+
+
 def ModelDraft(visit, rows, mismatch, model):
     minutes = visit.get("minutes") if visit.get("attested") else None
     proposal = model.Generate(llm.Payload(rows, minutes, Established(visit), mismatch))
+    if model.hybrid:
+        return HybridDraft(visit, rows, mismatch, proposal, model.calls[-1]["attempts"])
     sources = {r["id"]: r for r in rows}
     facts = []
     for item in proposal.statements:

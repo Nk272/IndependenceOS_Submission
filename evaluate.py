@@ -105,7 +105,9 @@ def Exercise(v, reference=None, model=None):
         clinic.Close()
 
 
-def Run(path, useModel=False):
+def Run(path, engine="rules"):
+    useModel = engine in ("llama", "hybrid")
+    hybrid = engine == "hybrid"
     visits = Verify()
     bundle = dict(
         commit=Git("rev-parse", "HEAD"),
@@ -124,7 +126,7 @@ def Run(path, useModel=False):
         probes={},
     )
     if useModel:
-        bundle.update(Configuration())
+        bundle.update(Configuration(hybrid), engine=engine)
         bundle["validator"] = "span-v1+source-and-billing-veto"
 
     def Record(key, result, model):
@@ -140,7 +142,7 @@ def Run(path, useModel=False):
             dict({k: v for k, v in f.items() if k != "critical"}, support="supported")
             for f in gold[key]["facts"]
         ]
-        model = LocalModel() if useModel else None
+        model = LocalModel(hybrid=hybrid) if useModel else None
         bundle["visits"][key] = dict(
             live=Exercise(visits[key], model=model), control=Exercise(visits[key], reference)
         )
@@ -150,7 +152,7 @@ def Run(path, useModel=False):
         result = unittest.TestResult()
         probe = Probes(key)
         if useModel and key.startswith("S"):
-            probe.model = LocalModel()
+            probe.model = LocalModel(hybrid=hybrid)
         probe.run(result)
         bundle["probes"][key] = dict(
             passed=result.wasSuccessful() and result.testsRun == 1 and not result.skipped,
@@ -336,6 +338,11 @@ def Report(bundle):
             if bundle["model"] == "extractive-v1"
             else "First response from "
             + bundle["model"]
+            + (
+                " with source selection and rule-based billing"
+                if bundle.get("engine") == "hybrid"
+                else ""
+            )
             + ". Shared urgent triage precedes inference. Control gates use frozen references."
         ),
         "",
@@ -405,7 +412,7 @@ def Report(bundle):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] != "llama":
+    if len(sys.argv) > 1 and sys.argv[1] not in ("llama", "hybrid"):
         path = Path(sys.argv[1])
         bundle = Read(path / "raw.json")
         if Digest(bundle) != (path / "digest.txt").read_text().strip():
@@ -420,7 +427,7 @@ if __name__ == "__main__":
     else:
         path = Path("runs") / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         path.mkdir(parents=True)
-        bundle = Run(path, sys.argv[1:] == ["llama"])
+        bundle = Run(path, sys.argv[1] if len(sys.argv) > 1 else "rules")
         (path / "raw.json").write_text(Encode(bundle))
         (path / "digest.txt").write_text(Digest(bundle))
         scores, report = Report(bundle)
