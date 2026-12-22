@@ -75,4 +75,4 @@ and uses the same development cases. The next validation needs unseen records.
 
 Submission video
 [x] Render a 30-second walkthrough from the archived synthetic V01 DeepSeek run.
-[ ] Verify timing, frames, audio, README link and a fresh credentials-free Git bundle.
+[x] Verify timing, frames, audio, README link and a fresh credentials-free Git bundle.
