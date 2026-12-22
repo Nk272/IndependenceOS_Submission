@@ -72,3 +72,7 @@ history, care context and patient relationships. Do not provide answers, example
 from the test set or case IDs. No further tuning on this cohort. Keep the first
 result as the primary hosted comparison. This follow-up is exploratory, unblinded
 and uses the same development cases. The next validation needs unseen records.
+
+Submission video
+[ ] Render a 30-second walkthrough from the archived synthetic V01 DeepSeek run.
+[ ] Verify timing, frames, audio, README link and a fresh credentials-free Git bundle.
