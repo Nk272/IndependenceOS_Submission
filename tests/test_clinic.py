@@ -5,6 +5,10 @@ import unittest
 from pathlib import Path
 from fastapi.testclient import TestClient
 from app import api
+from app.llm import LocalModel, Payload, Proposal
+from app.scribe import Draft, Sources
+from app.records import Load
+from pydantic import ValidationError
 from challenge import Observe
 from probes import Probes
 
@@ -41,6 +45,32 @@ class BrowserContract(unittest.TestCase):
         posted = self.client.post(self.url, json=packet)
         self.assertEqual(posted.status_code, 200, posted.text)
         return posted.json()["state"]
+
+    def TestForeignModelInput(self):
+        v = Load()["V29"]
+        rows, foreign = Sources(v)
+        data = Payload(rows, v["minutes"], True, foreign)
+        self.assertTrue(data["identityReview"])
+        self.assertNotIn("Foreign source sentinel", str(data))
+        for key in ("patientId", "payer", "holdReason", "expectedDiagnosis", "encounterId", "member"):
+            self.assertNotIn(key, str(data))
+        for row in data["sources"]:
+            self.assertEqual(set(row), {"id", "speaker", "text"})
+
+    def TestUrgentPreemption(self):
+        model = LocalModel()
+        note = Draft(Load()["V28"], model=model)
+        self.assertTrue(note["alert"])
+        self.assertEqual(note["billing"]["hold"], "urgentReview")
+        self.assertFalse(model.calls)
+
+    def TestRejectModelErrors(self):
+        with self.assertRaises(ValidationError):
+            Proposal.model_validate_json('{"statements": [], "approve":true}')
+        for field in ({"engine": "remote"}, {"model": "other"}, {"endpoint": "http://localhost"}):
+            result = self.client.post(self.url, json=dict(action="draft", version=1, **field))
+            self.assertEqual(result.status_code, 422)
+        self.assertEqual(self.client.get(self.url).json()["state"]["version"], 1)
 
     def TestAdditionalLanguage(self):
         for row in Observe():

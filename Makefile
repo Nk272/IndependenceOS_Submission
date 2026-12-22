@@ -39,3 +39,10 @@ eval-llm: setup
 
 replay-llm: setup
 	$(python) evaluate.py reports/llama
+
+.PHONY: test-llm challenge-llm
+test-llm: setup
+	PYTHONPATH=. $(python) tests/live_llama.py
+
+challenge-llm: setup
+	$(python) challenge.py llama
