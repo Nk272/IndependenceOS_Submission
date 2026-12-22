@@ -34,6 +34,8 @@ def Route(v):
 
 def Packet(v, state):
     note = state["note"]
+    if note.get("reviewReasons"):
+        raise ValueError("modelReviewRequired")
     if not state.get("signature") or state["signature"]["digest"] != Digest(note):
         raise ValueError("signatureRequired")
     if note["billing"]["hold"] or not note["billing"]["lines"] or not note["billing"]["diagnoses"]:

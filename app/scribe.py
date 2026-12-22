@@ -3,6 +3,8 @@
 import re
 import time
 from datetime import date
+from . import llm
+from .records import Digest, Encode
 
 questions = {
     "recoveryAndRisk": "Since the ED visit, any distress, confusion, steroid courses, repeat visits or prior intensive care?",
@@ -297,7 +299,70 @@ def Propose(visit, facts, urgent, mismatch):
     )
 
 
-def Draft(visit, reference=None, engine=Extract):
+def ModelDraft(visit, rows, mismatch, model):
+    minutes = visit.get("minutes") if visit.get("attested") else None
+    proposal = model.Generate(llm.Payload(rows, minutes, Established(visit), mismatch))
+    sources = {r["id"]: r for r in rows}
+    facts = []
+    for item in proposal.statements:
+        fact = Context(dict(text=item.quote, speaker=item.speaker))
+        refs = []
+        for key in item.sources:
+            source = sources.get(key, {})
+            refs.append([key, source.get("version"), 0, len(item.quote), source.get("speaker")])
+        fact.update(section=item.section, subject=item.subject, refs=refs, support="supported")
+        facts.append(fact)
+
+    projected = Extract(rows)
+    policy = Propose(visit, projected, False, mismatch)
+    issues = []
+    if sorted(map(Encode, facts)) != sorted(map(Encode, projected)):
+        issues.append("evidenceMismatch")
+    diagnoses = [] if proposal.diagnosis == "REVIEW" else [proposal.diagnosis]
+    lines = (
+        []
+        if proposal.procedure == "REVIEW"
+        else [
+            dict(
+                code=proposal.procedure,
+                basis=proposal.basis,
+                units=1,
+                modifiers=[],
+                dxPointers=[1],
+                chargeCents=12000,
+                minutes=minutes if proposal.basis == "time" else None,
+            )
+        ]
+    )
+    hold = None if proposal.hold == "none" else proposal.hold
+    if (
+        diagnoses != policy["diagnoses"]
+        or lines != policy["lines"]
+        or hold != policy["hold"]
+        or (not lines and proposal.basis != "review")
+    ):
+        issues.append("billingMismatch")
+    billing = dict(
+        diagnoses=diagnoses,
+        lines=lines,
+        hold=hold,
+        evidence=[] if issues else policy["evidence"],
+        warning=policy["warning"],
+    )
+    return dict(
+        facts=facts,
+        billing=billing,
+        alert=False,
+        reviewReasons=issues,
+        model=llm.modelName,
+        modelDigest=llm.modelDigest,
+        promptDigest=Digest(llm.prompt),
+        inputRefs=list(sources),
+        attempts=model.calls[-1]["attempts"],
+    )
+
+
+def Draft(visit, reference=None, engine=Extract, *, model=None):
     rows, mismatch = Sources(visit)
     emergency = Urgent(rows)
     if not emergency and (not visit["complete"] or not any(r["speaker"] != "Chart" for r in rows)):
@@ -307,6 +372,8 @@ def Draft(visit, reference=None, engine=Extract):
         facts = Validate(reference, rows)
     elif emergency:
         facts = Validate(Extract(rows), rows)
+    elif model is not None:
+        return ModelDraft(visit, rows, mismatch, model)
     else:
         facts = Infer(rows, attempts, engine)
     return dict(

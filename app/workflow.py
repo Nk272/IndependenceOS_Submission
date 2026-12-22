@@ -121,7 +121,16 @@ class Clinic:
             return self.Save(key, v, s, "BriefWithdrawn" if changed else "GapReassessed", "guardian")
 
     def Act(
-        self, key, version, action, actor="viewer", *, reference=None, minutes=None, planReviewed=False
+        self,
+        key,
+        version,
+        action,
+        actor="viewer",
+        *,
+        reference=None,
+        minutes=None,
+        planReviewed=False,
+        model=None,
     ):
         if actor != "clinician":
             raise ValueError("unauthorized")
@@ -174,7 +183,7 @@ class Clinic:
                     else:
                         self.db.execute("delete from outbox where visitId=? and status='ready'", (key,))
                         s["claim"] = None
-                proposed = scribe.Draft(v, reference)
+                proposed = scribe.Draft(v, reference, model=model)
                 s.update(
                     note=proposed,
                     phase="alert" if proposed["alert"] else "draft",
@@ -188,6 +197,8 @@ class Clinic:
             elif action == "reject" and note and not s["claim"]:
                 s.update(phase="rejected", signature=None, approval=None)
             elif action == "sign" and s["phase"] == "draft":
+                if note.get("reviewReasons"):
+                    raise ValueError("modelReviewRequired")
                 if note["billing"]["hold"] in ("urgentReview", "assessmentMissing", "patientMismatch"):
                     raise ValueError(note["billing"]["hold"])
                 scribe.Validate(note["facts"], v["sources"])
