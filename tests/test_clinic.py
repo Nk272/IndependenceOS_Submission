@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from fastapi.testclient import TestClient
-from app import api
+from app import api, openrouter
 from app.llm import ClinicalNote, LocalModel, Payload, Proposal
 from app.scribe import Draft, HybridDraft, Sources
 from app.records import Load
@@ -56,6 +56,48 @@ class BrowserContract(unittest.TestCase):
             self.assertNotIn(key, str(data))
         for row in data["sources"]:
             self.assertEqual(set(row), {"id", "speaker", "text"})
+
+    def TestHostedExtraction(self):
+        v = Load()["V01"]
+        rows, mismatch = Sources(v)
+        content = '{"T1":"omit","T2":"S.child","T3":"S.child","T4":"O.child","T5":"A.child","T6":"P.child","T7":"A.child","T8":"P.child"}'
+        clinical = openrouter.Parse(content, rows)
+        draft = HybridDraft(v, rows, mismatch, clinical, [], hosted=True)
+        self.assertEqual(draft["engine"], "openrouter")
+        self.assertEqual(draft["model"], openrouter.modelName)
+        self.assertIsNone(draft["modelDigest"])
+        self.assertFalse(draft["reviewReasons"])
+        self.assertEqual(draft["billing"], Draft(v)["billing"])
+        for bad in [
+            "{}",
+            "[]",
+            '{"T1":"omit","T1":"omit"}',
+            '{"T1":"J45.30"}',
+            '{"T1":"A.child","approve":true}',
+            '{"T1":"A.child","T9":"S.parent"}',
+        ]:
+            with self.assertRaisesRegex(ValueError, "invalidModelResponse"):
+                openrouter.Parse(bad, rows[:1])
+        model = openrouter.RouterModel()
+        self.assertTrue(Draft(Load()["V28"], model=model)["alert"])
+        self.assertFalse(model.calls)
+
+    def TestHostedRequest(self):
+        v = Load()["V29"]
+        rows, _ = Sources(v)
+        packet = openrouter.Request(Payload(rows, 20, True, True)["sources"])
+        schema = packet["response_format"]["json_schema"]["schema"]
+        self.assertFalse(schema["additionalProperties"])
+        self.assertEqual(schema["required"], [r["id"] for r in rows])
+        for text in (
+            "qualifyingMinutes",
+            "identityReview",
+            "encounterId",
+            "patientId",
+            "Foreign source sentinel",
+            "OPENROUTER_API_KEY",
+        ):
+            self.assertNotIn(text, str(packet))
 
     def TestHybridBoundary(self):
         v = Load()["V01"]

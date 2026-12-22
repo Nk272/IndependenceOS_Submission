@@ -14,6 +14,7 @@ from .workflow import Clinic, Payment
 from .guardian import Day
 from .rcm import Route
 from .llm import LocalModel
+from .openrouter import RouterModel
 
 api = FastAPI(title="Independence OS • Synthetic clinic", docs_url=None, redoc_url=None)
 api.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
@@ -50,7 +51,7 @@ class Decision(BaseModel):
     ]
     minutes: int | None = None
     planReviewed: bool = False
-    engine: Literal["rules", "llama", "hybrid"] = "rules"
+    engine: Literal["rules", "llama", "hybrid", "openrouter"] = "rules"
 
 
 @api.get("/")
@@ -143,7 +144,9 @@ def Update(key: str, decision: Decision, request: Request):
                     "clinician",
                     minutes=decision.minutes,
                     planReviewed=decision.planReviewed,
-                    model=LocalModel(hybrid=decision.engine == "hybrid")
+                    model=RouterModel()
+                    if decision.engine == "openrouter"
+                    else LocalModel(hybrid=decision.engine == "hybrid")
                     if decision.engine != "rules"
                     else None,
                 )

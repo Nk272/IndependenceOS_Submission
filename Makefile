@@ -33,6 +33,10 @@ web:
 	head -2 web/clinic.ts > web/clinic.js
 	cat .runtime/clinic.js >> web/clinic.js
 
+.PHONY: eval-openrouter
+eval-openrouter: setup
+	$(python) -u evaluate.py openrouter
+
 .PHONY: eval-hybrid replay-hybrid
 eval-hybrid: setup
 	$(python) -u evaluate.py hybrid

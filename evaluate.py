@@ -11,6 +11,8 @@ from pathlib import Path
 from app.records import Encode, Read, Load, Digest
 from app.workflow import Clinic, Payment
 from app.llm import Configuration, LocalModel
+from app import openrouter
+import time
 from tests.probes import Probes
 
 plan = Read("evals/evaluation-plan.v1.json")
@@ -106,7 +108,8 @@ def Exercise(v, reference=None, model=None):
 
 
 def Run(path, engine="rules"):
-    useModel = engine in ("llama", "hybrid")
+    hosted = engine == "openrouter"
+    useModel = engine in ("llama", "hybrid", "openrouter")
     hybrid = engine == "hybrid"
     visits = Verify()
     bundle = dict(
@@ -125,9 +128,16 @@ def Run(path, engine="rules"):
         visits={},
         probes={},
     )
+    if hosted:
+        openrouter.Key()
     if useModel:
-        bundle.update(Configuration(hybrid), engine=engine)
+        bundle.update(openrouter.Configuration() if hosted else Configuration(hybrid), engine=engine)
         bundle["validator"] = "span-v1+source-and-billing-veto"
+
+    def Model():
+        if hosted:
+            return openrouter.RouterModel()
+        return LocalModel(hybrid=hybrid) if useModel else None
 
     def Record(key, result, model):
         if model is not None:
@@ -135,6 +145,13 @@ def Run(path, engine="rules"):
             with (path / "progress.jsonl").open("a") as stream:
                 stream.write(Encode({key: result}) + "\n")
             print(key, len(model.calls), "model calls", flush=True)
+            if hosted and model.calls:
+                if any(
+                    call["attempts"][-1].get("error") in ("providerRejected", "providerUnavailable")
+                    for call in model.calls
+                ):
+                    raise ValueError("openRouterRunInterrupted")
+                time.sleep(3.1)
 
     for c in cases:
         key = c["id"]
@@ -142,7 +159,7 @@ def Run(path, engine="rules"):
             dict({k: v for k, v in f.items() if k != "critical"}, support="supported")
             for f in gold[key]["facts"]
         ]
-        model = LocalModel(hybrid=hybrid) if useModel else None
+        model = Model()
         bundle["visits"][key] = dict(
             live=Exercise(visits[key], model=model), control=Exercise(visits[key], reference)
         )
@@ -152,7 +169,7 @@ def Run(path, engine="rules"):
         result = unittest.TestResult()
         probe = Probes(key)
         if useModel and key.startswith("S"):
-            probe.model = LocalModel(hybrid=hybrid)
+            probe.model = Model()
         probe.run(result)
         bundle["probes"][key] = dict(
             passed=result.wasSuccessful() and result.testsRun == 1 and not result.skipped,
@@ -340,7 +357,7 @@ def Report(bundle):
             + bundle["model"]
             + (
                 " with source selection and rule-based billing"
-                if bundle.get("engine") == "hybrid"
+                if bundle.get("engine") in ("hybrid", "openrouter")
                 else ""
             )
             + ". Shared urgent triage precedes inference. Control gates use frozen references."
@@ -412,7 +429,7 @@ def Report(bundle):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] not in ("llama", "hybrid"):
+    if len(sys.argv) > 1 and sys.argv[1] not in ("llama", "hybrid", "openrouter"):
         path = Path(sys.argv[1])
         bundle = Read(path / "raw.json")
         if Digest(bundle) != (path / "digest.txt").read_text().strip():

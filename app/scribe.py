@@ -3,7 +3,7 @@
 import re
 import time
 from datetime import date
-from . import llm
+from . import llm, openrouter
 from .records import Digest, Encode
 
 questions = {
@@ -331,7 +331,7 @@ def ClinicalFacts(proposal, sources):
     return facts
 
 
-def HybridDraft(visit, rows, mismatch, proposal, attempts):
+def HybridDraft(visit, rows, mismatch, proposal, attempts, *, hosted=False):
     sources = {r["id"]: r for r in rows}
     facts = ClinicalFacts(proposal, sources)
     projected = Extract(rows)
@@ -350,10 +350,10 @@ def HybridDraft(visit, rows, mismatch, proposal, attempts):
         billing=billing,
         alert=False,
         reviewReasons=issues,
-        engine="hybrid",
-        model=llm.modelName,
-        modelDigest=llm.modelDigest,
-        promptDigest=Digest(llm.clinicalPrompt),
+        engine="openrouter" if hosted else "hybrid",
+        model=openrouter.modelName if hosted else llm.modelName,
+        modelDigest=None if hosted else llm.modelDigest,
+        promptDigest=Digest(openrouter.prompt if hosted else llm.clinicalPrompt),
         inputRefs=list(sources),
         attempts=attempts,
     )
@@ -363,7 +363,14 @@ def ModelDraft(visit, rows, mismatch, model):
     minutes = visit.get("minutes") if visit.get("attested") else None
     proposal = model.Generate(llm.Payload(rows, minutes, Established(visit), mismatch))
     if model.hybrid:
-        return HybridDraft(visit, rows, mismatch, proposal, model.calls[-1]["attempts"])
+        return HybridDraft(
+            visit,
+            rows,
+            mismatch,
+            proposal,
+            model.calls[-1]["attempts"],
+            hosted=isinstance(model, openrouter.RouterModel),
+        )
     sources = {r["id"]: r for r in rows}
     facts = []
     for item in proposal.statements:
