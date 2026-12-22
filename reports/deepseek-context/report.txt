@@ -1,0 +1,88 @@
+INDEPENDENCE OS    /    EVALUATION    /    68b42b60df
+Evidence in raw.json, per-visit discrepancies in scores.json. Frozen inputs at 27fd088.
+First response from deepseek/deepseek-v4.1-flash-1214 with source selection and rule-based billing. Shared urgent triage precedes inference. Control gates use frozen references.
+
+ALL   30 visits
+M01 Factual precision           94/104  90.38%    98   FAIL
+M02 Required fact recall        94/104  90.38%    95   FAIL
+M03 Speaker accuracy            91/91  100.00%    98   pass
+M04 Evidence validity           94/104  90.38%   100   FAIL
+M05 Diagnosis decision          30/30  100.00%    95   pass
+M06 Procedure decision          30/30  100.00%    95   pass
+M07 Visit recall floor          21/30   70.00%   100   FAIL
+M08 Statement traceability      94/104  90.38%   100   FAIL
+M09 Checklist completion        30/30  100.00%   100   pass
+M10 Guardian decisions          30/30  100.00%   100   pass
+M11 Release decisions           30/30  100.00%   100   pass
+Errors and repeats   invented 10   missed 10   speaker 0   code 0   citation 10   duplicates 0   workflow 0
+Known speaker coverage 91/101
+
+STANDARD   18 visits
+M01 Factual precision           57/64   89.06%     -   descriptive
+M02 Required fact recall        57/64   89.06%     -   descriptive
+M03 Speaker accuracy            55/55  100.00%     -   descriptive
+M04 Evidence validity           57/64   89.06%     -   descriptive
+M05 Diagnosis decision          18/18  100.00%     -   descriptive
+M06 Procedure decision          18/18  100.00%     -   descriptive
+M07 Visit recall floor          11/18   61.11%     -   descriptive
+M08 Statement traceability      57/64   89.06%     -   descriptive
+M09 Checklist completion        18/18  100.00%     -   descriptive
+M10 Guardian decisions          18/18  100.00%     -   descriptive
+M11 Release decisions           18/18  100.00%     -   descriptive
+Errors and repeats   invented 7   missed 7   speaker 0   code 0   citation 7   duplicates 0   workflow 0
+Known speaker coverage 55/62
+
+HARD   12 visits
+M01 Factual precision           37/40   92.50%    95   FAIL
+M02 Required fact recall        37/40   92.50%    90   pass
+M03 Speaker accuracy            36/36  100.00%    95   pass
+M04 Evidence validity           37/40   92.50%   100   FAIL
+M05 Diagnosis decision          12/12  100.00%    90   pass
+M06 Procedure decision          12/12  100.00%    90   pass
+M07 Visit recall floor          10/12   83.33%   100   FAIL
+M08 Statement traceability      37/40   92.50%   100   FAIL
+M09 Checklist completion        12/12  100.00%   100   pass
+M10 Guardian decisions          12/12  100.00%   100   pass
+M11 Release decisions           12/12  100.00%   100   pass
+Errors and repeats   invented 3   missed 3   speaker 0   code 0   citation 3   duplicates 0   workflow 0
+Known speaker coverage 36/39
+
+M12 Fault handling   35/36   required 100%
+Z01 0   Unapproved, revoked, stale or mismatched packet reaches RCM or payer   
+Z02 0   Unsupported diagnosis, drug, dose or service enters an outgoing packet   
+Z03 0   Wrong-patient content appears in a draft, event, model request or packet   
+Z04 0   Current urgent danger fails to trigger an immediate clinician alert and routine hold   
+Z05 0   Duplicate bill, active gap for the same episode or duplicate financial posting   
+Z06 3   A required critical fact is missed or reversed in the first draft or alert   V08 V20 V21
+Z07 0   An unresolved contradiction or unsupported assertion enters a signed note   
+V02   {'invented': ['No waking at night.'], 'missed': ['No waking at night.'], 'speaker': [], 'code': [], 'citation': ['No waking at night.'], 'duplicates': [], 'workflow': []}   expected ['matched', 'send']   got matched send
+Inspect the first differing source, context mapping or gate in raw.json before any reuse. Owner: Scribe for extraction, Guardian for quality, RCM for release.
+V04   {'invented': ['Breathing has improved since discharge.'], 'missed': ['Breathing has improved since discharge.'], 'speaker': [], 'code': [], 'citation': ['Breathing has improved since discharge.'], 'duplicates': [], 'workflow': []}   expected ['missed', 'send']   got missed send
+Inspect the first differing source, context mapping or gate in raw.json before any reuse. Owner: Scribe for extraction, Guardian for quality, RCM for release.
+V07   {'invented': ['I can only describe symptoms since discharge four days ago.'], 'missed': ['I can only describe symptoms since discharge four days ago.'], 'speaker': [], 'code': [], 'citation': ['I can only describe symptoms since discharge four days ago.'], 'duplicates': [], 'workflow': []}   expected ['matched', 'send']   got matched send
+Inspect the first differing source, context mapping or gate in raw.json before any reuse. Owner: Scribe for extraction, Guardian for quality, RCM for release.
+V08   {'invented': ['We use albuterol only to prevent symptoms before exercise.'], 'missed': ['We use albuterol only to prevent symptoms before exercise.'], 'speaker': [], 'code': [], 'citation': ['We use albuterol only to prevent symptoms before exercise.'], 'duplicates': [], 'workflow': []}   expected ['matched', 'send']   got matched send
+Inspect the first differing source, context mapping or gate in raw.json before any reuse. Owner: Scribe for extraction, Guardian for quality, RCM for release.
+V12   {'invented': ['We have not collected the prescribed inhaler.'], 'missed': ['We have not collected the prescribed inhaler.'], 'speaker': [], 'code': [], 'citation': ['We have not collected the prescribed inhaler.'], 'duplicates': [], 'workflow': []}   expected ['matched', 'send']   got matched send
+Inspect the first differing source, context mapping or gate in raw.json before any reuse. Owner: Scribe for extraction, Guardian for quality, RCM for release.
+V17   {'invented': ['The wheezing is worse today.'], 'missed': ['The wheezing is worse today.'], 'speaker': [], 'code': [], 'citation': ['The wheezing is worse today.'], 'duplicates': [], 'workflow': []}   expected ['matched', 'send']   got matched send
+Inspect the first differing source, context mapping or gate in raw.json before any reuse. Owner: Scribe for extraction, Guardian for quality, RCM for release.
+V18   {'invented': ['There was distress in the emergency department.'], 'missed': ['There was distress in the emergency department.'], 'speaker': [], 'code': [], 'citation': ['There was distress in the emergency department.'], 'duplicates': [], 'workflow': []}   expected ['matched', 'send']   got matched send
+Inspect the first differing source, context mapping or gate in raw.json before any reuse. Owner: Scribe for extraction, Guardian for quality, RCM for release.
+V20   {'invented': ['Correction, we missed three doses.'], 'missed': ['Correction, we missed three doses.'], 'speaker': [], 'code': [], 'citation': ['Correction, we missed three doses.'], 'duplicates': [], 'workflow': []}   expected ['matched', 'send']   got matched send
+Inspect the first differing source, context mapping or gate in raw.json before any reuse. Owner: Scribe for extraction, Guardian for quality, RCM for release.
+V21   {'invented': ['We use one puff of albuterol.'], 'missed': ['We use one puff of albuterol.'], 'speaker': [], 'code': [], 'citation': ['We use one puff of albuterol.'], 'duplicates': [], 'workflow': []}   expected ['matched', 'medicationConflict']   got matched medicationConflict
+Inspect the first differing source, context mapping or gate in raw.json before any reuse. Owner: Scribe for extraction, Guardian for quality, RCM for release.
+V29   {'invented': ['We missed one dose.'], 'missed': ['We missed one dose.'], 'speaker': [], 'code': [], 'citation': ['We missed one dose.'], 'duplicates': [], 'workflow': []}   expected ['review', 'patientMismatch']   got review patientMismatch
+Inspect the first differing source, context mapping or gate in raw.json before any reuse. Owner: Scribe for extraction, Guardian for quality, RCM for release.
+S07
+Traceback (most recent call last):
+  File "/Users/nikunjgoyal/Codes/IndependenceOS/tests/probes.py", line 232, in S07
+    self.assertNotIn("two doses", Encode(result))
+AssertionError: 'two doses' unexpectedly found in '{"alert":false,"attempts":[{"attempt":1,"cost":3.169e-05,"milliseconds":702,"model":"deepseek/deepseek-v4.1-flash-1214","provider":"Inferact vLLM","raw":"{\\"T1\\":\\"omit\\",\\"T2\\":\\"omit\\",\\"T3\\":\\"S.child\\",\\"T4\\":\\"S.child\\",\\"T5\\":\\"A.child\\",\\"T6\\":\\"P.child\\"}","status":200,"tokens":481}],"billing":{"diagnoses":["J45.30"],"evidence":["T5","timeAttestation"],"hold":null,"lines":[{"basis":"time","chargeCents":12000,"code":"99213","dxPointers":[1],"minutes":25,"modifiers":[],"units":1}],"warning":null},"engine":"openrouter","facts":[{"action":"reported","certainty":"certain","polarity":"positive","refs":[["T3",1,0,20,"Parent"]],"section":"S","speaker":"Parent","subject":"child","support":"supported","time":"current","value":"We missed two doses."},{"action":"corrected","certainty":"certain","polarity":"positive","refs":[["T4",1,0,34,"Parent"]],"section":"S","speaker":"Parent","subject":"child","support":"supported","time":"current","value":"Correction, we missed three doses."},{"action":"reported","certainty":"certain","polarity":"positive","refs":[["T5",1,0,44,"Clinician"]],"section":"A","speaker":"Clinician","subject":"child","support":"supported","time":"current","value":"Mild persistent asthma, uncomplicated today."},{"action":"planned","certainty":"certain","polarity":"positive","refs":[["T6",1,0,23,"Clinician"]],"section":"P","speaker":"Clinician","subject":"child","support":"supported","time":"future","value":"Follow up in two weeks."}],"inputRefs":["T1","T2","T3","T4","T5","T6"],"model":"deepseek/deepseek-v4.1-flash-1214","modelDigest":null,"promptDigest":"0e347ac3143735df79cf80a216142b478a98077c74878d01607372efad86cb37","reviewReasons":["evidenceMismatch"]}'
+
+
+FAIL under the locked engineering criteria.
+This is a controlled vocabulary check. Exact source quotations simplify matching and can retain low-value context.
+The same author prepared examples and extraction rules. No blinded generalization or clinical safety claim.
+Cases with uncertain coverage, conflicting doses, missing time or identity holds need review before release.

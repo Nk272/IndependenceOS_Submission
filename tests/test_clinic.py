@@ -175,6 +175,41 @@ class BrowserContract(unittest.TestCase):
             self.assertEqual(result.status_code, 422)
         self.assertEqual(self.client.get(self.url).json()["state"]["version"], 1)
 
+    def TestHostedReplay(self):
+        from compare import Arm
+        from app.records import Digest
+
+        visits = Load()
+        for folder in ("deepseek-first", "deepseek-context"):
+            raw, scores = Arm(Path("reports") / folder)
+            self.assertEqual(raw["promptDigest"], Digest(raw["prompt"]))
+            self.assertEqual(len(scores["visits"]), 30)
+            for key, result in raw["visits"].items():
+                with self.subTest(run=folder, visit=key):
+                    note = result["live"]["trace"][1]["note"]
+                    if key == "V28":
+                        self.assertTrue(note["alert"])
+                        self.assertEqual(result["inference"], [])
+                        continue
+                    self.assertEqual(note["engine"], "openrouter")
+                    self.assertEqual(note["model"], raw["model"])
+                    self.assertEqual(note["promptDigest"], raw["promptDigest"])
+                    rows, mismatch = Sources(visits[key])
+                    (call,) = result["inference"]
+                    self.assertEqual(
+                        call["input"], {"sources": Payload(rows, None, False, False)["sources"]}
+                    )
+                    self.assertEqual(note["attempts"], call["attempts"])
+                    clinical = openrouter.Parse(call["attempts"][-1]["raw"], rows)
+                    draft = HybridDraft(
+                        visits[key], rows, mismatch, clinical, call["attempts"], hosted=True
+                    )
+                    for field in ("facts", "billing", "reviewReasons"):
+                        self.assertEqual(draft[field], note[field])
+                    if note["reviewReasons"]:
+                        self.assertFalse(result["live"]["packets"])
+                        self.assertIsNone(result["live"]["trace"][-1]["signature"])
+
     def TestThreeWayReplay(self):
         from three_way import Matched, Compare
 

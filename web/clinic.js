@@ -99,7 +99,7 @@ function Prepare(s) {
     ${s.checklist.map(q => `<label class="question"><input type="checkbox" data-check="${q.topic}" ${reviewed.has(selected + q.topic) ? "checked" : ""}>
     <span>${Escape(q.question)}</span></label>`).join("")}
     <div class="actions">${s.note ? Button("toNote", "Review note") : Button("draft", "Draft SOAP note") + Button("hybrid", "Draft hybrid", false) + Button("llama", "Draft with Llama 3.2", false) + Button("openrouter", "OpenRouter hybrid", false)}</div>
-    ${s.note ? "" : '<p class="sub">Only OpenRouter sends synthetic conversation and chart statements off this device. Both hybrids use local billing rules.</p>'}`;
+    ${s.note ? "" : '<p class="sub">OpenRouter uses ' + Escape(detail.routerModel) + '. Only OpenRouter sends synthetic conversation and chart statements off this device. Both hybrids use local billing rules.</p>'}`;
 }
 function Note(s, n) {
     const lock = n.billing.hold;
@@ -137,7 +137,7 @@ function Note(s, n) {
         !hosted ? Button("openrouter", "New OpenRouter revision", false) : "",
         !generated || hybrid ? Button("llama", "New Llama 3.2 revision", false) : ""
     ].join("") : ""}</div>
-    ${!s.signature && !s.claim && !n.alert && s.phase === "draft" ? '<p class="sub">OpenRouter sends synthetic source statements off this device. Other options stay local.</p>' : ""}
+    ${!s.signature && !s.claim && !n.alert && s.phase === "draft" ? '<p class="sub">OpenRouter uses ' + Escape(detail.routerModel) + ' and sends synthetic source statements off this device. Other options stay local.</p>' : ""}
     ${!blocked && !s.signature ? '<p class="sub">Signing confirms this visit for Guardian. Billing requires separate approval.</p>' : ""}
     <div id="edit" hidden><h3>New revision</h3><p>Changes require a new signature and revoke any existing approval.</p>
     <label>Attested qualifying minutes <input type="number" id="minutes" min="1" max="120" value="${detail.visit.minutes ?? ""}"></label>

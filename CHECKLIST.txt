@@ -50,7 +50,7 @@ OpenRouter hybrid and submission review
 Goal: measure a stronger extractor on the same synthetic visits, audit the brief
 and prepare Nikunj for a 30-minute technical review.
 [x] Add opt-in OpenRouter structured extraction to the existing hybrid workflow.
-[ ] Verify local tests and live inference, preserve the frozen evaluation and replay.
+[x] Verify local tests and live inference, preserve the frozen evaluation and replay.
 [ ] Audit each scoring item and automatic failure condition, check a clean demo.
 [ ] Prepare a timed walkthrough, failure examples, trade-offs and practice questions.
 Use one pinned route per run. Try GLM 5.3 free with strict JSON output, then another
@@ -66,7 +66,7 @@ Compare gates, errors, actual receipts and limits. No production safety claim.
 
 DeepSeek follow-up after the first hosted run
 [x] Preserve the initial hosted run from d6a8985. V07 and V26 missed contextual facts.
-[ ] Evaluate one revised prompt on all 30 visits and 36 probes. Keep both outcomes.
+[x] Evaluate one revised prompt on all 30 visits and 36 probes. Keep both outcomes.
 Change only the omission policy in the prompt. Include information about limited
 history, care context and patient relationships. Do not provide answers, examples
 from the test set or case IDs. No further tuning on this cohort. Keep the first

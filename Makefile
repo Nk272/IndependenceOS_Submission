@@ -33,7 +33,14 @@ web:
 	head -2 web/clinic.ts > web/clinic.js
 	cat .runtime/clinic.js >> web/clinic.js
 
-.PHONY: eval-openrouter eval-deepseek demo-deepseek
+.PHONY: replay-all eval-context eval-openrouter eval-deepseek demo-deepseek
+replay-all: setup
+	@for run in first verified paired-rules llama three-rules three-llama hybrid deepseek-first deepseek-context; do \
+		$(python) evaluate.py reports/$$run || exit 1; \
+	done
+
+eval-context: export INDEPENDENCE_CONTEXT_TRIAL=1
+eval-context: eval-deepseek
 eval-deepseek demo-deepseek: export INDEPENDENCE_DEEPSEEK=1
 eval-deepseek: eval-openrouter
 demo-deepseek: demo

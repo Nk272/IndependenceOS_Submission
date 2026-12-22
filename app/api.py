@@ -14,7 +14,7 @@ from .workflow import Clinic, Payment
 from .guardian import Day
 from .rcm import Route
 from .llm import LocalModel
-from .openrouter import RouterModel
+from .openrouter import RouterModel, modelName
 
 api = FastAPI(title="Independence OS • Synthetic clinic", docs_url=None, redoc_url=None)
 api.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
@@ -102,7 +102,9 @@ def Current(clinic, key):
 
 def Detail(clinic, visitId):
     v, state = clinic.Find(visitId)
-    return dict(visit=v, state=state, history=clinic.History(visitId), routeHold=Route(v))
+    return dict(
+        visit=v, state=state, history=clinic.History(visitId), routeHold=Route(v), routerModel=modelName
+    )
 
 
 @api.get("/api/visits/{key}")
