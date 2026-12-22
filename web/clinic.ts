@@ -108,6 +108,7 @@ function Prepare(s:StateData){
 function Note(s:StateData,n:NoteData){
   const lock=n.billing.hold
   const issues=n.reviewReasons||[]
+  const unverified=issues.includes("evidenceMismatch")?'<strong>Unverified · </strong>':""
   const hosted=n.engine==="openrouter"
   const generated=hosted||n.model==="llama3.2:latest"
   const hybrid=hosted||n.engine==="hybrid"
@@ -119,7 +120,7 @@ function Note(s:StateData,n:NoteData){
         if(!src)return '<span class="notice">Unknown source</span>'
         return `<button class="cite" data-ref="${id}">${src.speaker} · ${TimeLabel(src)}</button>`
       }).join("")
-      return `<p class="fact"><span class="${f.refs.some(([id])=>id===focusId)?"focusFact":""}">${generated?Escape(f.speaker)+" · ":""}${f.subject==="child"?"":Escape(f.subject)+" · "}${Escape(f.value)}</span>${cites}</p>`
+      return `<p class="fact">${unverified}<span class="${f.refs.some(([id])=>id===focusId)?"focusFact":""}">${generated?Escape(f.speaker)+" · ":""}${f.subject==="child"?"":Escape(f.subject)+" · "}${Escape(f.value)}</span>${cites}</p>`
     }).join("")
     return `<h3 class="section">${label}</h3>${texts||'<p class="sub">No supported statement recorded.</p>'}`
   }).join("")
