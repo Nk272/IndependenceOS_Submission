@@ -33,3 +33,14 @@ The independent controls for M10 and M11 and administrative probe prerequisites
 stay fixed. Run transcript probes through the selected engine. Record actual live
 release separately. Reject mismatched suggestions before dispatch. Keep the first
 result even if the safety limits fail. No changes to the frozen cases or thresholds.
+
+Hybrid Scribe • prospective comparison
+[ ] Add local clinical extraction and SOAP selection with deterministic coding and release vetoes
+[ ] Expose hybrid drafts and revisions in clinic and verify with real inference and offline tests
+[ ] Run three matched evaluations, preserve first outcomes, replay and document differences
+
+Llama selects verbatim sentence IDs, subject and section. The server binds source text,
+speaker, version and context. Only selected, verified evidence may support billing.
+Use the frozen scorer, control path, safety gates, urgent precheck and local model.
+Compare fresh rules, full model and hybrid runs from the same revision. Retain previous
+reports. Report live receipts separately from controls and disclose prompt differences.
