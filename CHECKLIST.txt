@@ -12,3 +12,24 @@ Done when a fresh checkout runs make demo and make eval, with first outputs reta
 [x] Verify demo, document run commands, limitations, tradeoffs and review walkthrough.
 Open decisions: use an offline deterministic extractor as the initial measured model.
 External systems are local simulations. No payer access or production claims.
+
+Local language model comparison
+Goal: use a real local LLM to draft evidence-linked SOAP sections and suggest billing
+codes for the same synthetic visits. Keep the local deterministic path selectable.
+[x] Confirm clean main and installed Ollama 0.11.4 with Llama 3.2 3B Q4_K_M.
+[ ] Integrate structured inference and guard signatures, claims and prior revisions.
+[ ] Freeze the adapter, model, prompt and run configuration before measuring.
+[ ] Rerun the two arms, retain outputs and compare all locked limits and holds.
+[ ] Connect local workspace controls, verify the API and document reproduction.
+
+Prospective comparison decisions
+Use llama3.2:latest, digest a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72.
+Keep the same extractive task. The model writes quotes and selects SOAP section,
+speaker, subject, evidence IDs, ICD, CPT, basis and hold. Both arms use the same
+context normalizer for time, action, certainty and polarity, and the same fixed
+office line defaults. Score before any safety gate. Never replace a prediction
+with reference facts or another engine. Keep the urgent precheck ahead of both.
+The independent controls for M10 and M11 and administrative probe prerequisites
+stay fixed. Run transcript probes through the selected engine. Record actual live
+release separately. Reject mismatched suggestions before dispatch. Keep the first
+result even if the safety limits fail. No changes to the frozen cases or thresholds.
