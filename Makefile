@@ -58,6 +58,11 @@ test-llm: setup
 challenge-llm: setup
 	$(python) challenge.py llama
 
+.PHONY: compare-three
+compare-three: setup
+	mkdir -p runs
+	$(python) three_way.py > runs/three-way.html
+
 .PHONY: compare
 compare: setup
 	mkdir -p runs
