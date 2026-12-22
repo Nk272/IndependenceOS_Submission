@@ -84,6 +84,19 @@ class BrowserContract(unittest.TestCase):
         with self.assertRaises(ValidationError):
             ClinicalNote(statements=[dict(assessment, quote="unlinked")])
 
+    def TestWithdrawalVeto(self):
+        v = Load()["V01"]
+        rows, mismatch = Sources(v)
+        rows.append(dict(rows[0], id="last", text="I withdraw today's asthma diagnosis."))
+        diagnosis = dict(source="T7", section="A", subject="child")
+        for extra in ([], [dict(source="last", section="O", subject="child")]):
+            clinical = ClinicalNote(statements=[diagnosis, *extra])
+            draft = HybridDraft(v, rows, mismatch, clinical, [])
+            self.assertIn("billingMismatch", draft["reviewReasons"])
+            self.assertEqual(draft["billing"]["hold"], "assessmentMissing")
+            for field in ("diagnoses", "lines", "evidence"):
+                self.assertFalse(draft["billing"][field])
+
     def TestHybridCodingInputs(self):
         v = Load()["V01"]
         rows, mismatch = Sources(v)

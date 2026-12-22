@@ -340,8 +340,11 @@ def HybridDraft(visit, rows, mismatch, proposal, attempts):
     issues = []
     if not facts or sorted(map(Encode, facts)) != sorted(map(Encode, projected)):
         issues.append("evidenceMismatch")
-    if billing != Propose(visit, projected, False, mismatch):
+    policy = Propose(visit, projected, False, mismatch)
+    if billing != policy:
         issues.append("billingMismatch")
+        if policy["hold"]:
+            billing.update(diagnoses=[], lines=[], evidence=[], warning=None, hold=policy["hold"])
     return dict(
         facts=facts,
         billing=billing,
