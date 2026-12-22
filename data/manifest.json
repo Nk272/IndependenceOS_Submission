@@ -1,0 +1,16 @@
+{
+  "generator": "Synthea 4.0.0",
+  "java": "Temurin 21.0.13.1",
+  "seed": 42,
+  "args": "-s 42 -cs 42 -r 20261231 -E 20261231 -p 36000 -a 7-11 -m asthma --generate.thread_pool_size=4 --exporter.csv.export=true --exporter.csv.included_files=patients.csv,encounters.csv --exporter.years_of_history=2 --exporter.fhir.export=false --exporter.hospital.fhir.export=false --exporter.practitioner.fhir.export=false --generate.log_patients.detail=none California",
+  "jar": "ed43c20ad40ba5c3bc724503a5af032715fe3c491620b766148e7c2361e6ecc1",
+  "zone": "UTC",
+  "export": {
+    "encounters.csv": "cf2472a0980123ae155bf03fab0b4457afd203336e21366316975adce522d4be",
+    "patients.csv": "4bd3eab3a353bf67e21cff0c6f3f87b518d6d5dd8bd25feb2adbd281194cee2b"
+  },
+  "projection": "6bfe5f96d8fb18f53d2cbb8f9bd6ee303f45cdc935aa22db791e802b51074a56",
+  "selection": "ED snapshot only, first qualifying visit per child, ranked by proximity to example age/date. Home disposition and all subsequent events are scenario assumptions.",
+  "eligible": 67,
+  "pilot": "6000 insufficient, expanded to 36000"
+}

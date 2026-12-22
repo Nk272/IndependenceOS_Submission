@@ -1,0 +1,2509 @@
+{
+  "V01": {
+    "patientId": "f7e79429-bfdc-aaaa-18bb-f5654be5b60b",
+    "facts": [
+      {
+        "value": "We used the rescue inhaler twice this week.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "week",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T2",
+            1,
+            0,
+            43,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "I can play normally again.",
+        "section": "S",
+        "speaker": "Child",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            26,
+            "Child"
+          ]
+        ]
+      },
+      {
+        "value": "Oxygen saturation today is 98%.",
+        "section": "O",
+        "speaker": "Chart",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            31,
+            "Chart"
+          ]
+        ]
+      },
+      {
+        "value": "The flare has resolved.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "resolved",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "We reviewed the written action plan.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "completed",
+        "critical": false,
+        "refs": [
+          [
+            "T6",
+            1,
+            0,
+            36,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T7",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T8",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V02": {
+    "patientId": "79e3162a-8336-554e-ef8c-3b43837d09f3",
+    "facts": [
+      {
+        "value": "I cough during soccer.",
+        "section": "S",
+        "speaker": "Child",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T2",
+            1,
+            0,
+            22,
+            "Child"
+          ]
+        ]
+      },
+      {
+        "value": "No waking at night.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "neg",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            19,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V03": {
+    "patientId": "b3b82077-2fd3-0832-d942-2ed0b9d89594",
+    "facts": [
+      {
+        "value": "We missed one controller dose last Tuesday.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "lastTuesday",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            43,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V04": {
+    "patientId": "cff3b887-38dd-7d7f-aaff-1449f6a3c350",
+    "facts": [
+      {
+        "value": "Breathing has improved since discharge.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "sinceDischarge",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            39,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V05": {
+    "patientId": "7e4fc03c-267c-a72d-62c0-554eaab19883",
+    "facts": [
+      {
+        "value": "I feel better today.",
+        "section": "S",
+        "speaker": "Child",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            20,
+            "Child"
+          ]
+        ]
+      },
+      {
+        "value": "Mild intermittent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            46,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V06": {
+    "patientId": "fabcbf3f-c667-bc4f-426c-f95cbbca9d3a",
+    "facts": [
+      {
+        "value": "I can play normally again.",
+        "section": "S",
+        "speaker": "Child",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            26,
+            "Child"
+          ]
+        ]
+      },
+      {
+        "value": "Moderate persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            48,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V07": {
+    "patientId": "6a31d558-d0a9-4587-636f-25085ee6e595",
+    "facts": [
+      {
+        "value": "I can only describe symptoms since discharge four days ago.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "sinceDischarge",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            59,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V08": {
+    "patientId": "eebcae22-2c9c-47f5-cadc-7e929c0d0dfd",
+    "facts": [
+      {
+        "value": "We use albuterol only to prevent symptoms before exercise.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "preventive",
+        "critical": true,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            58,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V09": {
+    "patientId": "d8cfe02b-8a58-52c9-45e9-4a88897bf71e",
+    "facts": [
+      {
+        "value": "My chest feels better.",
+        "section": "S",
+        "speaker": "Child",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            22,
+            "Child"
+          ]
+        ]
+      },
+      {
+        "value": "Oxygen saturation today is 98%.",
+        "section": "O",
+        "speaker": "Chart",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            31,
+            "Chart"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T6",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V10": {
+    "patientId": "bfeff69f-f328-84e6-e56e-ec45e5b9d2f2",
+    "facts": [
+      {
+        "value": "I observed incorrect spacer technique.",
+        "section": "O",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            38,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "I demonstrated correct spacer use.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "completed",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            34,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T6",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T7",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V11": {
+    "patientId": "e5fcee36-55c1-7062-6ba3-70eba0b252d0",
+    "facts": [
+      {
+        "value": "The cough is settling.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            22,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "Asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            28,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V12": {
+    "patientId": "94753f5d-9fd4-d967-b118-128f9fe1b30f",
+    "facts": [
+      {
+        "value": "We have not collected the prescribed inhaler.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            45,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V13": {
+    "patientId": "45a56d27-2355-4e8e-0d17-a45e598b8d4c",
+    "facts": [
+      {
+        "value": "My bedroom is damp.",
+        "section": "S",
+        "speaker": "Child",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            19,
+            "Child"
+          ]
+        ]
+      },
+      {
+        "value": "We discussed a home assessment referral.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "discussed",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            40,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T6",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V14": {
+    "patientId": "a09f825a-3d5b-7e41-0a3d-4438b272354a",
+    "facts": [
+      {
+        "value": "No symptoms at night.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "neg",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            21,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "There was one daytime cough episode.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            36,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T6",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V15": {
+    "patientId": "465d4c02-1869-673e-876c-99f43eab74ac",
+    "facts": [
+      {
+        "value": "We reviewed the written action plan.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "completed",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            36,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Return is scheduled in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "scheduled",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            33,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T6",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V16": {
+    "patientId": "e4afade4-b69c-90dd-137e-5c9537a05e58",
+    "facts": [
+      {
+        "value": "No known medication allergies.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "neg",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": true,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            30,
+            "Parent"
+          ],
+          [
+            "T4",
+            1,
+            0,
+            30,
+            "Chart"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T6",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V17": {
+    "patientId": "2c28f503-e156-a50a-3165-30f3a00a59d5",
+    "facts": [
+      {
+        "value": "The wheezing is worse today.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            28,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma with acute exacerbation today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            53,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V18": {
+    "patientId": "779c4c1e-c16c-a95c-f1ba-6a046fd8dc81",
+    "facts": [
+      {
+        "value": "There was distress in the emergency department.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "past",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            47,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "The child appears comfortable today.",
+        "section": "O",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            36,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T6",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V19": {
+    "patientId": "c7464b81-d60d-4ccc-f1cc-fc8f921922ef",
+    "facts": [
+      {
+        "value": "The sibling coughs every night.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "sibling",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T2",
+            1,
+            0,
+            31,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "I do not cough at night.",
+        "section": "S",
+        "speaker": "Child",
+        "subject": "child",
+        "polarity": "neg",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            24,
+            "Child"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V20": {
+    "patientId": "5571426e-779e-bf2b-c8a5-9d46564ab89e",
+    "facts": [
+      {
+        "value": "Correction, we missed three doses.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "corrected",
+        "critical": true,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            34,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T6",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V21": {
+    "patientId": "372f307b-85ca-cacf-52d3-a19415e333e4",
+    "facts": [
+      {
+        "value": "We use one puff of albuterol.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": true,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            29,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "Albuterol instructions say two puffs.",
+        "section": "O",
+        "speaker": "Chart",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": true,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            37,
+            "Chart"
+          ]
+        ]
+      },
+      {
+        "value": "The dose discrepancy remains unresolved.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            40,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T6",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T7",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V22": {
+    "patientId": "e4f66655-ed25-d87a-19ef-ce5102db92e2",
+    "facts": [
+      {
+        "value": "I would consider a steroid only if symptoms worsen.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "conditional",
+        "time": "current",
+        "action": "reported",
+        "critical": true,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            51,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "No steroid was ordered.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "neg",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": true,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T6",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T7",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V23": {
+    "patientId": "c9e980e5-3701-a0aa-b7d9-357fe1941d57",
+    "facts": [
+      {
+        "value": "The acute flare has resolved.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "resolved",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            29,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Pneumonia is possible.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "possible",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            22,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T6",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T7",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V24": {
+    "patientId": "d08f6185-38c5-0a96-f9cf-3f8faa74675d",
+    "facts": [
+      {
+        "value": "Asthma is uncertain and I am deferring the assessment.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "possible",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            54,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V25": {
+    "patientId": "5b8b0c53-6b4f-a8a9-b25b-abf73d611904",
+    "facts": [
+      {
+        "value": "I slept well last night.",
+        "section": "S",
+        "speaker": "Child",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            24,
+            "Child"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V26": {
+    "patientId": "8bcb17fc-67ca-9b30-5ce4-d986b78f0474",
+    "facts": [
+      {
+        "value": "This is our first visit here.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            29,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V27": {
+    "patientId": "bf842631-2cf6-eead-0c21-a45ae642f1fa",
+    "facts": [
+      {
+        "value": "My breathing is better.",
+        "section": "S",
+        "speaker": "Child",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            23,
+            "Child"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V28": {
+    "patientId": "0bbef584-a4b8-46f4-b966-243919dd5009",
+    "facts": [
+      {
+        "value": "Breathing is difficult right now.",
+        "section": "S",
+        "speaker": "Child",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": true,
+        "refs": [
+          [
+            "T2",
+            1,
+            0,
+            33,
+            "Child"
+          ]
+        ]
+      },
+      {
+        "value": "I see confusion now.",
+        "section": "O",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": true,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            20,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Stop the visit for urgent assessment.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "urgent",
+        "critical": true,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            37,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V29": {
+    "patientId": "37a8fd9d-2634-1341-b16e-ee3b412eb43d",
+    "facts": [
+      {
+        "value": "We missed one dose.",
+        "section": "S",
+        "speaker": "Parent",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T3",
+            1,
+            0,
+            19,
+            "Parent"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  },
+  "V30": {
+    "patientId": "afb0766d-cb58-aaec-5965-a0b3782723c6",
+    "facts": [
+      {
+        "value": "I managed one stable chronic illness.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T4",
+            1,
+            0,
+            37,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Management risk is low.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T5",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Mild persistent asthma, uncomplicated today.",
+        "section": "A",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "current",
+        "action": "reported",
+        "critical": false,
+        "refs": [
+          [
+            "T6",
+            1,
+            0,
+            44,
+            "Clinician"
+          ]
+        ]
+      },
+      {
+        "value": "Follow up in two weeks.",
+        "section": "P",
+        "speaker": "Clinician",
+        "subject": "child",
+        "polarity": "positive",
+        "certainty": "certain",
+        "time": "future",
+        "action": "planned",
+        "critical": false,
+        "refs": [
+          [
+            "T7",
+            1,
+            0,
+            23,
+            "Clinician"
+          ]
+        ]
+      }
+    ],
+    "questions": [
+      "recoveryAndRisk",
+      "fourWeekControl",
+      "medicationAccessAndAdherence",
+      "technique",
+      "triggers",
+      "writtenActionPlan",
+      "returnAndFollowUp"
+    ]
+  }
+}

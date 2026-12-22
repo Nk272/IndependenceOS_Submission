@@ -3,7 +3,7 @@ Goal: give a clinician an auditable route from a qualifying ED visit to reconcil
 Scope: FastAPI, SQLite, TypeScript, one local user, no live claims or real records.
 Done when a fresh checkout runs make demo and make eval, with first outputs retained.
 [x] Verify clean main, research, design, brief and eec7e1b preregistration.
-[ ] Generate a pinned Synthea cohort. Freeze distinct charts, conversations and labels.
+[x] Generate a pinned Synthea cohort. Freeze distinct charts, conversations and labels.
 [ ] Implement Guardian episode, follow-up and eligibility decisions.
 [ ] Implement Scribe checklist, evidence, clinical holds and billing suggestions.
 [ ] Persist signatures, approvals, claim events, retries and feedback to Guardian.
