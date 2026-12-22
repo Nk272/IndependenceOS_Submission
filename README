@@ -22,7 +22,6 @@ bundles offline, run make replay-all. PASS and FAIL are the original verdicts.
 The command succeeds only if scores, reports and digests match the archives.
 The PDF was typeset with ReportLab 4.4.10 using docs/source/Report.py from the
 repository root. That optional publishing tool is separate from demo dependencies.
-Use docs/ReviewGuide.txt for a 30-minute walkthrough with practice questions.
 
 Run from a full Git checkout
 ----------------------------
@@ -141,7 +140,7 @@ There is no automatic paid fallback. Each command uses one model. To limit spend
 for future runs, use a separate capped key. Free GLM returned intermittent 429
 responses during calibration. Both archived hosted runs used DeepSeek V4.1 Flash
 1214. The primary prompt recovered 102/104 facts. The exploratory prompt regressed
-to 94/104. Both failed M07. Do not present a successful replay as a passing model.
+to 94/104. Both failed M07. Replay verifies the saved results, including failures.
 
 Clinical output is constrained to one section and subject or omission per source.
 Missing, repeated or unknown IDs fail validation. Speaker and verbatim spans are
@@ -245,20 +244,11 @@ for the frozen version. The selected source ED records end at discharge to preve
 Synthea's later visits from pre-completing the task. Home discharge is assumed.
 All numbers after the ED snapshot are fictional scenario inputs or measured output.
 
-Review call
------------
-0–5 min    Trace the actual chart, public measure assumptions and open questions.
-5–15 min   Demonstrate V01 plus a denial or a day-31 visit. Show a source link,
-           a rejected revision and the empty outbox before approval.
-15–22 min  Inspect reports/Review.txt and the raw traces. Discuss the four wording
-           failures, the corrected checks and why the score cannot predict field safety.
-22–27 min  Change one assumption. If a child had timely outside care, match by
-           service date, preserve the late decision and avoid a duplicate local bill.
-           If payer enrollment is unknown, keep eligibility provisional.
-27–30 min  Discuss the next controls, independent annotation and live integrations.
-
-Tools used: OpenRouter, DeepSeek V4.1 Flash, GLM 5.3 for calibration, Codex for implementation, annotation and inspection, an image
-generation tool for the visual concept, Python, FastAPI, SQLite, TypeScript,
-Synthea, OpenJDK, uv, Ruff, Git, local browser and Chromium checks. Llama sees
-only the selected synthetic evidence when explicitly chosen. No real-world
-clinical reviewer has approved this work.
+Tools and disclosures
+---------------------
+The hosted runs used OpenRouter and DeepSeek V4.1 Flash. GLM 5.3 was used for
+calibration. Codex assisted with implementation, annotation and inspection. An image
+generation tool produced the visual concept. The project uses Python, FastAPI,
+SQLite, TypeScript, Synthea, OpenJDK, uv, Ruff and Git. The interface was checked
+in a local browser and Chromium. Llama receives selected synthetic evidence only
+when explicitly chosen. No independent clinical reviewer has approved this work.
