@@ -135,7 +135,9 @@ class Clinic:
         if actor != "clinician":
             raise ValueError("unauthorized")
         with self.db:
-            self.db.execute("begin immediate")
+            inferOutsideWrite = action in ("draft", "amend") and model is not None
+            if not inferOutsideWrite:
+                self.db.execute("begin immediate")
             v, s = self.Find(key)
             if version != s["version"]:
                 raise ValueError("staleRevision")
@@ -181,9 +183,14 @@ class Clinic:
                     if s["claim"] and s["claim"]["status"] != "ready":
                         s["claim"]["review"] = "linkedCorrection"
                     else:
-                        self.db.execute("delete from outbox where visitId=? and status='ready'", (key,))
                         s["claim"] = None
                 proposed = scribe.Draft(v, reference, model=model)
+                if inferOutsideWrite:
+                    self.db.execute("begin immediate")
+                    if self.Find(key)[1]["version"] != version:
+                        raise ValueError("staleRevision")
+                if action == "amend":
+                    self.db.execute("delete from outbox where visitId=? and status='ready'", (key,))
                 s.update(
                     note=proposed,
                     phase="alert" if proposed["alert"] else "draft",

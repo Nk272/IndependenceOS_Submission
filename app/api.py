@@ -13,6 +13,7 @@ from .records import Load
 from .workflow import Clinic, Payment
 from .guardian import Day
 from .rcm import Route
+from .llm import LocalModel
 
 api = FastAPI(title="Independence OS • Synthetic clinic", docs_url=None, redoc_url=None)
 api.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
@@ -49,6 +50,7 @@ class Decision(BaseModel):
     ]
     minutes: int | None = None
     planReviewed: bool = False
+    engine: Literal["rules", "llama"] = "rules"
 
 
 @api.get("/")
@@ -141,6 +143,7 @@ def Update(key: str, decision: Decision, request: Request):
                     "clinician",
                     minutes=decision.minutes,
                     planReviewed=decision.planReviewed,
+                    model=LocalModel() if decision.engine == "llama" else None,
                 )
         except ValueError as error:
             raise HTTPException(409, str(error)) from error

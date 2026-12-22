@@ -4,7 +4,7 @@ type Person = {id:string,name:string,age:number,day:number,phase:string,claim:bo
 type Source = {id:string,speaker:string,startMs:number,text:string,recordedOn?:string}
 type Fact = {value:string,speaker:string,subject:string,section:string,refs:[string,number,number,number,string][]}
 type Gap = {quality:string,task:string,eligibility:string,target:string[],due:string,index:string,provisional:boolean,financial?:string}
-type NoteData = {facts:Fact[],alert:boolean,billing:{diagnoses:string[],lines:{code:string,basis:string}[],hold:string,warning?:string}}
+type NoteData = {model:string,reviewReasons?:string[],facts:Fact[],alert:boolean,billing:{diagnoses:string[],lines:{code:string,basis:string}[],hold:string,warning?:string}}
 type StateData = {version:number,phase:string,revision:number,gap:Gap,note:NoteData|null,
   checklist:{question:string,topic:string}[],signature:object|null,approval:object|null,
   claim:{status:string,ref:string,review:string,posted?:{paid:number,adjustment:number},family:number}|null}
@@ -17,6 +17,12 @@ const DateLabel = (s:string) => new Date(s+"T12:00:00").toLocaleDateString("en-U
 const TimeLabel = (r:Source) => r.recordedOn?"Edit":r.speaker=="Chart"?"EHR":new Date(r.startMs).toISOString().slice(14,19)
 const Names = ["Prepare","Review note","Billing","Outcome"]
 const Reasons:Record<string,string> = {
+  localModelUnavailable:"Ollama is unavailable. Start the local server and try again. The visit was not changed.",
+  modelDigestMismatch:"The pinned Llama 3.2 model is unavailable. Check your local installation.",
+  invalidModelResponse:"The model response was incomplete or invalid. The previous revision is unchanged.",
+  modelReviewRequired:"Verification failed. A new verified revision is required before signing.",
+  evidenceMismatch:"The Llama draft differs from the verified statements or citations. Treat the entire draft as unverified.",
+  billingMismatch:"The model’s codes, basis or hold disagree with the billing checks. Release is blocked.",
   medicationConflict:"The caregiver and chart disagree on dose. Reconcile before billing.",
   assessmentMissing:"The current diagnosis is uncertain. Request the clinician’s assessment.",
   emBasisMissing:"Qualifying time or a supported decision-making level is missing.",
@@ -93,29 +99,37 @@ function Prepare(s:StateData){
     <p class="sub">Review these open questions with the family. Ticking a question records review only.</p>
     ${s.checklist.map(q=>`<label class="question"><input type="checkbox" data-check="${q.topic}" ${reviewed.has(selected+q.topic)?"checked":""}>
     <span>${Escape(q.question)}</span></label>`).join("")}
-    <div class="actions">${s.note?Button("toNote","Review note"):Button("draft","Draft SOAP note")}</div>`
+    <div class="actions">${s.note?Button("toNote","Review note"):Button("draft","Draft SOAP note")+Button("llama","Draft with Llama 3.2",false)}</div>
+    ${s.note?"":'<p class="sub">The default uses rules. Llama runs locally and requires verification before signing.</p>'}`
 }
 function Note(s:StateData,n:NoteData){
   const lock=n.billing.hold
-  const blocked=["patientMismatch","assessmentMissing","urgentReview"].includes(lock)
+  const issues=n.reviewReasons||[]
+  const generated=n.model==="llama3.2:latest"
+  const blocked=issues.length>0||["patientMismatch","assessmentMissing","urgentReview"].includes(lock)
   const factRows=Object.entries({S:"Subjective",O:"Objective",A:"Assessment",P:"Plan"}).map(([k,label])=>{
     const texts=n.facts.filter(f=>f.section===k).map(f=>{
       const cites=f.refs.map(([id])=>{
-        const src=detail.visit.sources.find(r=>r.id===id)!
+        const src=detail.visit.sources.find(r=>r.id===id)
+        if(!src)return '<span class="notice">Unknown source</span>'
         return `<button class="cite" data-ref="${id}">${src.speaker} · ${TimeLabel(src)}</button>`
       }).join("")
-      return `<p class="fact"><span class="${f.refs.some(([id])=>id===focusId)?"focusFact":""}">${f.subject==="child"?"":Escape(f.subject)+" · "}${Escape(f.value)}</span>${cites}</p>`
+      return `<p class="fact"><span class="${f.refs.some(([id])=>id===focusId)?"focusFact":""}">${generated?Escape(f.speaker)+" · ":""}${f.subject==="child"?"":Escape(f.subject)+" · "}${Escape(f.value)}</span>${cites}</p>`
     }).join("")
     return `<h3 class="section">${label}</h3>${texts||'<p class="sub">No supported statement recorded.</p>'}`
   }).join("")
   return `<div class="title"><h2>${n.alert?"Urgent assessment":"SOAP note"}</h2>
     <span class="tag">${s.signature?"Signed":s.phase==="rejected"?"Rejected":"Draft"} · v${s.revision}</span>
     ${!blocked?'<button data-action="edit" class="text inline"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 16 12-12 4 4L8 20H4zM13 7l4 4"/></svg> Edit</button>':""}</div>
+    ${generated?'<p class="sub">Local Llama 3.2 · '+(issues.length?"Verification failed":"Checks passed")+'</p>':""}
+    ${issues.map(Notice).join("")}
+    ${generated?Row("Model suggestions", (n.billing.diagnoses.join(", ")||"Review")+" · "+(n.billing.lines[0]?.code||"Review")+" · "+(n.billing.lines[0]?.basis||"review")):""}
     ${lock?Notice(lock):""}${factRows}
     <div class="actions">${s.phase==="alert"?Button("disposition","Record urgent referral"):
     s.phase==="urgentReferral"?"Urgent referral recorded. Routine billing suspended.":
     s.signature?Button("toBilling","Review billing"):s.phase==="rejected"?Button("edit","Revise note"):
-    blocked?"":Button("sign","Sign note")+Button("reject","Reject draft",false)}</div>
+    blocked?generated?Button("reject","Reject draft",false):"":Button("sign","Sign note")+Button("reject","Reject draft",false)}
+    ${!s.signature&&!s.claim&&!n.alert&&s.phase==="draft"?(generated?Button("rulesRevision","New rules-based revision",false):Button("llama","New Llama 3.2 revision",false)):""}</div>
     ${!blocked&&!s.signature?'<p class="sub">Signing confirms this visit for Guardian. Billing requires separate approval.</p>':""}
     <div id="edit" hidden><h3>New revision</h3><p>Changes require a new signature and revoke any existing approval.</p>
     <label>Attested qualifying minutes <input type="number" id="minutes" min="1" max="120" value="${detail.visit.minutes??""}"></label>
@@ -186,10 +200,20 @@ async function Action(action:string){
     return
   }
   const body:Record<string,unknown>={action,version:detail.state.version}
+  if(action==="llama"||action==="rulesRevision"){
+    body.engine=action==="llama"?"llama":"rules"
+    body.action=detail.state.note?"amend":"draft"
+  }
   if(action==="amend"){
+    if(detail.state.note?.model==="llama3.2:latest")body.engine="llama"
     const value=(El("minutes") as HTMLInputElement).value
     body.minutes=value?Number(value):null
     body.planReviewed=!!(document.getElementById("plan") as HTMLInputElement|null)?.checked
+  }
+  if(body.engine==="llama"){
+    El("visit").setAttribute("aria-busy","true")
+    El("visit").insertAdjacentHTML("afterbegin",'<p role="status" class="notice">Generating locally with Llama 3.2…</p>')
+    El("visit").scrollTo(0,0)
   }
   detail=await RequestData("/"+selected,body)
   focusId=detail.state.note?.facts[0]?.refs[0][0]||""
@@ -227,7 +251,7 @@ document.addEventListener("click",async event=>{
       if(d.source)document.querySelector(".focusFact")?.scrollIntoView({block:"nearest"})
     }
   }catch(e){ErrorMessage(e);await Open(selected).catch(ErrorMessage)}
-  finally{busy=false}
+  finally{El("visit").removeAttribute("aria-busy");busy=false}
 })
 async function Start(){
   people=await RequestData("")
