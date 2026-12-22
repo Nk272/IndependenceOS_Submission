@@ -4,7 +4,7 @@ Scope: FastAPI, SQLite, TypeScript, one local user, no live claims or real recor
 Done when a fresh checkout runs make demo and make eval, with first outputs retained.
 [x] Verify clean main, research, design, brief and eec7e1b preregistration.
 [x] Generate a pinned Synthea cohort. Freeze distinct charts, conversations and labels.
-[ ] Implement Guardian episode, follow-up and eligibility decisions.
+[x] Implement Guardian episode, follow-up and eligibility decisions.
 [ ] Implement Scribe checklist, evidence, clinical holds and billing suggestions.
 [ ] Persist signatures, approvals, claim events, retries and feedback to Guardian.
 [ ] Connect the clinician workspace and exercise the local API.
