@@ -25,7 +25,7 @@ def Checklist(brief):
 
 
 def Sources(visit):
-    valid, quarantine = [], False
+    valid, quarantine = [], visit.get("quarantine",False)
     ids = set()
     for row in visit["sources"]:
         if (row["patientId"] != visit["chart"]["patientId"] or row["encounterId"] != visit["encounterId"]):

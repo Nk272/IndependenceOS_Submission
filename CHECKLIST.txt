@@ -6,7 +6,7 @@ Done when a fresh checkout runs make demo and make eval, with first outputs reta
 [x] Generate a pinned Synthea cohort. Freeze distinct charts, conversations and labels.
 [x] Implement Guardian episode, follow-up and eligibility decisions.
 [x] Implement Scribe checklist, evidence, clinical holds and billing suggestions.
-[ ] Persist signatures, approvals, claim events, retries and feedback to Guardian.
+[x] Persist signatures, approvals, claim events, retries and feedback to Guardian.
 [ ] Connect the clinician workspace and exercise the local API.
 [ ] Measure 30 visits and 36 workflow families. Keep first results and replay.
 [ ] Verify demo, document run commands, limitations, tradeoffs and review walkthrough.
