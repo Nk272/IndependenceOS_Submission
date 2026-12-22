@@ -32,3 +32,10 @@ web:
 	tsc --strict --target ES2022 --lib ES2022,DOM --outDir .runtime web/clinic.ts
 	head -2 web/clinic.ts > web/clinic.js
 	cat .runtime/clinic.js >> web/clinic.js
+
+.PHONY: eval-llm replay-llm
+eval-llm: setup
+	$(python) -u evaluate.py llama
+
+replay-llm: setup
+	$(python) evaluate.py reports/llama

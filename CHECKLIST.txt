@@ -18,7 +18,7 @@ Goal: use a real local LLM to draft evidence-linked SOAP sections and suggest bi
 codes for the same synthetic visits. Keep the local deterministic path selectable.
 [x] Confirm clean main and installed Ollama 0.11.4 with Llama 3.2 3B Q4_K_M.
 [x] Integrate structured inference and guard signatures, claims and prior revisions.
-[ ] Freeze the adapter, model, prompt and run configuration before measuring.
+[x] Freeze the adapter, model, prompt and run configuration before measuring.
 [ ] Rerun the two arms, retain outputs and compare all locked limits and holds.
 [ ] Connect local workspace controls, verify the API and document reproduction.
 

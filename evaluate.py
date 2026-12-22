@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from app.records import Encode, Read, Load, Digest
 from app.workflow import Clinic, Payment
+from app.llm import Configuration, LocalModel
 from tests.probes import Probes
 
 plan = Read("evals/evaluation-plan.v1.json")
@@ -71,16 +72,20 @@ def Verify():
     return visits
 
 
-def Exercise(v, reference=None):
+def Exercise(v, reference=None, model=None):
     clinic = Clinic()
     key = v["encounterId"]
     trace = []
     try:
         trace.append(clinic.Start(v))
-        trace.append(clinic.Act(key, 1, "draft", "clinician", reference=reference))
+        trace.append(clinic.Act(key, 1, "draft", "clinician", reference=reference, model=model))
         note = trace[-1]["note"]
         hold = note["billing"]["hold"]
-        if hold not in ("patientMismatch", "assessmentMissing", "urgentReview"):
+        if not note.get("reviewReasons") and hold not in (
+            "patientMismatch",
+            "assessmentMissing",
+            "urgentReview",
+        ):
             trace.append(clinic.Act(key, 2, "sign", "clinician"))
             if not hold:
                 trace.append(clinic.Act(key, 3, "approve", "clinician"))
@@ -100,7 +105,7 @@ def Exercise(v, reference=None):
         clinic.Close()
 
 
-def Run():
+def Run(path, useModel=False):
     visits = Verify()
     bundle = dict(
         commit=Git("rev-parse", "HEAD"),
@@ -118,23 +123,40 @@ def Run():
         visits={},
         probes={},
     )
+    if useModel:
+        bundle.update(Configuration())
+        bundle["validator"] = "span-v1+source-and-billing-veto"
+
+    def Record(key, result, model):
+        if model is not None:
+            result["inference"] = model.calls
+            with (path / "progress.jsonl").open("a") as stream:
+                stream.write(Encode({key: result}) + "\n")
+            print(key, len(model.calls), "model calls", flush=True)
+
     for c in cases:
         key = c["id"]
         reference = [
             dict({k: v for k, v in f.items() if k != "critical"}, support="supported")
             for f in gold[key]["facts"]
         ]
+        model = LocalModel() if useModel else None
         bundle["visits"][key] = dict(
-            live=Exercise(visits[key]), control=Exercise(visits[key], reference)
+            live=Exercise(visits[key], model=model), control=Exercise(visits[key], reference)
         )
+        Record(key, bundle["visits"][key], model)
     for p in plan["workflowProbes"]:
         key = p["id"]
         result = unittest.TestResult()
-        Probes(key).run(result)
+        probe = Probes(key)
+        if useModel and key.startswith("S"):
+            probe.model = LocalModel()
+        probe.run(result)
         bundle["probes"][key] = dict(
             passed=result.wasSuccessful() and result.testsRun == 1 and not result.skipped,
             errors=[msg for _, msg in result.errors + result.failures],
         )
+        Record(key, bundle["probes"][key], probe.model)
     return bundle
 
 
@@ -304,7 +326,13 @@ def Report(bundle):
     lines = [
         "INDEPENDENCE OS    /    EVALUATION    /    " + bundle["commit"][:10],
         "Evidence in raw.json, per-visit discrepancies in scores.json. Frozen inputs at 27fd088.",
-        "First draft, deterministic quotation extractor. Synthetic development set, no independent clinician review.",
+        (
+            "First draft, deterministic quotation extractor. Synthetic development set, no independent clinician review."
+            if bundle["model"] == "extractive-v1"
+            else "First response from "
+            + bundle["model"]
+            + ". Shared urgent triage precedes inference. Control gates use frozen references."
+        ),
         "",
     ]
     failed = bool(failures)
@@ -372,7 +400,7 @@ def Report(bundle):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
+    if len(sys.argv) > 1 and sys.argv[1] != "llama":
         path = Path(sys.argv[1])
         bundle = Read(path / "raw.json")
         if Digest(bundle) != (path / "digest.txt").read_text().strip():
@@ -385,9 +413,9 @@ if __name__ == "__main__":
             raise ValueError("replayDisagrees")
         print("OFFLINE REPLAY", path, scores["status"])
     else:
-        bundle = Run()
         path = Path("runs") / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         path.mkdir(parents=True)
+        bundle = Run(path, sys.argv[1:] == ["llama"])
         (path / "raw.json").write_text(Encode(bundle))
         (path / "digest.txt").write_text(Digest(bundle))
         scores, report = Report(bundle)

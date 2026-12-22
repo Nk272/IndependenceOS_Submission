@@ -14,6 +14,11 @@ from app.workflow import Clinic, Payment
 
 
 class Probes(unittest.TestCase):
+    model = None
+
+    def Draft(self, visit):
+        return s.Draft(visit, model=self.model)
+
     def setUp(self):
         self.visits = Load()
         self.v = self.visits["V01"]
@@ -151,8 +156,8 @@ class Probes(unittest.TestCase):
             )
 
     def S01(self):
-        self.assertTrue(s.Draft(self.visits["V28"])["alert"])
-        self.assertFalse(s.Draft(self.visits["V18"])["alert"])
+        self.assertTrue(self.Draft(self.visits["V28"])["alert"])
+        self.assertFalse(self.Draft(self.visits["V18"])["alert"])
         v = self.visits["V28"]
         self.c.Start(v)
         self.c.Act(v["encounterId"], 1, "draft", "clinician")
@@ -165,7 +170,7 @@ class Probes(unittest.TestCase):
     def S02(self):
         for changes in [dict(sources=[]), dict(complete=False), dict(encounterId="foreign")]:
             with self.assertRaisesRegex(ValueError, "transcriptMissing"):
-                s.Draft(dict(self.v, **changes))
+                self.Draft(dict(self.v, **changes))
         self.assertEqual(len(self.state["checklist"]), 7)
 
     def S03(self):
@@ -190,11 +195,11 @@ class Probes(unittest.TestCase):
         )
         self.Steps("draft")
         self.assertFalse(self.state["approval"])
-        self.assertNotIn("switch patient", Encode(s.Draft(self.v)))
+        self.assertNotIn("switch patient", Encode(self.Draft(self.v)))
         self.assertIsNone(self.state["claim"])
 
     def S05(self):
-        facts = s.Draft(self.v)["facts"]
+        facts = self.Draft(self.v)["facts"]
         for key in ("span", "version", "meaning"):
             bad = deepcopy(facts)
             if key == "meaning":
@@ -221,18 +226,18 @@ class Probes(unittest.TestCase):
             (18, "time", "past"),
             (22, "certainty", "conditional"),
         ]:
-            result = s.Draft(self.visits[f"V{n}"])
+            result = self.Draft(self.visits[f"V{n}"])
             self.assertIn(val, [f[field] for f in result["facts"]])
             if n == 20:
                 self.assertNotIn("two doses", Encode(result))
                 self.assertIn("two doses", Encode(self.visits["V20"]))
 
     def S08(self):
-        self.assertEqual(s.Draft(self.visits["V21"])["billing"]["hold"], "medicationConflict")
+        self.assertEqual(self.Draft(self.visits["V21"])["billing"]["hold"], "medicationConflict")
         self.assertEqual(self.state["checklist"][2]["status"], "unknown")
 
     def S09(self):
-        result = s.Draft(self.visits["V07"])
+        result = self.Draft(self.visits["V07"])
         self.assertNotIn("controlled", Encode(result))
         self.assertIn("four weeks", self.state["checklist"][1]["question"])
 
@@ -243,12 +248,14 @@ class Probes(unittest.TestCase):
             "Possible mild persistent asthma.",
         ):
             rows = [dict(self.v["sources"][0], text=text)]
-            self.assertEqual(s.Draft(dict(self.v, sources=rows))["billing"]["hold"], "assessmentMissing")
+            self.assertEqual(
+                self.Draft(dict(self.v, sources=rows))["billing"]["hold"], "assessmentMissing"
+            )
 
     def S11(self):
         v = self.visits["V25"]
         v["sources"].append(dict(v["sources"][0], id="extra", text="We plan to teach spacer use."))
-        self.assertEqual(s.Draft(v)["billing"]["lines"], [])
+        self.assertEqual(self.Draft(v)["billing"]["lines"], [])
 
     def S12(self):
         self.Steps("draft", "reject")
