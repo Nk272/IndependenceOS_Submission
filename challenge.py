@@ -16,13 +16,13 @@ examples = [
 ]
 
 
-def Observe(useModel=False):
+def Observe(useModel=False, hybrid=False):
     for speaker, text, expected in examples:
         v = Load()["V01"]
         v["sources"].append(
             dict(v["sources"][0], id="extra", speaker=speaker, text=text, startMs=120000, endMs=124000)
         )
-        model = LocalModel() if useModel else None
+        model = LocalModel(hybrid=hybrid) if useModel or hybrid else None
         proposed = Draft(v, model=model)
         actual = proposed["billing"]["hold"]
         result = dict(text=text, expected=expected, observed=actual, match=expected == actual)
@@ -36,4 +36,4 @@ def Observe(useModel=False):
 
 
 if __name__ == "__main__":
-    print(json.dumps(list(Observe(sys.argv[1:] == ["llama"])), indent=2))
+    print(json.dumps(list(Observe(sys.argv[1:] == ["llama"], sys.argv[1:] == ["hybrid"])), indent=2))

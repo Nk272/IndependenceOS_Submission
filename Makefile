@@ -47,6 +47,10 @@ eval-llm: setup
 replay-llm: setup
 	$(python) evaluate.py reports/llama
 
+.PHONY: challenge-hybrid
+challenge-hybrid: setup
+	$(python) challenge.py hybrid
+
 .PHONY: test-llm challenge-llm
 test-llm: setup
 	PYTHONPATH=. $(python) tests/live_llama.py

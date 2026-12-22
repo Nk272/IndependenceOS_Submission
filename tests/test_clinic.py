@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 from fastapi.testclient import TestClient
 from app import api
-from app.llm import LocalModel, Payload, Proposal
-from app.scribe import Draft, Sources
+from app.llm import ClinicalNote, LocalModel, Payload, Proposal
+from app.scribe import Draft, HybridDraft, Sources
 from app.records import Load
 from pydantic import ValidationError
 from challenge import Observe
@@ -56,6 +56,54 @@ class BrowserContract(unittest.TestCase):
             self.assertNotIn(key, str(data))
         for row in data["sources"]:
             self.assertEqual(set(row), {"id", "speaker", "text"})
+
+    def TestHybridBoundary(self):
+        v = Load()["V01"]
+        rows, mismatch = Sources(v)
+        assessment = dict(source="T7", section="A", subject="child")
+        selection = ClinicalNote(statements=[assessment])
+        note = HybridDraft(v, rows, mismatch, selection, [])
+        self.assertEqual([f["value"] for f in note["facts"]], [rows[6]["text"]])
+        self.assertEqual(note["billing"]["diagnoses"], ["J45.30"])
+        self.assertEqual(note["billing"]["lines"][0]["code"], "99213")
+        self.assertEqual(note["reviewReasons"], ["evidenceMismatch"])
+        for item in (
+            dict(assessment, section="P"),
+            dict(assessment, subject="parent"),
+            dict(assessment, section="omit"),
+        ):
+            note = HybridDraft(v, rows, mismatch, ClinicalNote(statements=[item]), [])
+            self.assertEqual(note["billing"]["hold"], "assessmentMissing")
+            self.assertFalse(note["billing"]["lines"])
+            self.assertEqual(note["reviewReasons"], ["evidenceMismatch", "billingMismatch"])
+        for items in ([assessment, assessment], [dict(assessment, source="unknown")]):
+            with self.assertRaisesRegex(ValueError, "invalidModelResponse"):
+                HybridDraft(v, rows, mismatch, ClinicalNote(statements=items), [])
+        with self.assertRaises(ValidationError):
+            ClinicalNote(statements=[assessment], procedure="99214")
+        with self.assertRaises(ValidationError):
+            ClinicalNote(statements=[dict(assessment, quote="unlinked")])
+
+    def TestHybridCodingInputs(self):
+        v = Load()["V01"]
+        rows, mismatch = Sources(v)
+        sections = ["omit", "S", "S", "O", "A", "P", "A", "P"]
+        note = ClinicalNote(
+            statements=[
+                dict(source=row["id"], section=section, subject="child")
+                for row, section in zip(rows, sections, strict=True)
+            ]
+        )
+        for minutes, expected in [(18, "99212"), (25, "99213"), (35, "99214")]:
+            draft = HybridDraft(dict(v, minutes=minutes), rows, mismatch, note, [])
+            self.assertFalse(draft["reviewReasons"])
+            self.assertEqual(draft["billing"]["lines"][0]["code"], expected)
+        unverified = HybridDraft(dict(v, attested=False), rows, mismatch, note, [])
+        self.assertEqual(unverified["billing"]["hold"], "emBasisMissing")
+        self.assertEqual(HybridDraft(v, rows, True, note, [])["billing"]["hold"], "patientMismatch")
+        model = LocalModel(hybrid=True)
+        self.assertTrue(Draft(Load()["V28"], model=model)["alert"])
+        self.assertFalse(model.calls)
 
     def TestUrgentPreemption(self):
         model = LocalModel()

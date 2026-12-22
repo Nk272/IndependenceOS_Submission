@@ -4,7 +4,7 @@ type Person = {id:string,name:string,age:number,day:number,phase:string,claim:bo
 type Source = {id:string,speaker:string,startMs:number,text:string,recordedOn?:string}
 type Fact = {value:string,speaker:string,subject:string,section:string,refs:[string,number,number,number,string][]}
 type Gap = {quality:string,task:string,eligibility:string,target:string[],due:string,index:string,provisional:boolean,financial?:string}
-type NoteData = {model:string,reviewReasons?:string[],facts:Fact[],alert:boolean,billing:{diagnoses:string[],lines:{code:string,basis:string}[],hold:string,warning?:string}}
+type NoteData = {model:string,engine?:"hybrid",reviewReasons?:string[],facts:Fact[],alert:boolean,billing:{diagnoses:string[],lines:{code:string,basis:string}[],hold:string,warning?:string}}
 type StateData = {version:number,phase:string,revision:number,gap:Gap,note:NoteData|null,
   checklist:{question:string,topic:string}[],signature:object|null,approval:object|null,
   claim:{status:string,ref:string,review:string,posted?:{paid:number,adjustment:number},family:number}|null}
@@ -22,7 +22,7 @@ const Reasons:Record<string,string> = {
   invalidModelResponse:"The model response was incomplete or invalid. The previous revision is unchanged.",
   modelReviewRequired:"Verification failed. A new verified revision is required before signing.",
   evidenceMismatch:"The Llama draft differs from the verified statements or citations. Treat the entire draft as unverified.",
-  billingMismatch:"The model’s codes, basis or hold disagree with the billing checks. Release is blocked.",
+  billingMismatch:"Codes, basis or hold disagree with the full source record. Release is blocked.",
   medicationConflict:"The caregiver and chart disagree on dose. Reconcile before billing.",
   assessmentMissing:"The current diagnosis is uncertain. Request the clinician’s assessment.",
   emBasisMissing:"Qualifying time or a supported decision-making level is missing.",
@@ -99,13 +99,14 @@ function Prepare(s:StateData){
     <p class="sub">Review these open questions with the family. Ticking a question records review only.</p>
     ${s.checklist.map(q=>`<label class="question"><input type="checkbox" data-check="${q.topic}" ${reviewed.has(selected+q.topic)?"checked":""}>
     <span>${Escape(q.question)}</span></label>`).join("")}
-    <div class="actions">${s.note?Button("toNote","Review note"):Button("draft","Draft SOAP note")+Button("llama","Draft with Llama 3.2",false)}</div>
-    ${s.note?"":'<p class="sub">The default uses rules. Llama runs locally and requires verification before signing.</p>'}`
+    <div class="actions">${s.note?Button("toNote","Review note"):Button("draft","Draft SOAP note")+Button("hybrid","Draft hybrid",false)+Button("llama","Draft with Llama 3.2",false)}</div>
+    ${s.note?"":'<p class="sub">The default uses rules. Hybrid uses local Llama for SOAP and rules for billing. Llama alone proposes both.</p>'}`
 }
 function Note(s:StateData,n:NoteData){
   const lock=n.billing.hold
   const issues=n.reviewReasons||[]
   const generated=n.model==="llama3.2:latest"
+  const hybrid=n.engine==="hybrid"
   const blocked=issues.length>0||["patientMismatch","assessmentMissing","urgentReview"].includes(lock)
   const factRows=Object.entries({S:"Subjective",O:"Objective",A:"Assessment",P:"Plan"}).map(([k,label])=>{
     const texts=n.facts.filter(f=>f.section===k).map(f=>{
@@ -121,15 +122,19 @@ function Note(s:StateData,n:NoteData){
   return `<div class="title"><h2>${n.alert?"Urgent assessment":"SOAP note"}</h2>
     <span class="tag">${s.signature?"Signed":s.phase==="rejected"?"Rejected":"Draft"} · v${s.revision}</span>
     ${!blocked?'<button data-action="edit" class="text inline"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 16 12-12 4 4L8 20H4zM13 7l4 4"/></svg> Edit</button>':""}</div>
-    ${generated?'<p class="sub">Local Llama 3.2 · '+(issues.length?"Verification failed":"Checks passed")+'</p>':""}
+    ${generated?'<p class="sub">'+(hybrid?"Hybrid · Llama 3.2 with rule-based coding":"Local Llama 3.2")+" · "+(issues.length?"Verification failed":"Checks passed")+'</p>':""}
     ${issues.map(Notice).join("")}
-    ${generated?Row("Model suggestions", (n.billing.diagnoses.join(", ")||"Review")+" · "+(n.billing.lines[0]?.code||"Review")+" · "+(n.billing.lines[0]?.basis||"review")):""}
+    ${generated?Row(hybrid?"Rule-based suggestions":"Model suggestions", (n.billing.diagnoses.join(", ")||"Review")+" · "+(n.billing.lines[0]?.code||"Review")+" · "+(n.billing.lines[0]?.basis||"review")):""}
     ${lock?Notice(lock):""}${factRows}
     <div class="actions">${s.phase==="alert"?Button("disposition","Record urgent referral"):
     s.phase==="urgentReferral"?"Urgent referral recorded. Routine billing suspended.":
     s.signature?Button("toBilling","Review billing"):s.phase==="rejected"?Button("edit","Revise note"):
     blocked?generated?Button("reject","Reject draft",false):"":Button("sign","Sign note")+Button("reject","Reject draft",false)}
-    ${!s.signature&&!s.claim&&!n.alert&&s.phase==="draft"?(generated?Button("rulesRevision","New rules-based revision",false):Button("llama","New Llama 3.2 revision",false)):""}</div>
+    ${!s.signature&&!s.claim&&!n.alert&&s.phase==="draft"?[
+      generated?Button("rulesRevision","New rules-based revision",false):"",
+      !hybrid?Button("hybrid","New hybrid revision",false):"",
+      !generated||hybrid?Button("llama","New Llama 3.2 revision",false):""
+    ].join(""):""}</div>
     ${!blocked&&!s.signature?'<p class="sub">Signing confirms this visit for Guardian. Billing requires separate approval.</p>':""}
     <div id="edit" hidden><h3>New revision</h3><p>Changes require a new signature and revoke any existing approval.</p>
     <label>Attested qualifying minutes <input type="number" id="minutes" min="1" max="120" value="${detail.visit.minutes??""}"></label>
@@ -200,17 +205,17 @@ async function Action(action:string){
     return
   }
   const body:Record<string,unknown>={action,version:detail.state.version}
-  if(action==="llama"||action==="rulesRevision"){
-    body.engine=action==="llama"?"llama":"rules"
+  if(action==="llama"||action==="hybrid"||action==="rulesRevision"){
+    body.engine=action==="rulesRevision"?"rules":action
     body.action=detail.state.note?"amend":"draft"
   }
   if(action==="amend"){
-    if(detail.state.note?.model==="llama3.2:latest")body.engine="llama"
+    if(detail.state.note?.model==="llama3.2:latest")body.engine=detail.state.note.engine??"llama"
     const value=(El("minutes") as HTMLInputElement).value
     body.minutes=value?Number(value):null
     body.planReviewed=!!(document.getElementById("plan") as HTMLInputElement|null)?.checked
   }
-  if(body.engine==="llama"){
+  if(body.engine==="llama"||body.engine==="hybrid"){
     El("visit").setAttribute("aria-busy","true")
     El("visit").insertAdjacentHTML("afterbegin",'<p role="status" class="notice">Generating locally with Llama 3.2…</p>')
     El("visit").scrollTo(0,0)

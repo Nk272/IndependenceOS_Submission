@@ -50,7 +50,7 @@ class Decision(BaseModel):
     ]
     minutes: int | None = None
     planReviewed: bool = False
-    engine: Literal["rules", "llama"] = "rules"
+    engine: Literal["rules", "llama", "hybrid"] = "rules"
 
 
 @api.get("/")
@@ -143,7 +143,9 @@ def Update(key: str, decision: Decision, request: Request):
                     "clinician",
                     minutes=decision.minutes,
                     planReviewed=decision.planReviewed,
-                    model=LocalModel() if decision.engine == "llama" else None,
+                    model=LocalModel(hybrid=decision.engine == "hybrid")
+                    if decision.engine != "rules"
+                    else None,
                 )
         except ValueError as error:
             raise HTTPException(409, str(error)) from error
