@@ -62,7 +62,7 @@ class Clinic:
                 raise ValueError("identityConflict")
             return current
 
-    def Act(self,key,version,action,actor="viewer",*,reference=None,minutes=None):
+    def Act(self,key,version,action,actor="viewer",*,reference=None,minutes=None,planReviewed=False):
         if actor!="clinician":
             raise ValueError("unauthorized")
         with self.db:
@@ -78,6 +78,14 @@ class Clinic:
                 if action=="amend":
                     if s["claim"] and s["claim"]["status"] in ("sending","unknown"):
                         raise ValueError("resolveDeliveryFirst")
+                    if planReviewed:
+                        sentence="We reviewed the written action plan."
+                        if any(r["text"]==sentence and r["speaker"]=="Clinician" for r in v["sources"]):
+                            raise ValueError("planAlreadyRecorded")
+                        start=max(r["endMs"] for r in v["sources"])
+                        v["sources"].append(dict(id="amend-"+str(s["revision"]+1),speaker="Clinician",
+                            patientId=v["chart"]["patientId"],encounterId=key,version=1,text=sentence,
+                            recordedOn=v["service"],author=actor,startMs=start,endMs=start+1))
                     if minutes is not None:
                         if type(minutes) is not int or not 1<=minutes<=120:
                             raise ValueError("invalidTime")
@@ -163,10 +171,12 @@ class Clinic:
             s["gap"]["financial"]=state
             return self.Save(key,v,s,"ClaimOutcome","rcm")
 
-    def Respond(self,key,event):
+    def Respond(self,key,event,version=None):
         with self.db:
             self.db.execute("begin immediate")
             v,s = self.Find(key)
+            if version is not None and version!=s["version"]:
+                raise ValueError("staleRevision")
             claim=s["claim"]
             if not claim:
                 raise ValueError("claimMissing")

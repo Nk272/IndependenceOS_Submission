@@ -1,0 +1,24 @@
+<!-- ABOUTME: Defines the responsive synthetic care queue and visit review workspace.
+     ABOUTME: Keeps the selected clinical record, transcript and Guardian decisions together. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independence OS · Synthetic clinic</title>
+<link rel="icon" href="/static/mark.svg">
+<link rel="stylesheet" href="/static/clinic.css">
+<script defer src="/static/clinic.js"></script>
+</head>
+<body>
+<header><strong class="brand"><i aria-hidden="true"></i>Independence OS</strong>
+<nav aria-label="Clinic"><button data-tab="gaps">Care gaps</button><button data-tab="review" class="active">Visit review</button><button data-tab="claims">Claims</button></nav>
+<div class="profile"><span>Synthetic clinic</span><select id="theme" aria-label="Theme"><option>System</option><option>Light</option><option>Dark</option></select><b class="avatar">DR</b></div></header>
+<div class="layout">
+<aside id="queue"><h2 id="heading">Care gaps</h2>
+<label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input id="search" type="search" placeholder="Search patients…" aria-label="Search synthetic patients"></label><div id="people"></div></aside>
+<main id="visit" tabindex="-1" aria-live="polite">Opening the synthetic clinic…</main>
+<aside id="source" aria-label="Source evidence"></aside></div>
+<div id="error" role="alert" hidden></div>
+</body></html>

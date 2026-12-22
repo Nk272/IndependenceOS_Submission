@@ -1,0 +1,19 @@
+Clinician workspace review
+Tokens: navy #091933, teal #007969, white canvas, #d6e1e7 dividers, 8px control radius.
+Avenir Next with a sans-serif fallback. Thin line icons accompany text controls.
+Wide layout uses a bounded queue, flexible note column and 30% evidence pane.
+Narrow layouts move the queue to Care gaps and place source evidence below the note.
+
+Comparison                 Approved concept           First render                    Final treatment
+Queue selection            One mint row               Hover looked selected           White hover, mint selection
+Citation                   Highlighted words          Underlined like a link          Tinted bold text and source chip
+Step indicator             Readable future steps       Faint gray labels               Full muted-text contrast
+Revision                   Pencil with Edit           Text only                       Pencil and label
+Clinic identity            Synthetic clinic visible   Hidden on narrow screens        Compact theme control and label
+Clinical content           Illustrative examples      Generated encounter             Keep actual evidence and dates
+Progress                   Claims over draft          Draft in Visit review           Highlight actual tab and phase
+
+Current viewport plus 1460, 1024, 390 and 360 CSS pixels checked. Local headless
+Chromium found a missing tab icon. Added the clinic mark and verified no console
+errors or horizontal overflow on the second pass. Keyboard focus is outlined. System
+is the default color mode. Light and dark overrides persist in browser storage.

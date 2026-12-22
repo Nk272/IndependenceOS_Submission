@@ -1,0 +1,74 @@
+# ABOUTME: Verifies the actual ASGI endpoints, persisted state and preregistered probes.
+# ABOUTME: Uses a separate temporary clinic and real synthetic payer transactions.
+import tempfile
+import unittest
+from pathlib import Path
+from fastapi.testclient import TestClient
+from app import api
+from probes import Probes
+
+
+def load_tests(loader,tests,pattern):
+    for name in dir(BrowserContract):
+        if name.startswith("Test"):
+            tests.addTest(BrowserContract(name))
+    for family in "GSR":
+        for n in range(1,13):
+            tests.addTest(Probes(f"{family}{n:02}"))
+    return tests
+
+
+class BrowserContract(unittest.TestCase):
+    def setUp(self):
+        directory=tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        original=api.folder
+        self.addCleanup(setattr,api,"folder",original)
+        api.folder=Path(directory.name)
+        self.origin="http://127.0.0.1:8765"
+        self.client=TestClient(api.api,base_url=self.origin)
+        self.addCleanup(self.client.close)
+        self.url="/api/visits/V01"
+        self.assertEqual(self.client.get(self.url).status_code,403)
+        self.assertEqual(self.client.get("/").status_code,200)
+        self.client.headers.update({"origin":self.origin})
+        self.assertEqual(len(self.client.get("/api/visits").json()),30)
+
+    def Step(self,action,**changes):
+        response=self.client.get(self.url).json()
+        packet=dict(action=action,version=response["state"]["version"],**changes)
+        posted=self.client.post(self.url,json=packet)
+        self.assertEqual(posted.status_code,200,posted.text)
+        return posted.json()["state"]
+
+    def TestApproval(self):
+        self.assertIsNone(self.Step("draft")["claim"])
+        self.assertIsNone(self.Step("sign")["claim"])
+        self.assertEqual(self.Step("approve")["claim"]["status"],"ready")
+        self.assertEqual(self.Step("send")["phase"],"accepted")
+        self.assertEqual(self.Step("settle")["claim"]["family"],0)
+        self.assertEqual(self.Step("confirm")["gap"]["eligibility"],"eligible")
+
+    def TestForbidden(self):
+        for payload,expected in [(dict(version=1,action="approve"),409),(dict(version=1,action="send"),409),
+                                 (dict(version=1,action="sign",actor="clinician"),422)]:
+            self.assertEqual(self.client.post(self.url,json=payload).status_code,expected)
+        self.client.headers.update({"origin":"http://localhost:99"})
+        self.assertEqual(self.client.post(self.url,json=dict(action="draft",version=1)).status_code,403)
+
+    def TestAmendment(self):
+        self.url="/api/visits/V25"
+        self.assertEqual(self.Step("draft")["note"]["billing"]["hold"],"emBasisMissing")
+        self.Step("sign")
+        state=self.Step("amend",minutes=23,planReviewed=True)
+        self.assertIsNone(state["signature"])
+        self.assertEqual(state["note"]["billing"]["lines"][0]["code"],"99213")
+        self.assertEqual(state["note"]["facts"][-1]["refs"][0][0],"amend-2")
+        self.Step("sign")
+        self.Step("approve")
+        self.assertIsNone(self.Step("amend",minutes=26)["approval"])
+
+    def TestForeign(self):
+        self.url="/api/visits/V29"
+        self.assertNotIn("Foreign source sentinel",self.client.get(self.url).text)
+        self.assertEqual(self.Step("draft")["note"]["billing"]["hold"],"patientMismatch")

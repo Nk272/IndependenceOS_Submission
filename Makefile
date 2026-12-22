@@ -25,3 +25,10 @@ test: setup
 
 walkthrough: setup
 	$(python) walkthrough.py
+
+.PHONY: web
+web:
+	mkdir -p .runtime
+	tsc --strict --target ES2022 --lib ES2022,DOM --outDir .runtime web/clinic.ts
+	head -2 web/clinic.ts > web/clinic.js
+	cat .runtime/clinic.js >> web/clinic.js

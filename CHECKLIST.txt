@@ -7,7 +7,7 @@ Done when a fresh checkout runs make demo and make eval, with first outputs reta
 [x] Implement Guardian episode, follow-up and eligibility decisions.
 [x] Implement Scribe checklist, evidence, clinical holds and billing suggestions.
 [x] Persist signatures, approvals, claim events, retries and feedback to Guardian.
-[ ] Connect the clinician workspace and exercise the local API.
+[x] Connect the clinician workspace and exercise the local API.
 [x] Measure 30 visits and 36 workflow families. Keep first results and replay.
 [ ] Verify demo, document run commands, limitations, tradeoffs and review walkthrough.
 Open decisions: use an offline deterministic extractor as the initial measured model.
