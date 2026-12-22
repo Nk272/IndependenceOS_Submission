@@ -1,9 +1,9 @@
-Independence OS     |     Pediatric asthma follow-up
-====================================================
+Running Independence OS
+=======================
 
-This is a local, single-clinician engineering demonstration. All data is synthetic.
-Never enter patient data. The payer is a local simulation. No insurance transaction
-leaves this computer. This is unsuitable for clinical decisions or official reporting.
+All paths and commands are relative to the repository root. Use synthetic data only.
+The payer is simulated. This prototype is unsuitable for clinical decisions or
+official reporting.
 
 30-second demo
 --------------
