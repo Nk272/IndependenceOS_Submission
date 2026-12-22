@@ -133,6 +133,32 @@ class BrowserContract(unittest.TestCase):
             self.assertEqual(result.status_code, 422)
         self.assertEqual(self.client.get(self.url).json()["state"]["version"], 1)
 
+    def TestThreeWayReplay(self):
+        from three_way import Matched, Compare
+
+        raw, scores = Matched()
+        self.assertEqual(len(scores), 3)
+        self.assertEqual(Compare() + "\n", Path("reports/ThreeWay.html").read_text())
+        visits = Load()
+        for key, result in raw[2]["visits"].items():
+            with self.subTest(visit=key):
+                if key == "V28":
+                    self.assertFalse(result["inference"])
+                    self.assertTrue(result["live"]["trace"][1]["note"]["alert"])
+                    continue
+                rows, _ = Sources(visits[key])
+                self.assertEqual(len(result["inference"]), 1)
+                call = result["inference"][0]
+                self.assertEqual(
+                    call["input"], {"sources": Payload(rows, None, False, False)["sources"]}
+                )
+                draft = result["live"]["trace"][1]["note"]
+                self.assertEqual(call["attempts"], draft["attempts"])
+                if draft["reviewReasons"]:
+                    self.assertFalse(result["live"]["packets"])
+                    self.assertFalse(result["live"]["receipts"])
+                    self.assertFalse(result["live"]["trace"][-1]["signature"])
+
     def TestPairedReplay(self):
         from compare import Arm
 

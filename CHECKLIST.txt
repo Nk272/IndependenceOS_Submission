@@ -38,7 +38,7 @@ Hybrid Scribe • prospective comparison
 [x] Add local clinical extraction and SOAP selection with deterministic coding and release vetoes
 [x] Expose hybrid drafts and revisions in clinic and verify with real inference and offline tests
 [x] Verify that a full-source billing hold suppresses conflicting hybrid suggestions
-[ ] Run three matched evaluations, preserve first outcomes, replay and document differences
+[x] Run three matched evaluations, preserve first outcomes, replay and document differences
 
 Llama selects verbatim sentence IDs, subject and section. The server binds source text,
 speaker, version and context. Only selected, verified evidence may support billing.

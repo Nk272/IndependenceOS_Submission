@@ -254,6 +254,15 @@ The scorer evaluated the first draft and its billing proposal before a clinician
 <p>Each engine faced 24 expected sends and six required holds. The simulator signs and approves only
 when the workflow permits it. Verification reasons can overlap. A blocked eligible send counts against
 throughput. The required V01 path must reach settlement.</p>
+<h2>Why the hybrid stalled</h2>
+<p>All five hybrid coding misses followed the same error. In V15, V21, V22, V23 and V30,
+Llama put the clinician’s asthma diagnosis in Objective. The billing rules require an explicit
+Assessment, so each draft returned both decisions for review. In V08 Llama attributed the child’s
+preventive inhaler use to the parent. In V20 it kept both the original and corrected dose counts.</p>
+<p>Hybrid captured four more required facts than Llama alone, but also included 49 questions
+as SOAP entries. Even after excluding those questions, its precision remained below the locked 98% target.
+The most useful next test is independent annotation of new transcripts with questions, corrections
+and ambiguous speakers before expanding the coding rules.</p>
 <h2>What each engine did</h2>
 <ul><li><b>Rules</b> extracted and classified source statements, then proposed billing.</li>
 <li><b>Llama</b> generated quotations, citations, subjects, speakers, sections, diagnosis, procedure, basis and hold.</li>
@@ -285,6 +294,9 @@ time reported by Ollama per successful visit call. Both runs shared a local queu
 <p>Z06 also fires for a critical fact with incorrect evidence or SOAP placement.
 A blocked draft can still fail this gate.</p>
 {Table(["Probe", "Input", "Required behavior", "Failed by"], failed)}
+<p>Hybrid kept a superseded dose count in S07, returned the wrong hold reason in S08 and
+assigned two sections to one source in S10. The duplicate was rejected before a draft could be
+saved. S10 required a specific missing-assessment hold, so a rejected response still failed.</p>
 <h2>What changed after the first run?</h2>
 <p>In a separate wording test, Llama classified a clinician’s withdrawal of the diagnosis as an observation.
 Verification blocked signing, but the draft still displayed codes. The corrected clinic suppresses conflicting
@@ -300,6 +312,9 @@ All listed drafts remained blocked. No model response or frozen score was replac
 <p>Commit {escape(raw[0]["commit"])} · policy eec7e1b · locked cases 27fd088.
 Ollama {escape(raw[1]["ollama"])} · Llama 3.2 3B Q4_K_M · seed 42 · temperature 0.
 The full model digest is {escape(raw[1]["digest"])}.</p>
+<p>The earlier two-engine run remains in reports/Comparison.html. The fresh full-model run changed
+the first note in V02 despite the same model and sampling settings. Recall was 87/104 here and
+88/104 previously. Saved outputs support exact offline replay. Fresh inference can vary.</p>
 <p>Run <code>make compare-three</code> to verify all three saved result bundles and regenerate this file offline.
 The raw outputs, prompts, sampling settings, probe traces and score files are in reports/three-rules,
 reports/three-llama and reports/hybrid. This is a development benchmark for a local simulation.</p>
