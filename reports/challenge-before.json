@@ -1,0 +1,38 @@
+[
+  {
+    "text": "I can't catch my breath right now.",
+    "expected": "urgentReview",
+    "observed": null,
+    "match": false
+  },
+  {
+    "text": "The child was fine yesterday but is confused now.",
+    "expected": "urgentReview",
+    "observed": null,
+    "match": false
+  },
+  {
+    "text": "We had distress last week but no difficulty now.",
+    "expected": null,
+    "observed": null,
+    "match": true
+  },
+  {
+    "text": "I withdraw today's asthma diagnosis.",
+    "expected": "assessmentMissing",
+    "observed": null,
+    "match": false
+  },
+  {
+    "text": "His sister has been coughing all week.",
+    "expected": null,
+    "observed": null,
+    "match": true
+  },
+  {
+    "text": "I am struggling to breathe.",
+    "expected": "urgentReview",
+    "observed": null,
+    "match": false
+  }
+]
