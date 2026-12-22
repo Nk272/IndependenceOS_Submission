@@ -31,6 +31,43 @@ evaluations never modify the browser clinic. A failed check exits nonzero.
 Make eval requires a clean Git tree. Raw runs are stored in individual runs/
 directories. Read reports/Review.txt before interpreting any score.
 
+Optional local Llama 3.2 mode
+------------------------------
+The default remains the rules engine. To use Llama, run Ollama on this computer
+with the llama3.2:latest 3B Q4_K_M weights. The tested runtime is Ollama 0.11.4.
+For a local command-line server on macOS run in a separate terminal:
+
+    OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 ollama serve
+
+If the model is absent, provision it with ollama pull llama3.2:latest. The adapter
+checks the full model digest recorded in app/llm.py on each call. A different
+release of the tag will fail closed. The API uses 127.0.0.1 only, ignores proxy
+settings and does not follow redirects. Model weights are not in Git.
+
+In Prepare choose Draft with Llama 3.2. For an unsigned draft, choose New Llama
+3.2 revision. The badge and suggestions identify the model branch. Compare the
+quote, declared speaker, attached evidence and billing basis. Unverified output
+is a proposal only. If blocked, inspect the sources and choose New rules-based
+revision to generate a separate revision. No silent fallback or approval occurs.
+A transport failure or invalid response leaves the stored revision unchanged.
+
+    make eval-llm        Run the frozen visits and probes using local Llama
+    make replay-llm      Verify and rescore the saved Llama run offline
+    make compare         Rebuild the paired comparison in runs/comparison.html
+    make test-llm        Run live model and API safety checks
+    make challenge-llm   Exercise six supplemental examples separately
+
+The evaluation returns nonzero for a failed threshold, even when all requests
+complete successfully. See the timestamped runs directory for the verdict.
+Replay and compare need the Python environment but do not require Ollama.
+See reports/Comparison.html for the matched runs, data limitations and examples.
+Every clinical payload contains only synthetic speaker-labelled sources, the
+established-patient flag, qualifying minutes and an identity-review flag.
+Oracle labels and case IDs stay outside the prompt. The runtime and system
+prompt are captured in the local output bundle with raw responses. No model
+output is executed. Constrained JSON does not guarantee clinical accuracy.
+Ollama API reference: https://docs.ollama.com/capabilities/structured-outputs
+
 Five-minute walkthrough
 -----------------------
 1. Select V01 in Care gaps. On a fresh checkout, Guardian identifies a synthetic
@@ -62,12 +99,12 @@ deliberately limited interpretation of the public sources.
 app/records.py checks the frozen chart projection. app/guardian.py applies the
 local date, age, event, enrollment, exclusion and visit filters. A transfer can
 withdraw the original brief. Reassess handles delayed evidence and booking changes.
-app/scribe.py uses deterministic extractive rules. The input is a speaker-labelled
+app/scribe.py defaults to deterministic extractive rules. The input is a speaker-labelled
 conversation split into atomic utterances and structured chart observations. An
 assertion quotes its source, preserves subject, timing, certainty, action and
 polarity, and carries [source ID, version, start, end, speaker]. Offsets count
 Unicode code points, with the end excluded. Superseded statements stay in the
-original conversation. There is no prompt or remote inference.
+original conversation. The optional Llama mode uses a local prompt.
 app/workflow.py owns the transaction boundary. Sign and approve are distinct
 server actions. The signature binds the exact revision. Approval binds the
 checked packet. Amendments invalidate approvals. RCM compares the snapshot
@@ -138,5 +175,6 @@ Review call
 
 Tools used: Codex for implementation, annotation and inspection, an image
 generation tool for the visual concept, Python, FastAPI, SQLite, TypeScript,
-Synthea, OpenJDK, uv, Ruff, Git, local browser and Chromium checks. No generative
-model sees records at runtime. No real-world clinical reviewer has approved this work.
+Synthea, OpenJDK, uv, Ruff, Git, local browser and Chromium checks. Llama sees
+only the selected synthetic evidence when explicitly chosen. No real-world
+clinical reviewer has approved this work.

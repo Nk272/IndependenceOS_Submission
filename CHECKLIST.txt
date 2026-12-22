@@ -20,7 +20,7 @@ codes for the same synthetic visits. Keep the local deterministic path selectabl
 [x] Integrate structured inference and guard signatures, claims and prior revisions.
 [x] Freeze the adapter, model, prompt and run configuration before measuring.
 [ ] Rerun the two arms, retain outputs and compare all locked limits and holds.
-[ ] Connect local workspace controls, verify the API and document reproduction.
+[x] Connect local workspace controls, verify the API and document reproduction.
 
 Prospective comparison decisions
 Use llama3.2:latest, digest a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72.

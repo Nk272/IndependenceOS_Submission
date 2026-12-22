@@ -46,3 +46,8 @@ test-llm: setup
 
 challenge-llm: setup
 	$(python) challenge.py llama
+
+.PHONY: compare
+compare: setup
+	mkdir -p runs
+	$(python) compare.py > runs/comparison.html
