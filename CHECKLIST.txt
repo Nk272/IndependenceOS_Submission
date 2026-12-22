@@ -45,3 +45,18 @@ speaker, version and context. Only selected, verified evidence may support billi
 Use the frozen scorer, control path, safety gates, urgent precheck and local model.
 Compare fresh rules, full model and hybrid runs from the same revision. Retain previous
 reports. Report live receipts separately from controls and disclose prompt differences.
+
+OpenRouter hybrid and submission review
+Goal: measure a stronger extractor on the same synthetic visits, audit the brief
+and prepare Nikunj for a 30-minute technical review.
+[ ] Add opt-in OpenRouter structured extraction to the existing hybrid workflow.
+[ ] Verify local tests and live inference, preserve the frozen evaluation and replay.
+[ ] Audit each scoring item and automatic failure condition, check a clean demo.
+[ ] Prepare a timed walkthrough, failure examples, trade-offs and practice questions.
+Use one pinned route per run. Try GLM 5.3 free with strict JSON output, then another
+available free structured route if unavailable. No paid model without approval.
+Each source gets one constrained subject and SOAP section or omission. Send only
+synthetic text, speaker and source IDs. Keep verification, billing and approval local.
+No key, personal identifiers, real records or expected answers in model inputs.
+Preserve the first response, immutable cohort, thresholds and historical reports.
+Compare gates, errors, actual receipts and limits. No production safety claim.

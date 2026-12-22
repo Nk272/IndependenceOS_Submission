@@ -5,3 +5,6 @@ __pycache__/
 runs/
 node_modules/
 .DS_Store
+
+.env
+.env.*
