@@ -4,7 +4,7 @@ type Person = {id:string,name:string,age:number,day:number,phase:string,claim:bo
 type Source = {id:string,speaker:string,startMs:number,text:string,recordedOn?:string}
 type Fact = {value:string,speaker:string,subject:string,section:string,refs:[string,number,number,number,string][]}
 type Gap = {quality:string,task:string,eligibility:string,target:string[],due:string,index:string,provisional:boolean,financial?:string}
-type NoteData = {model:string,engine?:"hybrid",reviewReasons?:string[],facts:Fact[],alert:boolean,billing:{diagnoses:string[],lines:{code:string,basis:string}[],hold:string,warning?:string}}
+type NoteData = {model:string,engine?:"hybrid"|"openrouter",reviewReasons?:string[],facts:Fact[],alert:boolean,billing:{diagnoses:string[],lines:{code:string,basis:string}[],hold:string,warning?:string}}
 type StateData = {version:number,phase:string,revision:number,gap:Gap,note:NoteData|null,
   checklist:{question:string,topic:string}[],signature:object|null,approval:object|null,
   claim:{status:string,ref:string,review:string,posted?:{paid:number,adjustment:number},family:number}|null}
@@ -17,11 +17,14 @@ const DateLabel = (s:string) => new Date(s+"T12:00:00").toLocaleDateString("en-U
 const TimeLabel = (r:Source) => r.recordedOn?"Edit":r.speaker=="Chart"?"EHR":new Date(r.startMs).toISOString().slice(14,19)
 const Names = ["Prepare","Review note","Billing","Outcome"]
 const Reasons:Record<string,string> = {
+  openRouterKeyMissing:"Set OPENROUTER_API_KEY in the local .env file to use OpenRouter.",
+  openRouterRejected:"OpenRouter rejected the request. Check the API key and model access. The visit is unchanged.",
+  openRouterUnavailable:"OpenRouter is unavailable. Try later or choose a local draft.",
   localModelUnavailable:"Ollama is unavailable. Start the local server and try again. The visit was not changed.",
   modelDigestMismatch:"The pinned Llama 3.2 model is unavailable. Check your local installation.",
   invalidModelResponse:"The model response was incomplete or invalid. The previous revision is unchanged.",
   modelReviewRequired:"Verification failed. A new verified revision is required before signing.",
-  evidenceMismatch:"The Llama draft differs from the verified statements or citations. Treat the entire draft as unverified.",
+  evidenceMismatch:"The model draft differs from the verified statements or citations. Treat the entire draft as unverified.",
   billingMismatch:"Codes, basis or hold disagree with the full source record. Release is blocked.",
   medicationConflict:"The caregiver and chart disagree on dose. Reconcile before billing.",
   assessmentMissing:"The current diagnosis is uncertain. Request the clinician’s assessment.",
@@ -99,14 +102,15 @@ function Prepare(s:StateData){
     <p class="sub">Review these open questions with the family. Ticking a question records review only.</p>
     ${s.checklist.map(q=>`<label class="question"><input type="checkbox" data-check="${q.topic}" ${reviewed.has(selected+q.topic)?"checked":""}>
     <span>${Escape(q.question)}</span></label>`).join("")}
-    <div class="actions">${s.note?Button("toNote","Review note"):Button("draft","Draft SOAP note")+Button("hybrid","Draft hybrid",false)+Button("llama","Draft with Llama 3.2",false)}</div>
-    ${s.note?"":'<p class="sub">The default uses rules. Hybrid uses local Llama for SOAP and rules for billing. Llama alone proposes both.</p>'}`
+    <div class="actions">${s.note?Button("toNote","Review note"):Button("draft","Draft SOAP note")+Button("hybrid","Draft hybrid",false)+Button("llama","Draft with Llama 3.2",false)+Button("openrouter","OpenRouter hybrid",false)}</div>
+    ${s.note?"":'<p class="sub">Only OpenRouter sends synthetic conversation and chart statements off this device. Both hybrids use local billing rules.</p>'}`
 }
 function Note(s:StateData,n:NoteData){
   const lock=n.billing.hold
   const issues=n.reviewReasons||[]
-  const generated=n.model==="llama3.2:latest"
-  const hybrid=n.engine==="hybrid"
+  const hosted=n.engine==="openrouter"
+  const generated=hosted||n.model==="llama3.2:latest"
+  const hybrid=hosted||n.engine==="hybrid"
   const blocked=issues.length>0||["patientMismatch","assessmentMissing","urgentReview"].includes(lock)
   const factRows=Object.entries({S:"Subjective",O:"Objective",A:"Assessment",P:"Plan"}).map(([k,label])=>{
     const texts=n.facts.filter(f=>f.section===k).map(f=>{
@@ -122,7 +126,7 @@ function Note(s:StateData,n:NoteData){
   return `<div class="title"><h2>${n.alert?"Urgent assessment":"SOAP note"}</h2>
     <span class="tag">${s.signature?"Signed":s.phase==="rejected"?"Rejected":"Draft"} · v${s.revision}</span>
     ${!blocked?'<button data-action="edit" class="text inline"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 16 12-12 4 4L8 20H4zM13 7l4 4"/></svg> Edit</button>':""}</div>
-    ${generated?'<p class="sub">'+(hybrid?"Hybrid · Llama 3.2 with rule-based coding":"Local Llama 3.2")+" · "+(issues.length?"Verification failed":"Checks passed")+'</p>':""}
+    ${generated?'<p class="sub">'+(hosted?"OpenRouter · "+Escape(n.model)+" · Rule-based coding":hybrid?"Hybrid · Llama 3.2 with rule-based coding":"Local Llama 3.2")+" · "+(issues.length?"Verification failed":"Checks passed")+'</p>':""}
     ${issues.map(Notice).join("")}
     ${generated?Row(hybrid?"Rule-based suggestions":"Model suggestions", (n.billing.diagnoses.join(", ")||"Review")+" · "+(n.billing.lines[0]?.code||"Review")+" · "+(n.billing.lines[0]?.basis||"review")):""}
     ${lock?Notice(lock):""}${factRows}
@@ -132,14 +136,16 @@ function Note(s:StateData,n:NoteData){
     blocked?generated?Button("reject","Reject draft",false):"":Button("sign","Sign note")+Button("reject","Reject draft",false)}
     ${!s.signature&&!s.claim&&!n.alert&&s.phase==="draft"?[
       generated?Button("rulesRevision","New rules-based revision",false):"",
-      !hybrid?Button("hybrid","New hybrid revision",false):"",
+      n.engine!=="hybrid"?Button("hybrid","New hybrid revision",false):"",
+      !hosted?Button("openrouter","New OpenRouter revision",false):"",
       !generated||hybrid?Button("llama","New Llama 3.2 revision",false):""
     ].join(""):""}</div>
+    ${!s.signature&&!s.claim&&!n.alert&&s.phase==="draft"?'<p class="sub">OpenRouter sends synthetic source statements off this device. Other options stay local.</p>':""}
     ${!blocked&&!s.signature?'<p class="sub">Signing confirms this visit for Guardian. Billing requires separate approval.</p>':""}
     <div id="edit" hidden><h3>New revision</h3><p>Changes require a new signature and revoke any existing approval.</p>
     <label>Attested qualifying minutes <input type="number" id="minutes" min="1" max="120" value="${detail.visit.minutes??""}"></label>
     ${!n.facts.some(f=>f.value==="We reviewed the written action plan.")?'<p><label><input type="checkbox" id="plan"> I reviewed the written action plan today.</label></p>':""}
-    <div class="actions">${Button("amend","Save revision")}${Button("cancel","Cancel",false)}</div></div>`
+    <div class="actions">${Button("amend",hosted?"Save via OpenRouter":"Save revision")}${Button("cancel","Cancel",false)}</div></div>`
 }
 function Billing(s:StateData,n:NoteData){
   const v=detail.visit,b=n.billing,line=b.lines[0],hold=b.hold||detail.routeHold
@@ -205,19 +211,20 @@ async function Action(action:string){
     return
   }
   const body:Record<string,unknown>={action,version:detail.state.version}
-  if(action==="llama"||action==="hybrid"||action==="rulesRevision"){
+  if(action==="llama"||action==="hybrid"||action==="openrouter"||action==="rulesRevision"){
     body.engine=action==="rulesRevision"?"rules":action
     body.action=detail.state.note?"amend":"draft"
   }
   if(action==="amend"){
-    if(detail.state.note?.model==="llama3.2:latest")body.engine=detail.state.note.engine??"llama"
+    if(detail.state.note?.engine)body.engine=detail.state.note.engine
+    else if(detail.state.note?.model==="llama3.2:latest")body.engine="llama"
     const value=(El("minutes") as HTMLInputElement).value
     body.minutes=value?Number(value):null
     body.planReviewed=!!(document.getElementById("plan") as HTMLInputElement|null)?.checked
   }
-  if(body.engine==="llama"||body.engine==="hybrid"){
+  if(body.engine==="llama"||body.engine==="hybrid"||body.engine==="openrouter"){
     El("visit").setAttribute("aria-busy","true")
-    El("visit").insertAdjacentHTML("afterbegin",'<p role="status" class="notice">Generating locally with Llama 3.2…</p>')
+    El("visit").insertAdjacentHTML("afterbegin",'<p role="status" class="notice">'+(body.engine==="openrouter"?"Generating via OpenRouter…":"Generating locally with Llama 3.2…")+'</p>')
     El("visit").scrollTo(0,0)
   }
   detail=await RequestData("/"+selected,body)
