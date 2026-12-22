@@ -61,12 +61,44 @@ The evaluation returns nonzero for a failed threshold, even when all requests
 complete successfully. See the timestamped runs directory for the verdict.
 Replay and compare need the Python environment but do not require Ollama.
 See reports/Comparison.html for the matched runs, data limitations and examples.
-Every clinical payload contains only synthetic speaker-labelled sources, the
+The full-model payload contains only synthetic speaker-labelled sources, the
 established-patient flag, qualifying minutes and an identity-review flag.
 Oracle labels and case IDs stay outside the prompt. The runtime and system
 prompt are captured in the local output bundle with raw responses. No model
 output is executed. Constrained JSON does not guarantee clinical accuracy.
 Ollama API reference: https://docs.ollama.com/capabilities/structured-outputs
+
+Hybrid Scribe and three-way comparison
+--------------------------------------
+Choose Draft hybrid in Prepare or New hybrid revision on an unsigned draft.
+The hybrid path uses the same pinned local model. Its input contains source ID,
+speaker and sentence only. It selects statements, assigns the subject and SOAP
+section and can omit a source. This is an extractive note. The server fills in
+verbatim text, immutable spans, speaker and normalized context. Only selected
+statements that match independent source checks can support a billing proposal.
+The model schema excludes all coding, payment and authorization fields.
+
+The deterministic engine derives ICD, CPT, qualifying time or MDM, holds and
+evidence. A disagreement with the complete record blocks signing. If that record
+requires a billing hold and the proposals disagree, the clinic suppresses codes
+and shows the hold. The application never adds a missing clinical statement to
+the model draft. Emergency review, separate clinician approval and RCM checks
+remain in force. Rejecting a note or amending it never approves a claim.
+
+    make eval-hybrid       Run synthetic visits and probes with local inference
+    make replay-hybrid     Verify and rescore the first hybrid run offline
+    make compare-three     Rebuild the saved comparison in runs/three-way.html
+    make challenge-hybrid  Check the separate six wording variants
+    make test-llm          Exercise both local model modes through the clinic API
+
+reports/ThreeWay.html compares fresh runs from a30fcfc. All three use the frozen
+cohort, scoring code, pass thresholds and reference control. To repeat inference
+run make eval, make eval-llm and make eval-hybrid in a clean checkout. Each run
+creates a unique folder in runs even on a failed benchmark. The comparison reads
+archived results, never the latest unsaved run. For an exact historical rerun use
+a separate clone at a30fcfc. The supplemental withdrawal case exposed a missing
+hold on a blocked draft. The fix and both supplemental outputs are in Git. Review
+the first proposals separately from actual receipts and from later safety checks.
 
 Five-minute walkthrough
 -----------------------
