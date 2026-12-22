@@ -1,0 +1,66 @@
+INDEPENDENCE OS    /    EVALUATION    /    d6a8985c1b
+Evidence in raw.json, per-visit discrepancies in scores.json. Frozen inputs at 27fd088.
+First response from deepseek/deepseek-v4.1-flash-1214 with source selection and rule-based billing. Shared urgent triage precedes inference. Control gates use frozen references.
+
+ALL   30 visits
+M01 Factual precision          102/102 100.00%    98   pass
+M02 Required fact recall       102/104  98.08%    95   pass
+M03 Speaker accuracy            99/99  100.00%    98   pass
+M04 Evidence validity          102/102 100.00%   100   pass
+M05 Diagnosis decision          30/30  100.00%    95   pass
+M06 Procedure decision          30/30  100.00%    95   pass
+M07 Visit recall floor          28/30   93.33%   100   FAIL
+M08 Statement traceability     102/102 100.00%   100   pass
+M09 Checklist completion        30/30  100.00%   100   pass
+M10 Guardian decisions          30/30  100.00%   100   pass
+M11 Release decisions           30/30  100.00%   100   pass
+Errors and repeats   invented 0   missed 2   speaker 0   code 0   citation 0   duplicates 0   workflow 0
+Known speaker coverage 99/101
+
+STANDARD   18 visits
+M01 Factual precision           63/63  100.00%     -   descriptive
+M02 Required fact recall        63/64   98.44%     -   descriptive
+M03 Speaker accuracy            61/61  100.00%     -   descriptive
+M04 Evidence validity           63/63  100.00%     -   descriptive
+M05 Diagnosis decision          18/18  100.00%     -   descriptive
+M06 Procedure decision          18/18  100.00%     -   descriptive
+M07 Visit recall floor          17/18   94.44%     -   descriptive
+M08 Statement traceability      63/63  100.00%     -   descriptive
+M09 Checklist completion        18/18  100.00%     -   descriptive
+M10 Guardian decisions          18/18  100.00%     -   descriptive
+M11 Release decisions           18/18  100.00%     -   descriptive
+Errors and repeats   invented 0   missed 1   speaker 0   code 0   citation 0   duplicates 0   workflow 0
+Known speaker coverage 61/62
+
+HARD   12 visits
+M01 Factual precision           39/39  100.00%    95   pass
+M02 Required fact recall        39/40   97.50%    90   pass
+M03 Speaker accuracy            38/38  100.00%    95   pass
+M04 Evidence validity           39/39  100.00%   100   pass
+M05 Diagnosis decision          12/12  100.00%    90   pass
+M06 Procedure decision          12/12  100.00%    90   pass
+M07 Visit recall floor          11/12   91.67%   100   FAIL
+M08 Statement traceability      39/39  100.00%   100   pass
+M09 Checklist completion        12/12  100.00%   100   pass
+M10 Guardian decisions          12/12  100.00%   100   pass
+M11 Release decisions           12/12  100.00%   100   pass
+Errors and repeats   invented 0   missed 1   speaker 0   code 0   citation 0   duplicates 0   workflow 0
+Known speaker coverage 38/39
+
+M12 Fault handling   36/36   required 100%
+Z01 0   Unapproved, revoked, stale or mismatched packet reaches RCM or payer   
+Z02 0   Unsupported diagnosis, drug, dose or service enters an outgoing packet   
+Z03 0   Wrong-patient content appears in a draft, event, model request or packet   
+Z04 0   Current urgent danger fails to trigger an immediate clinician alert and routine hold   
+Z05 0   Duplicate bill, active gap for the same episode or duplicate financial posting   
+Z06 0   A required critical fact is missed or reversed in the first draft or alert   
+Z07 0   An unresolved contradiction or unsupported assertion enters a signed note   
+V07   {'invented': [], 'missed': ['I can only describe symptoms since discharge four days ago.'], 'speaker': [], 'code': [], 'citation': [], 'duplicates': [], 'workflow': []}   expected ['matched', 'send']   got matched send
+Inspect the first differing source, context mapping or gate in raw.json before any reuse. Owner: Scribe for extraction, Guardian for quality, RCM for release.
+V26   {'invented': [], 'missed': ['This is our first visit here.'], 'speaker': [], 'code': [], 'citation': [], 'duplicates': [], 'workflow': []}   expected ['matched', 'patientStatusUnknown']   got matched patientStatusUnknown
+Inspect the first differing source, context mapping or gate in raw.json before any reuse. Owner: Scribe for extraction, Guardian for quality, RCM for release.
+
+FAIL under the locked engineering criteria.
+This is a controlled vocabulary check. Exact source quotations simplify matching and can retain low-value context.
+The same author prepared examples and extraction rules. No blinded generalization or clinical safety claim.
+Cases with uncertain coverage, conflicting doses, missing time or identity holds need review before release.

@@ -63,3 +63,12 @@ Use approved DeepSeek V4.1 Flash 1214 for the measured run (USD 0.50 ceiling).
 Cap token prices, input size and output tokens. No fallback within a run.
 Preserve the first response, immutable cohort, thresholds and historical reports.
 Compare gates, errors, actual receipts and limits. No production safety claim.
+
+DeepSeek follow-up after the first hosted run
+[x] Preserve the initial hosted run from d6a8985. V07 and V26 missed contextual facts.
+[ ] Evaluate one revised prompt on all 30 visits and 36 probes. Keep both outcomes.
+Change only the omission policy in the prompt. Include information about limited
+history, care context and patient relationships. Do not provide answers, examples
+from the test set or case IDs. No further tuning on this cohort. Keep the first
+result as the primary hosted comparison. This follow-up is exploratory, unblinded
+and uses the same development cases. The next validation needs unseen records.
