@@ -5,6 +5,17 @@ This is a local, single-clinician engineering demonstration. All data is synthet
 Never enter patient data. The payer is a local simulation. No insurance transaction
 leaves this computer. This is unsuitable for clinical decisions or official reporting.
 
+Submission guide
+----------------
+Start with the research note, design document and evaluation report in docs/.
+The evaluation plan records the original criteria. reports/ThreeWay.html covers
+the earlier local runs. The PDF adds both hosted runs. To verify all nine saved
+bundles offline, run make replay-all. PASS and FAIL are the original verdicts.
+The command succeeds only if scores, reports and digests match the archives.
+The PDF was typeset with ReportLab 4.4.10 using docs/source/Report.py from the
+repository root. That optional publishing tool is separate from demo dependencies.
+Use docs/ReviewGuide.txt for a 30-minute walkthrough with practice questions.
+
 Run from a full Git checkout
 ----------------------------
 Install Git, Make and uv. On macOS with Homebrew and Command Line Tools, use
@@ -99,6 +110,39 @@ archived results, never the latest unsaved run. For an exact historical rerun us
 a separate clone at a30fcfc. The supplemental withdrawal case exposed a missing
 hold on a blocked draft. The fix and both supplemental outputs are in Git. Review
 the first proposals separately from actual receipts and from later safety checks.
+
+Optional hosted hybrid
+----------------------
+The default demo and offline replay need no key. OpenRouter is an explicit choice
+on the draft and revision screens. Set OPENROUTER_API_KEY in an untracked .env
+in the repository root or the process environment. Never commit or share .env.
+Only synthetic source IDs, speaker labels and statements go to OpenRouter and
+its inference provider. The key stays on the server. No patient names, charts
+as a whole, billing inputs or gold labels are part of the request. Never use
+patient data. Providers may retain synthetic data under their policies.
+
+    make demo              Local default with a free GLM 5.3 OpenRouter option
+    make demo-deepseek     Same port and UI with a paid DeepSeek option
+    make eval-openrouter   Live free route, subject to availability and quotas
+    make eval-deepseek     Live paid route with the primary hosted prompt
+    make eval-context      Live paid route with the exploratory prompt
+
+Start one demo at a time. Selecting OpenRouter on the paid server incurs API
+charges, including edits to a hosted note. The model ID is visible before drafting.
+There is no automatic paid fallback. Each command uses one model. To limit spend
+for future runs, use a separate capped key. Free GLM returned intermittent 429
+responses during calibration. Both archived hosted runs used DeepSeek V4.1 Flash
+1214. The primary prompt recovered 102/104 facts. The exploratory prompt regressed
+to 94/104. Both failed M07. Do not present a successful replay as a passing model.
+
+Clinical output is constrained to one section and subject or omission per source.
+Missing, repeated or unknown IDs fail validation. Speaker and verbatim spans are
+bound locally. Coding, urgent checks, signature, approval and payer dispatch
+remain deterministic. API failures leave the previous revision intact. The hosted
+runs store model IDs, provider names, response content, usage and attempt metadata
+without authentication headers. A model ID is not a guarantee of identical weights.
+See https://openrouter.ai/docs/guides/features/structured-outputs and
+https://openrouter.ai/docs/api/reference/limits for routing context.
 
 Five-minute walkthrough
 -----------------------
@@ -205,7 +249,7 @@ Review call
            If payer enrollment is unknown, keep eligibility provisional.
 27–30 min  Discuss the next controls, independent annotation and live integrations.
 
-Tools used: Codex for implementation, annotation and inspection, an image
+Tools used: OpenRouter, DeepSeek V4.1 Flash, GLM 5.3 for calibration, Codex for implementation, annotation and inspection, an image
 generation tool for the visual concept, Python, FastAPI, SQLite, TypeScript,
 Synthea, OpenJDK, uv, Ruff, Git, local browser and Chromium checks. Llama sees
 only the selected synthetic evidence when explicitly chosen. No real-world

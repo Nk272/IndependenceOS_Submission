@@ -1,0 +1,130 @@
+INDEPENDENCE OS    /    30-MINUTE TECHNICAL REVIEW
+Synthetic pediatric asthma follow-up   |   Presenter guide for Nikunj
+
+Before the call
+---------------
+Use a clean local clone with Git history. Stop any other demo you started on
+port 8765 before launching make demo. Visit http://127.0.0.1:8765. The demo
+persists changes. Keep the older clinic intact. Use make walkthrough for a
+fresh, isolated V01 trace at any time. No key or model download is needed.
+
+In a second terminal run make test, make eval and make replay-all. Open the
+evaluation report PDF and reports/ThreeWay.html. Keep the research note at
+pages 1 and 3 and the design document at pages 10 through 13. Do not display
+.env, private messages or the browser's API credentials. Check your screen share.
+
+Opening in your own words
+-------------------------
+"A child leaves the emergency department with asthma. Who follows up? What
+can the clinician safely sign? And when can the clinic bill? I separated
+these decisions so the team can see exactly where evidence is missing.
+I'll show one successful visit, one blocked claim and one AI failure."
+
+00–03   Frame the case
+Explain the synthetic boundary. Synthea supplies the emergency encounter.
+The family conversation, qualifying time and payer are fictional. The research
+example uses August 1 and 5. The running V01 uses August 9 and 13. Both are
+day-four visits. Cite the dated research note for the clinical target and
+quality window. Distinguish care being delivered, qualifying for reporting,
+and getting paid. Those outcomes can differ.
+
+03–10   Walk V01 through the clinic
+1. Select V01 from Care gaps. Open Prepare. Point to Guardian's local date,
+   care target and September 8 deadline. The checklist begins with questions.
+   Ticking a question records review only. It never asserts an answer.
+2. Choose Draft SOAP note. Expand Subjective, Objective, Assessment and Plan
+   verbally. Click the parent citation at 00:12 and the clinician at 01:12.
+   Show what is sourced from the chart. Evidence connects each statement to
+   its source ID, version, text span and speaker.
+3. Sign note. The gap can now match provisionally. There is still no claim.
+   Show the current assessment in T7 and the 24 attested minutes. In this
+   scenario the codes are J45.30 and 99213, one unit at office POS 11.
+   The earlier emergency flare and audio duration do not establish today's codes.
+4. Approve billing. This binds a checked packet to the signed revision. Submit
+   to simulated payer. Pause at accepted. The deposit has yet to arrive.
+5. Post remittance. Reconcile the fictional $120 charge with an $85 deposit
+   and $35 adjustment. Check day 30 coverage. Show quality, eligibility,
+   financial status and activity history. The family balance is zero.
+
+10–14   Show a boundary
+Select V21. Draft and sign the note. Compare the parent's dose with the chart.
+The medication conflict blocks billing approval. For an alternative, use V04
+to show day-31 care delivered too late for the measured window. V28 interrupts
+routine work before any model call. V29 quarantines unrelated source material.
+V24 lacks a supported assessment. V25 lacks qualifying time or MDM support.
+V30 uses a narrow two-element decision-making path. Pick two examples at most.
+
+14–19   Explain the architecture
+Draw Guardian -> Scribe -> clinician approval -> RCM -> payer simulation.
+Draw a second arrow directly from signing to Guardian. Claim outcomes update
+the financial state. A denial does not erase the signed follow-up.
+
+* app/guardian.py groups the episode and computes dates locally. A late linked
+  inpatient stay can move the anchor. Reassess records the superseded brief.
+* app/scribe.py checks identity and immediate danger, binds evidence, validates
+  meaning and proposes codes. The hosted model selects one label per source.
+  Subject and speaker differ. A parent can describe the child's symptoms.
+* app/openrouter.py permits only ID, role and sentence as visit data. The server
+  supplies the schema and prompt. Never submit real records. The hosted model
+  has no claim action, billing fields or access to the source database.
+* app/workflow.py owns revisions and commits. Inference happens outside the
+  write lock. Rechecking the expected version prevents a slow result from
+  overwriting a newer revision. An edit invalidates outstanding approval.
+* app/rcm.py independently checks the packet and authorization before sending.
+  An uncertain reply triggers inquiry using the same request key. Replay a
+  receipt without double posting. See probes R06 and R10.
+* The design PDF is the logical target. SQLite stores a compact projection,
+  transition snapshots, inbox, outbox, quarantine and journal. The payer has a
+  separate ledger. A single process is easy to run and debug. Distributed
+  transport, production identity and real X12 transactions are outside the demo.
+
+19–24   Defend the evidence
+Show eec7e1b before the first run, 27fd088 for frozen inputs, then make replay-all.
+A passing replay can reproduce a failing model. The tests ask whether the code
+enforces contracts. The benchmark asks whether the model produced the right draft.
+The reference control isolates downstream logic. Actual receipts measure
+the end-to-end path. Never use the control's 30/30 as a live claims figure.
+
+Use the PDF, page 1. The deterministic engine passed this authored vocabulary.
+Llama alone completed zero eligible sends. Llama plus rules completed five.
+DeepSeek plus rules completed 23 of 24 and respected all six required holds.
+The hosted hybrid recovered 102/104 facts. V07 and V26 each got 2/3, below
+80%. The overall verdict is FAIL even with 36/36 probes and accurate coding.
+Open reports/deepseek-first/report.txt for the missing statements. The
+second prompt increased wrong-subject errors and remained experimental.
+Both prompt and model changed across engines. A new test set is needed.
+
+24–28   Practise an unseen case
+Answer in this order. Which evidence is trustworthy? Does care remain due?
+Does the measured window match? Who can authorize a claim? What is recorded
+for follow-up? Which fact would change your answer?
+
+Case A. An outside visit from day 12 arrives on day 35 after a reminder.
+Check identity, actual service date, asthma diagnosis and visit type. Accept
+qualifying evidence and reassess eligibility. Retain the prior history, stop
+unneeded outreach and avoid a local charge for care performed elsewhere.
+Demonstration anchor: tests/probes.py G11.
+
+Case B. The clinician corrects the note after approval.
+If unsent, revoke the old approval, drop the queued packet and require a new
+signature and approval. If delivery is uncertain, query first. If paid, keep
+the original ledger and link the correction for review. Filing an amended
+claim is outside the demo. See S12 and R12.
+
+Case C. A parent describes their own wheezing and the child has a past flare.
+Keep subject and speaker separate. Check for current danger in the child
+and an explicit clinician assessment. Hold unsupported coding. Ask for
+clarification whenever the transcript does not settle the distinction.
+
+Case D. A payer denies an otherwise qualifying follow-up.
+Preserve the signed evidence and route the denial to review. A rejected packet
+needs repair. An accepted packet still awaits adjudication. Explain how these
+differ from a balanced remittance. See R07, R09 and R10.
+
+28–30   Close with limitations and ownership
+Explain which code and tests Codex helped produce, what you personally verified,
+and which results surprised you. Be ready to trace one function live. Do not
+claim independent clinical validation. Prioritize a blinded, clinician-labelled
+holdout, realistic multiple-speaker transcripts, licensed rule checks and
+secure integration before live use. Ask which failure has the highest cost for
+the team and what evidence they would require before a monitored pilot.
