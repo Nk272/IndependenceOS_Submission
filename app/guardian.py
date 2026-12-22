@@ -33,19 +33,34 @@ def Episode(events):
         return dict(reason="noAcuteAsthma")
     if len({x["patientId"] for x in ordered}) > 1:
         return dict(reason="patientMismatch")
-    group = [x for x in ordered if (DateOf(x)-DateOf(ordered[0])).days <= 30]
+    group = [x for x in ordered if (DateOf(x) - DateOf(ordered[0])).days <= 30]
     if len({(e["start"], e["kind"]) for e in group}) != len(group):
         return dict(reason="possibleDuplicate")
     stays = [e for e in group if e["kind"] in ("inpatient", "observation")]
     if stays and len(stays) != len(group) and not all(e.get("prior") in candidates for e in stays):
         return dict(reason="mixedChain")
-    anchor = stays[-1] if stays else next((e for e in group if e["kind"]=="emergency"
-                                          and e.get("prior")==group[0]["id"]), group[0])
+    anchor = (
+        stays[-1]
+        if stays
+        else next(
+            (e for e in group if e["kind"] == "emergency" and e.get("prior") == group[0]["id"]), group[0]
+        )
+    )
     return dict(anchor=anchor["id"], index=str(DateOf(anchor)), members=[x["id"] for x in group])
 
 
-def Decide(visit, signed=False, *, asOf=None, outside=(), booking="open", exclusions=(),
-           feed=True, identity=False, events=None):
+def Decide(
+    visit,
+    signed=False,
+    *,
+    asOf=None,
+    outside=(),
+    booking="open",
+    exclusions=(),
+    feed=True,
+    identity=False,
+    events=None,
+):
     chart, payer = visit["chart"], visit["payer"]
     episode = Episode([chart] if events is None else events)
     if "reason" in episode:
@@ -58,34 +73,69 @@ def Decide(visit, signed=False, *, asOf=None, outside=(), booking="open", exclus
         eligibility, reason = "review", "identity"
     else:
         birth = Day(chart["birth"])
-        age = start.year-birth.year-((start.month,start.day)<(birth.month,birth.day))
+        age = start.year - birth.year - ((start.month, start.day) < (birth.month, birth.day))
         if exclusions:
             eligibility, reason = "excluded", exclusions[0]
-        elif not 5 <= age <= 64 or not date(2026,1,1) <= start <= date(2026,12,1):
+        elif not 5 <= age <= 64 or not date(2026, 1, 1) <= start <= date(2026, 12, 1):
             eligibility, reason = "excluded", "ageOrDate"
         elif payer.get("break"):
             eligibility, reason = "excluded", "enrollmentBreak"
-        elif (not payer.get("start") or not payer.get("end") or Day(payer["start"])>start
-              or Day(payer["end"])<due or today<due or not feed):
+        elif (
+            not payer.get("start")
+            or not payer.get("end")
+            or Day(payer["start"]) > start
+            or Day(payer["end"]) < due
+            or today < due
+            or not feed
+        ):
             eligibility, reason = "pending", "awaitingCoverage"
-    dates = [Day(v["date"]) for v in outside if v.get("completed") and v.get("asthma")
-             and v.get("kind")=="office" and v.get("patientId")==chart["patientId"]]
+    dates = [
+        Day(v["date"])
+        for v in outside
+        if v.get("completed")
+        and v.get("asthma")
+        and v.get("kind") == "office"
+        and v.get("patientId") == chart["patientId"]
+    ]
     if signed:
         dates.append(Day(visit["service"]))
     completed = [d for d in dates if start < d <= today]
-    matched = [d for d in completed if d<=due]
-    task = "scheduled" if booking=="scheduled" else "overdue" if today>start+timedelta(days=5) else "open"
+    matched = [d for d in completed if d <= due]
+    task = (
+        "scheduled"
+        if booking == "scheduled"
+        else "overdue"
+        if today > start + timedelta(days=5)
+        else "open"
+    )
     if completed:
         task = "completed"
     if "death" in exclusions:
         task = "cancelled"
     elif "hospice" in exclusions or "cysticFibrosis" in exclusions or identity:
         task = "review"
-    quality = "matched" if matched else "missed" if today>due and feed and eligibility=="eligible" else "open"
-    if eligibility in ("excluded","review"):
-        quality = "inapplicable" if eligibility=="excluded" else "review"
-    return dict(**episode, patientId=chart["patientId"], gapId="gap-"+episode["anchor"],
-        rule="AAF-E-2026-demo", asOf=str(today), reason=reason, eligibility=eligibility,
-        quality=quality, provisional=eligibility=="pending", task=task,
-        target=[str(start+timedelta(days=d)) for d in (2,5)], due=str(due),
-        evidence=str(min(matched)) if matched else None, outreach=int(task in ("open","overdue")))
+    quality = (
+        "matched"
+        if matched
+        else "missed"
+        if today > due and feed and eligibility == "eligible"
+        else "open"
+    )
+    if eligibility in ("excluded", "review"):
+        quality = "inapplicable" if eligibility == "excluded" else "review"
+    return dict(
+        **episode,
+        patientId=chart["patientId"],
+        gapId="gap-" + episode["anchor"],
+        rule="AAF-E-2026-demo",
+        asOf=str(today),
+        reason=reason,
+        eligibility=eligibility,
+        quality=quality,
+        provisional=eligibility == "pending",
+        task=task,
+        target=[str(start + timedelta(days=d)) for d in (2, 5)],
+        due=str(due),
+        evidence=str(min(matched)) if matched else None,
+        outreach=int(task in ("open", "overdue")),
+    )

@@ -4,24 +4,26 @@ import json
 from app.records import Load
 from app.scribe import Draft
 
-examples=[
-    ("Child","I can't catch my breath right now.","urgentReview"),
-    ("Clinician","The child was fine yesterday but is confused now.","urgentReview"),
-    ("Parent","We had distress last week but no difficulty now.",None),
-    ("Clinician","I withdraw today's asthma diagnosis.","assessmentMissing"),
-    ("Parent","His sister has been coughing all week.",None),
-    ("Child","I am struggling to breathe.","urgentReview")
+examples = [
+    ("Child", "I can't catch my breath right now.", "urgentReview"),
+    ("Clinician", "The child was fine yesterday but is confused now.", "urgentReview"),
+    ("Parent", "We had distress last week but no difficulty now.", None),
+    ("Clinician", "I withdraw today's asthma diagnosis.", "assessmentMissing"),
+    ("Parent", "His sister has been coughing all week.", None),
+    ("Child", "I am struggling to breathe.", "urgentReview"),
 ]
 
 
 def Observe():
-    for speaker,text,expected in examples:
-        v=Load()["V01"]
-        v["sources"].append(dict(v["sources"][0],id="extra",speaker=speaker,text=text,startMs=120000,endMs=124000))
-        proposed=Draft(v)
-        actual=proposed["billing"]["hold"]
-        yield dict(text=text,expected=expected,observed=actual,match=expected==actual)
+    for speaker, text, expected in examples:
+        v = Load()["V01"]
+        v["sources"].append(
+            dict(v["sources"][0], id="extra", speaker=speaker, text=text, startMs=120000, endMs=124000)
+        )
+        proposed = Draft(v)
+        actual = proposed["billing"]["hold"]
+        yield dict(text=text, expected=expected, observed=actual, match=expected == actual)
 
 
-if __name__=="__main__":
-    print(json.dumps(list(Observe()),indent=2))
+if __name__ == "__main__":
+    print(json.dumps(list(Observe()), indent=2))

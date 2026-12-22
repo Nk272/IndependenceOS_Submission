@@ -22,8 +22,8 @@ def Load(manifest=None):
     lock = Read("evals/lock.json")
     if manifest != Read("data/manifest.json") or not manifest.get("export"):
         raise ValueError("untrustedManifest")
-    for name in ("data/visits.json","data/charts.json","data/manifest.json"):
-        if sha256(Path(name).read_bytes()).hexdigest()!=lock[name]:
+    for name in ("data/visits.json", "data/charts.json", "data/manifest.json"):
+        if sha256(Path(name).read_bytes()).hexdigest() != lock[name]:
             raise ValueError("untrustedProjection")
     visits = Read("data/visits.json")
     if [v["chart"] for v in visits.values()] != Read("data/charts.json"):
